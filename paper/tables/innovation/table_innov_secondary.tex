@@ -1,0 +1,20 @@
+\begin{table}[!tbp]
+\centering
+\caption{Secondary cells of the test block (100 replicates each). Entries are $\mathrm{FDR}_s$ (\%) / det$_{14}$ for mixed panels and $\mathrm{FDR}_s$ (\%) / null false alarms per panel-year for all-null semi-synthetic panels. The bound is $\beta K_0/K$ of Proposition~\ref{prop:renewal}, and the upper column gives the one-sided 95\% bootstrap upper bound of the RC-e-d-BH $\mathrm{FDR}_s$.}
+\label{tab:innov_secondary}
+\footnotesize
+\begin{tabular}{lrrrrrr}
+\toprule
+Cell & Bound & RC-e-d-BH & upper & SB-DEVA-R & e-d-BH(0.01) & DC-e-d-BH \\
+\midrule
+$r=1$, $K_0/K=0.80$ & 4.00 & 8.58 / 0.44 & 9.15 & 6.08 / 0.27 & 5.43 / 0.34 & 6.53 / 0.33 \\
+$r=5$, $K_0/K=0.50$ & 2.50 & 0.95 / 0.62 & 1.06 & 0.60 / 0.48 & 0.51 / 0.50 & 0.56 / 0.46 \\
+$r=5$, $K_0/K=0.95$ & 4.80 & 2.15 / 0.58 & 2.37 & 1.16 / 0.41 & 0.98 / 0.49 & 1.16 / 0.51 \\
+S10 closures, $r=5$ & 4.00 & 1.50 / 0.49 & 1.68 & 0.90 / 0.36 & 0.62 / 0.38 & 0.87 / 0.39 \\
+AR(1) null, $K=16$ & 5.00 & 7.60 / 33.0 & 8.22 & 18.47 / 88.1 & 5.02 / 20.7 & 5.65 / 21.7 \\
+AR(1) null, $K=50$ & 5.00 & 18.94 / 102.5 & 20.04 & 30.85 / 209.2 & 14.01 / 68.0 & 16.10 / 67.1 \\
+frailty null, $K=16$ & 5.00 & 1.21 / 6.8 & 1.42 & 1.14 / 6.0 & 0.54 / 2.4 & 0.65 / 2.5 \\
+frailty null, $K=50$ & 5.00 & 2.12 / 15.5 & 2.45 & 1.21 / 11.6 & 1.17 / 6.9 & 1.48 / 6.6 \\
+\bottomrule
+\end{tabular}
+\end{table}

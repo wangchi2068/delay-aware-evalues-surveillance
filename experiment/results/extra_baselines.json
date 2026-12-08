@@ -1,0 +1,61 @@
+{
+ "dataset": "RKI COVID-19, held-out 2023-01-01..2024-11-30, onsets <= 2024-10-14",
+ "alpha": 0.05,
+ "methods": {
+  "AVG-LAGS-R": {
+   "det_7": 0.06,
+   "det_14": 0.12,
+   "det_21": 0.22,
+   "fdp": 0.034782608695652174,
+   "far_outside": 0.006354249404289118,
+   "total_alarms": 690,
+   "false_alarms": 24,
+   "km_median_delay": 41.0,
+   "episode_fdp": 0.06722689075630252,
+   "n_episodes": 119
+  },
+  "E-LOND": {
+   "det_7": 0.28,
+   "det_14": 0.5,
+   "det_21": 0.58,
+   "fdp": 0.0220162224797219,
+   "far_outside": 0.005030447445062218,
+   "total_alarms": 863,
+   "false_alarms": 19,
+   "km_median_delay": 14.0,
+   "episode_fdp": 0.02782608695652174,
+   "n_episodes": 575
+  },
+  "ONLINE-EBH": {
+   "det_7": 0.02,
+   "det_14": 0.14,
+   "det_21": 0.28,
+   "fdp": 0.022123893805309734,
+   "far_outside": 0.0013238019592268996,
+   "total_alarms": 226,
+   "false_alarms": 5,
+   "km_median_delay": 41.0,
+   "episode_fdp": 0.027932960893854747,
+   "n_episodes": 179
+  },
+  "SB-DEVA-R (reference)": {
+   "det_7": 0.44,
+   "det_14": 0.66,
+   "det_21": 0.76,
+   "fdp": 0.031292984869325996,
+   "far_outside": 0.024093195657929573,
+   "total_alarms": 2908,
+   "false_alarms": 91,
+   "km_median_delay": 9.0,
+   "episode_fdp": 0.04661654135338346,
+   "n_episodes": 665
+  }
+ },
+ "wall_seconds": 7.982533200003672,
+ "notes": {
+  "AVG-LAGS-R": "per-state mean of W+1=10 single-day robust e-values, e-BH over K=16",
+  "E-LOND": "Xu & Ramdas (2024) e-LOND on arrival-sum e-values, w0=0.5, start day 35",
+  "ONLINE-EBH": "online e-BH reference, alpha_t=alpha/(t+1) on arrival-sum e-values",
+  "shared_panel": "all online comparators use the same per-day robust e-values as SB-DEVA-R"
+ }
+}

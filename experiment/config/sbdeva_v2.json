@@ -1,0 +1,114 @@
+{
+  "config": {
+    "name": "SB-DEVA-R v2",
+    "alpha": 0.05,
+    "d_inc": 7,
+    "lambdas": [
+      0.0,
+      0.7,
+      0.88
+    ],
+    "cap": 500.0,
+    "robust": true,
+    "boosted": true,
+    "b_max": 80.0,
+    "n_bisect": 18,
+    "start_daily": 35,
+    "start_weekly": 6,
+    "kernel": "uncond_r1",
+    "c_win": 1.0,
+    "delay_model": "weekday",
+    "delay_mode": "estimated",
+    "clip_neg_inc": true,
+    "wd_w_start": 35,
+    "wd_w_end": 150,
+    "wd_tau": 15.0,
+    "closed_day_skip": true,
+    "omega_closed": 0.05,
+    "omega_window": 56,
+    "band_mode": "onestep_global",
+    "band_q": [
+      0.25,
+      0.75
+    ],
+    "band_noise_correct": false,
+    "phi_clip": [
+      0.65,
+      0.98,
+      1.02,
+      1.45
+    ],
+    "band_d_mature": 60,
+    "band_min_pooled": 200.0,
+    "track_boost": true
+  },
+  "gate0": {
+    "stage_a_winner": "V2-UncondR1",
+    "chosen_variant": "V2-UncondR1|global-q0.75",
+    "how": "highest mean S2/S8 det14 among variants meeting all criteria (ties within 0.01: wider band)",
+    "candidates": {
+      "V2-UncondR1|global-q0.95": {
+        "pass": true,
+        "power": 0.5251976884497719,
+        "rki_dev_det14": 0.5692307692307692,
+        "max_exceedance": -0.04448924731182796,
+        "max_boost_violation": -1.0024663297561935e-08,
+        "band_width_S2": 1.343737111325109
+      },
+      "V2-UncondR1|global-q0.75": {
+        "pass": true,
+        "power": 0.7238864081845378,
+        "rki_dev_det14": 0.7846153846153846,
+        "max_exceedance": -0.03470430107526882,
+        "max_boost_violation": -1.003989534436726e-08,
+        "band_width_S2": 1.1609356871532126
+      },
+      "V2-UncondR1|global-q0.80": {
+        "pass": true,
+        "power": 0.7021563105608903,
+        "rki_dev_det14": 0.7076923076923077,
+        "max_exceedance": -0.03647849462365592,
+        "max_boost_violation": -1.0213560997633829e-08,
+        "band_width_S2": 1.183192176733199
+      },
+      "V2-UncondR1|global-q0.85": {
+        "pass": true,
+        "power": 0.6698984804185447,
+        "rki_dev_det14": 0.676923076923077,
+        "max_exceedance": -0.03852150537634409,
+        "max_boost_violation": -1.0082231252062023e-08,
+        "band_width_S2": 1.2101397019742794
+      },
+      "V2-UncondR1|global-q0.90": {
+        "pass": true,
+        "power": 0.6146248233135383,
+        "rki_dev_det14": 0.6153846153846154,
+        "max_exceedance": -0.041586021505376346,
+        "max_boost_violation": -1.0287161876155424e-08,
+        "band_width_S2": 1.2583219037688607
+      },
+      "V2-UncondR1|weekday-q0.95": {
+        "pass": true,
+        "power": 0.5807859661374477,
+        "rki_dev_det14": 0.6153846153846154,
+        "max_exceedance": -0.04505376344086022,
+        "max_boost_violation": -1.004671806590829e-08,
+        "band_width_S2": 1.3290393879092746
+      },
+      "V2-UncondR1|noisecorr-q0.95": {
+        "pass": true,
+        "power": 0.6405506490613395,
+        "rki_dev_det14": 0.5692307692307692,
+        "max_exceedance": -0.02411290322580645,
+        "max_boost_violation": -1.0587385996341028e-08,
+        "band_width_S2": 1.3334630267814362
+      }
+    },
+    "evidence": {
+      "gate0_stageA.json": "c8978c0621b24bde1e80ac92c0c7341c510d2371f35067e8ed51253986150ce8",
+      "gate0_stageB.json": "474de5b9fd94d5d6a78987425ce001f5933768d2db03af499ebac7646fa9692b",
+      "selection_rule.md": "553fe19ed49694a3f432ad2421b9bf13a3d3655ad8570f8073bf8447b45807a7"
+    },
+    "heldout_policy": "selected without any RKI held-out (2023-01-01..2024-11-30) quantity"
+  }
+}

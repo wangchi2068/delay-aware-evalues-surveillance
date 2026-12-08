@@ -1,0 +1,44 @@
+\begin{table}[!tbp]
+\centering
+\caption{Reset $\times$ boost/discount ablation of the e-value back-ends on $K=50$ mixed panels ($K_0/K=0.80$, 60 replicates per cell, the panels of the matched-FDR frontier). All back-ends use the same step e-values; they differ only in the accumulator (undiscounted Shiryaev--Roberts sum vs.\ $\lambda$-discounted capped mixture), conditional boosting and reset after rejection. Columns give realized $\mathrm{FDR}_s$ (\%) and Alt det$_{14}$ at e-BH level $0.01$ and $0.05$ (Monte Carlo SE in brackets), null alarms per open day (EOP) at level $0.05$, and det$_{14}$ at realized $\mathrm{FDR}_s=1\%$ and $2\%$ obtained by linear interpolation along the level grid $0.005$--$0.20$; a dash means the back-end does not attain that $\mathrm{FDR}_s$ anywhere on the grid. Arm B and Arm C are marked.}
+\label{tab:ablation_reset_mixed}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lccccccc}
+\toprule
+& \multicolumn{2}{c}{Level $0.01$} & \multicolumn{3}{c}{Level $0.05$} & \multicolumn{2}{c}{det$_{14}$ at FDR$_s$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-8}
+Back-end & FDR$_s$ (\%) & det$_{14}$ & FDR$_s$ (\%) & det$_{14}$ & EOP & $1\%$ & $2\%$ \\
+\midrule
+\multicolumn{8}{l}{\emph{$r=2$, $K_0/K=0.80$}} \\
+SR, no boost, reset (Arm B) & 1.83 (0.16) & 0.31 (0.02) & 3.36 (0.22) & 0.41 (0.02) & 0.0482 & -- & 0.33 \\
+SR, no boost, no reset & 10.37 (0.91) & 0.35 (0.02) & 16.93 (1.11) & 0.48 (0.03) & 0.5815 & -- & -- \\
+SR, boost, reset & 2.22 (0.18) & 0.34 (0.02) & 4.32 (0.27) & 0.45 (0.02) & 0.0633 & -- & 0.32 \\
+SR, boost, no reset & 12.63 (0.99) & 0.39 (0.03) & 20.45 (1.24) & 0.52 (0.02) & 0.7473 & -- & -- \\
+Discount, no boost, reset & 0.13 (0.03) & 0.08 (0.01) & 0.59 (0.07) & 0.19 (0.02) & 0.0067 & 0.25 & -- \\
+Discount, no boost, no reset & 0.18 (0.04) & 0.08 (0.01) & 1.05 (0.14) & 0.20 (0.02) & 0.0152 & 0.20 & 0.24 \\
+Discount, boost, reset & 0.22 (0.04) & 0.10 (0.01) & 0.83 (0.09) & 0.22 (0.02) & 0.0094 & 0.24 & -- \\
+Discount, boost, no reset (Arm C) & 0.30 (0.05) & 0.10 (0.01) & 1.83 (0.22) & 0.23 (0.02) & 0.0284 & 0.18 & 0.24 \\
+\midrule
+\multicolumn{8}{l}{\emph{$r=5$, $K_0/K=0.80$}} \\
+SR, no boost, reset (Arm B) & 1.01 (0.10) & 0.46 (0.02) & 1.94 (0.17) & 0.57 (0.02) & 0.0258 & 0.46 & 0.57 \\
+SR, no boost, no reset & 4.35 (0.50) & 0.51 (0.03) & 7.74 (0.67) & 0.62 (0.03) & 0.2138 & -- & -- \\
+SR, boost, reset & 1.32 (0.12) & 0.50 (0.02) & 2.74 (0.20) & 0.60 (0.02) & 0.0394 & -- & 0.55 \\
+SR, boost, no reset & 5.99 (0.59) & 0.54 (0.03) & 10.81 (0.84) & 0.65 (0.02) & 0.3185 & -- & -- \\
+Discount, no boost, reset & 0.12 (0.02) & 0.19 (0.02) & 0.42 (0.06) & 0.34 (0.02) & 0.0048 & -- & -- \\
+Discount, no boost, no reset & 0.14 (0.03) & 0.21 (0.02) & 0.63 (0.09) & 0.36 (0.02) & 0.0092 & 0.41 & 0.46 \\
+Discount, boost, reset & 0.23 (0.04) & 0.26 (0.02) & 0.65 (0.07) & 0.39 (0.02) & 0.0077 & 0.44 & -- \\
+Discount, boost, no reset (Arm C) & 0.29 (0.05) & 0.28 (0.02) & 1.29 (0.17) & 0.42 (0.02) & 0.0206 & 0.38 & 0.45 \\
+\midrule
+\multicolumn{8}{l}{\emph{$r=20$, $K_0/K=0.80$}} \\
+SR, no boost, reset (Arm B) & 0.45 (0.06) & 0.73 (0.02) & 1.11 (0.10) & 0.78 (0.02) & 0.0187 & 0.77 & 0.83 \\
+SR, no boost, no reset & 0.98 (0.16) & 0.75 (0.02) & 2.50 (0.28) & 0.82 (0.02) & 0.0973 & 0.75 & 0.79 \\
+SR, boost, reset & 0.77 (0.09) & 0.76 (0.02) & 2.07 (0.17) & 0.84 (0.02) & 0.0359 & 0.78 & 0.84 \\
+SR, boost, no reset & 1.92 (0.25) & 0.78 (0.02) & 4.72 (0.42) & 0.86 (0.02) & 0.1883 & -- & 0.78 \\
+Discount, no boost, reset & 0.06 (0.02) & 0.59 (0.03) & 0.19 (0.04) & 0.68 (0.03) & 0.0031 & -- & -- \\
+Discount, no boost, no reset & 0.08 (0.02) & 0.62 (0.03) & 0.24 (0.05) & 0.69 (0.03) & 0.0056 & -- & -- \\
+Discount, boost, reset & 0.14 (0.03) & 0.66 (0.02) & 0.51 (0.06) & 0.71 (0.03) & 0.0085 & 0.75 & -- \\
+Discount, boost, no reset (Arm C) & 0.17 (0.04) & 0.68 (0.03) & 0.72 (0.09) & 0.73 (0.02) & 0.0184 & 0.75 & 0.78 \\
+\bottomrule
+\end{tabular}
+\end{table}

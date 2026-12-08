@@ -1,0 +1,327 @@
+{
+  "methods": {
+    "bodaDelay_alpha_0.05": {
+      "dev": {
+        "n_events": 65,
+        "det_7": 0.13846153846153847,
+        "det_14": 0.13846153846153847,
+        "det_21": 0.13846153846153847,
+        "fdp": 0.26373626373626374,
+        "far_outside": 0.049689440993788817,
+        "false_alarms": 72,
+        "total_alarms": 273,
+        "km_median_delay": null,
+        "median_delay": 2.0,
+        "det_max_rate": 0.13846153846153847
+      },
+      "heldout": {
+        "n_events": 50,
+        "det_7": 0.08,
+        "det_14": 0.08,
+        "det_21": 0.1,
+        "fdp": 0.26778242677824265,
+        "far_outside": 0.016944665078104316,
+        "false_alarms": 64,
+        "total_alarms": 239,
+        "km_median_delay": null,
+        "median_delay": 16.0,
+        "det_max_rate": 0.18
+      }
+    },
+    "farringtonFlexible_alpha_0.001": {
+      "dev": {
+        "n_events": 65,
+        "det_7": 0.3230769230769231,
+        "det_14": 0.4153846153846154,
+        "det_21": 0.46153846153846156,
+        "fdp": 0.0444015444015444,
+        "far_outside": 0.031746031746031744,
+        "false_alarms": 46,
+        "total_alarms": 1036,
+        "km_median_delay": null,
+        "median_delay": 3.0,
+        "det_max_rate": 0.49230769230769234
+      },
+      "heldout": {
+        "n_events": 50,
+        "det_7": 0.02,
+        "det_14": 0.06,
+        "det_21": 0.12,
+        "fdp": 0.11764705882352941,
+        "far_outside": 0.0026476039184537992,
+        "false_alarms": 10,
+        "total_alarms": 85,
+        "km_median_delay": null,
+        "median_delay": 18.0,
+        "det_max_rate": 0.2
+      }
+    },
+    "farringtonFlexible_alpha_0.01": {
+      "dev": {
+        "n_events": 65,
+        "det_7": 0.4307692307692308,
+        "det_14": 0.46153846153846156,
+        "det_21": 0.49230769230769234,
+        "fdp": 0.09237228831350595,
+        "far_outside": 0.09109730848861283,
+        "false_alarms": 132,
+        "total_alarms": 1429,
+        "km_median_delay": 32.0,
+        "median_delay": 2.0,
+        "det_max_rate": 0.5230769230769231
+      },
+      "heldout": {
+        "n_events": 50,
+        "det_7": 0.08,
+        "det_14": 0.18,
+        "det_21": 0.24,
+        "fdp": 0.13839285714285715,
+        "far_outside": 0.008207572147206778,
+        "false_alarms": 31,
+        "total_alarms": 224,
+        "km_median_delay": null,
+        "median_delay": 11.0,
+        "det_max_rate": 0.32
+      }
+    },
+    "farringtonFlexible_alpha_0.05": {
+      "dev": {
+        "n_events": 65,
+        "det_7": 0.4461538461538462,
+        "det_14": 0.47692307692307695,
+        "det_21": 0.49230769230769234,
+        "fdp": 0.127799016930639,
+        "far_outside": 0.16149068322981366,
+        "false_alarms": 234,
+        "total_alarms": 1831,
+        "km_median_delay": 32.0,
+        "median_delay": 2.0,
+        "det_max_rate": 0.5230769230769231
+      },
+      "heldout": {
+        "n_events": 50,
+        "det_7": 0.1,
+        "det_14": 0.22,
+        "det_21": 0.28,
+        "fdp": 0.13786008230452676,
+        "far_outside": 0.017738946253640454,
+        "false_alarms": 67,
+        "total_alarms": 486,
+        "km_median_delay": null,
+        "median_delay": 10.0,
+        "det_max_rate": 0.38
+      }
+    },
+    "farringtonFlexible_alpha_0.1": {
+      "dev": {
+        "n_events": 65,
+        "det_7": 0.46153846153846156,
+        "det_14": 0.47692307692307695,
+        "det_21": 0.49230769230769234,
+        "fdp": 0.14884393063583815,
+        "far_outside": 0.21325051759834368,
+        "false_alarms": 309,
+        "total_alarms": 2076,
+        "km_median_delay": 22.0,
+        "median_delay": 2.0,
+        "det_max_rate": 0.5384615384615384
+      },
+      "heldout": {
+        "n_events": 50,
+        "det_7": 0.22,
+        "det_14": 0.34,
+        "det_21": 0.36,
+        "fdp": 0.13009198423127463,
+        "far_outside": 0.026211278792692614,
+        "false_alarms": 99,
+        "total_alarms": 761,
+        "km_median_delay": 58.0,
+        "median_delay": 9.0,
+        "det_max_rate": 0.5
+      }
+    },
+    "farringtonFlexible_limit54_0_4_alpha_0.01": {
+      "dev": {
+        "n_events": 65,
+        "det_7": 0.4307692307692308,
+        "det_14": 0.46153846153846156,
+        "det_21": 0.49230769230769234,
+        "fdp": 0.09230769230769231,
+        "far_outside": 0.09109730848861283,
+        "false_alarms": 132,
+        "total_alarms": 1430,
+        "km_median_delay": 32.0,
+        "median_delay": 2.0,
+        "det_max_rate": 0.5230769230769231
+      },
+      "heldout": {
+        "n_events": 50,
+        "det_7": 0.1,
+        "det_14": 0.2,
+        "det_21": 0.24,
+        "fdp": 0.1391304347826087,
+        "far_outside": 0.008472332539052158,
+        "false_alarms": 32,
+        "total_alarms": 230,
+        "km_median_delay": null,
+        "median_delay": 9.0,
+        "det_max_rate": 0.32
+      }
+    },
+    "farringtonFlexible_limit54_0_4_alpha_0.05": {
+      "dev": {
+        "n_events": 65,
+        "det_7": 0.4461538461538462,
+        "det_14": 0.47692307692307695,
+        "det_21": 0.49230769230769234,
+        "fdp": 0.1276595744680851,
+        "far_outside": 0.16149068322981366,
+        "false_alarms": 234,
+        "total_alarms": 1833,
+        "km_median_delay": 32.0,
+        "median_delay": 2.0,
+        "det_max_rate": 0.5230769230769231
+      },
+      "heldout": {
+        "n_events": 50,
+        "det_7": 0.12,
+        "det_14": 0.24,
+        "det_21": 0.28,
+        "fdp": 0.13821138211382114,
+        "far_outside": 0.018003706645485836,
+        "false_alarms": 68,
+        "total_alarms": 492,
+        "km_median_delay": null,
+        "median_delay": 9.0,
+        "det_max_rate": 0.38
+      }
+    },
+    "farringtonFlexible_prov_d0_alpha_0.01": {
+      "dev": {
+        "n_events": 65,
+        "det_7": 0.38461538461538464,
+        "det_14": 0.4307692307692308,
+        "det_21": 0.46153846153846156,
+        "fdp": 0.08932038834951456,
+        "far_outside": 0.06349206349206349,
+        "false_alarms": 92,
+        "total_alarms": 1030,
+        "km_median_delay": null,
+        "median_delay": 3.0,
+        "det_max_rate": 0.49230769230769234
+      },
+      "heldout": {
+        "n_events": 50,
+        "det_7": 0.14,
+        "det_14": 0.22,
+        "det_21": 0.26,
+        "fdp": 0.15365853658536585,
+        "far_outside": 0.016679904686258934,
+        "false_alarms": 63,
+        "total_alarms": 410,
+        "km_median_delay": null,
+        "median_delay": 9.0,
+        "det_max_rate": 0.38
+      }
+    },
+    "farringtonFlexible_prov_d0_alpha_0.05": {
+      "dev": {
+        "n_events": 65,
+        "det_7": 0.4,
+        "det_14": 0.4461538461538462,
+        "det_21": 0.46153846153846156,
+        "fdp": 0.14659325533379217,
+        "far_outside": 0.14699792960662525,
+        "false_alarms": 213,
+        "total_alarms": 1453,
+        "km_median_delay": 33.0,
+        "median_delay": 3.0,
+        "det_max_rate": 0.5230769230769231
+      },
+      "heldout": {
+        "n_events": 50,
+        "det_7": 0.18,
+        "det_14": 0.3,
+        "det_21": 0.3,
+        "fdp": 0.15491009681881052,
+        "far_outside": 0.029653163886682554,
+        "false_alarms": 112,
+        "total_alarms": 723,
+        "km_median_delay": 59.0,
+        "median_delay": 9.0,
+        "det_max_rate": 0.5
+      }
+    }
+  },
+  "r_meta": {
+    "surveillance_version": "1.27.0",
+    "R_version": "R version 4.5.3 (2026-03-11)",
+    "dev": [
+      131,
+      635
+    ],
+    "heldout": [
+      635,
+      1335
+    ],
+    "T": 1355,
+    "K": 16,
+    "note": "alarm vectors are aligned to their control$range offset",
+    "farrington": [],
+    "bodaDelay": {
+      "secs": 195.0843,
+      "states_ok": 4,
+      "errors": [
+        "state2: no valid set of coefficients has been found: please supply starting values",
+        "state3: no valid set of coefficients has been found: please supply starting values",
+        "state4: missing value where TRUE/FALSE needed",
+        "state5: missing value where TRUE/FALSE needed",
+        "state6: no valid set of coefficients has been found: please supply starting values",
+        "state7: singular matrix 'a' in solve",
+        "state8: singular matrix 'a' in solve",
+        "state10: no valid set of coefficients has been found: please supply starting values",
+        "state11: no valid set of coefficients has been found: please supply starting values",
+        "state13: missing value where TRUE/FALSE needed",
+        "state14: singular matrix 'a' in solve",
+        "state15: no valid set of coefficients has been found: please supply starting values"
+      ]
+    },
+    "boda": {
+      "secs": 2.3685,
+      "states_ok": 0,
+      "errors": [
+        "state1: The boda function requires the INLA package to be installed.\n  The package is not available on CRAN, but can be easily obtained\n  from <https://www.r-inla.org/download-install>.",
+        "state2: The boda function requires the INLA package to be installed.\n  The package is not available on CRAN, but can be easily obtained\n  from <https://www.r-inla.org/download-install>.",
+        "state3: The boda function requires the INLA package to be installed.\n  The package is not available on CRAN, but can be easily obtained\n  from <https://www.r-inla.org/download-install>.",
+        "state4: The boda function requires the INLA package to be installed.\n  The package is not available on CRAN, but can be easily obtained\n  from <https://www.r-inla.org/download-install>.",
+        "state5: The boda function requires the INLA package to be installed.\n  The package is not available on CRAN, but can be easily obtained\n  from <https://www.r-inla.org/download-install>.",
+        "state6: The boda function requires the INLA package to be installed.\n  The package is not available on CRAN, but can be easily obtained\n  from <https://www.r-inla.org/download-install>.",
+        "state7: The boda function requires the INLA package to be installed.\n  The package is not available on CRAN, but can be easily obtained\n  from <https://www.r-inla.org/download-install>.",
+        "state8: The boda function requires the INLA package to be installed.\n  The package is not available on CRAN, but can be easily obtained\n  from <https://www.r-inla.org/download-install>.",
+        "state9: The boda function requires the INLA package to be installed.\n  The package is not available on CRAN, but can be easily obtained\n  from <https://www.r-inla.org/download-install>.",
+        "state10: The boda function requires the INLA package to be installed.\n  The package is not available on CRAN, but can be easily obtained\n  from <https://www.r-inla.org/download-install>.",
+        "state11: The boda function requires the INLA package to be installed.\n  The package is not available on CRAN, but can be easily obtained\n  from <https://www.r-inla.org/download-install>.",
+        "state12: The boda function requires the INLA package to be installed.\n  The package is not available on CRAN, but can be easily obtained\n  from <https://www.r-inla.org/download-install>.",
+        "state13: The boda function requires the INLA package to be installed.\n  The package is not available on CRAN, but can be easily obtained\n  from <https://www.r-inla.org/download-install>.",
+        "state14: The boda function requires the INLA package to be installed.\n  The package is not available on CRAN, but can be easily obtained\n  from <https://www.r-inla.org/download-install>.",
+        "state15: The boda function requires the INLA package to be installed.\n  The package is not available on CRAN, but can be easily obtained\n  from <https://www.r-inla.org/download-install>.",
+        "state16: The boda function requires the INLA package to be installed.\n  The package is not available on CRAN, but can be easily obtained\n  from <https://www.r-inla.org/download-install>."
+      ]
+    }
+  },
+  "bodaDelay_states_ok": 4,
+  "excluded_rows": {
+    "farringtonFlexible_limit54_0_0": "surveillance 1.27.0 rejects limit54 = c(0, 0) (period must be > 0); replaced by limit54_0_4",
+    "boda_alpha_0.05": "boda() needs the INLA package, which is not installed; every state failed (r_meta.boda.errors)"
+  },
+  "meta": {
+    "command": "python experiment/code/r_official.py evaluate",
+    "utc": "2026-12-07 13:34:48",
+    "git_commit": "8277c44",
+    "python": "3.11.2",
+    "platform": "Linux",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.1.1"
+  }
+}

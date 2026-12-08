@@ -1,0 +1,16 @@
+\begin{table}[!tbp]
+\centering
+\caption{Realised conditional discrepancy $\varphi_{i,s}=\mu_{\mathrm{true}}/\hat\mu_{\Delta X}$ and exact conditional expectations given realised reporting histories (fixed $\varphi_{i,s}$, not Gamma-averaged; $K=16$, 30 wave-free replicates per dispersion level).}
+\label{tab:realised_phi}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lcccccc}
+\toprule
+$r$ & $\varphi$ [5, 50, 95\%] & Mean $\phi_U$ & $>\phi_U$ (max streak) & $\mathbb{E}[e\mid\mathcal{F}]$ q50 ($>1$) & $\mathbb{E}[T]/A$ q50 ($>1$) & Sim FWER (\%) \\
+\midrule
+$r=2$ & [0.73, 1.01, 1.41] & 1.140 & 29.3\% (54d) & 0.556 (7.2\%) & 0.004 (2.9\%) & 1.43 \\
+$r=5$ & [0.78, 1.01, 1.32] & 1.075 & 36.5\% (66d) & 0.407 (8.0\%) & 0.010 (5.8\%) & 1.40 \\
+$r=20$ & [0.82, 1.00, 1.25] & 1.078 & 32.2\% (68d) & 0.294 (14.5\%) & 0.109 (14.8\%) & 0.91 \\
+\bottomrule
+\end{tabular}
+\end{table}

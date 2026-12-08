@@ -1,0 +1,126 @@
+% =================================================================
+% Delay-aware e-values for multi-jurisdiction outbreak detection
+% Single-column manuscript prepared for Statistics in Medicine
+% =================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage{iftex}
+\ifXeTeX\else
+  \PackageError{paper-template}{XeLaTeX is required}{Run xelatex; fontspec requires XeLaTeX.}
+\fi
+\usepackage{fontspec}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{}}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+\usepackage[a4paper, margin=0.8in]{geometry}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{microtype}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode=true]{hyperref}
+\urlstyle{same}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{placeins}
+\captionsetup{
+  font=small,
+  labelfont=normalfont,
+  textfont=normalfont,
+  labelsep=space,
+  justification=justified,
+  singlelinecheck=true,
+  skip=6pt
+}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{topnumber}{5}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{8}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.70}
+\setcounter{dbltopnumber}{4}
+\renewcommand{\dbltopfraction}{0.90}
+\renewcommand{\dblfloatpagefraction}{0.70}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\usepackage{tikz}
+\usetikzlibrary{positioning, shapes.geometric, arrows.meta, fit, backgrounds, calc}
+\usepackage{forest}
+
+\theoremstyle{plain}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\definecolor{boxblue}{RGB}{236,243,252}
+\definecolor{boxorange}{RGB}{255,244,233}
+\definecolor{boxteal}{RGB}{231,246,246}
+\definecolor{boxgray}{RGB}{241,241,241}
+\definecolor{cellblue}{RGB}{70,105,165}
+\definecolor{cellorange}{RGB}{200,120,60}
+\definecolor{cellteal}{RGB}{55,135,135}
+
+\title{\textbf{Calendar-aware sequential e-detectors with a renewal-certified time-averaged FDR for right-truncated panel surveillance}}
+\author{Apevon Science\\
+\small [Author names, affiliations and the corresponding author's e-mail address: to be completed by the authors before submission]}
+\date{\today}
+
+\begin{document}
+\maketitle
+\normalfont\mdseries
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/background}
+\input{sections/method}
+\input{sections/theory}
+\input{sections/simulation}
+\input{sections/application}
+\input{sections/discussion}
+\input{sections/conclusion}
+\input{sections/appendix}
+\FloatBarrier
+
+\section*{Declarations}
+\begin{description}[style=nextline,itemsep=2pt]
+\item[Author contributions] [To be completed by the authors before submission, using the CRediT roles.]
+\item[Use of artificial intelligence tools] [To be completed by the authors before submission, following the publisher's policy on artificial intelligence tools.]
+\item[Funding] No external funding was received for this study.
+\item[Conflict of interest] [To be completed by the authors before submission.]
+\item[Ethics approval] Not applicable. All analyses use publicly aggregated, anonymised surveillance counts.
+\item[Data and code availability] The RKI COVID-19 hospitalisation reporting triangle is distributed by the hospitalisation nowcast hub (\url{https://github.com/KITmetricslab/hospitalization-nowcast-hub}). The SurvStat influenza triangle is distributed by the RESPINOW hub (\url{https://github.com/KITmetricslab/RESPINOW-Hub}). The copies analysed are the file versions of 2024-12-20 (hub commit be7d729) and 2026-01-15 (hub commit d681dc2); they are archived with SHA-256 checksums in the code repository. The analysis package, the configuration file and every result file with its provenance record (commit, clean-tree flag, script hashes and command) are available at \url{https://github.com/wangchi2068/delay-aware-evalues-surveillance}. The repository also holds the pre-registered evaluation and the scripts that regenerate all figures and tables.
+\end{description}
+
+\FloatBarrier
+\clearpage
+\bibliographystyle{unsrt}
+\bibliography{bibliography}
+
+\end{document}

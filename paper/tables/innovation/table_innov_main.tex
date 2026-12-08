@@ -1,0 +1,50 @@
+\begin{table}[!tbp]
+\centering
+\caption{Pre-registered test block. RC-e-d-BH at the a-priori level $\beta=\alpha=0.05$ is compared with the published defaults and with comparators cross-fitted to $\mathrm{FDR}_s=4\%$ on a disjoint tuning block (settings shown). The reported $\mathrm{FDR}_s$ is the average over open days of the per-day FDP and EOP the number of null alarms per open day; entries are means over replicates with Monte Carlo SEs in brackets.}
+\label{tab:innov_main}
+\footnotesize
+\begin{tabular}{lrrrr}
+\toprule
+Procedure & Setting & $\mathrm{FDR}_s$ (\%) & det$_{14}$ & EOP \\
+\midrule
+\multicolumn{5}{l}{\emph{$r=2$, $K=50$, $K_0/K=0.80$, bound $\alpha K_0/K=4.00\%$, 200 test replicates}} \\
+RC-e-d-BH ($\beta=\alpha=0.05$, no tuning) & 0.05 & 3.29 (0.13) & 0.409 (0.013) & 0.0479 \\
+DC-e-d-BH ($\beta=0.05$, $B=5$/yr) & 0.05 & 2.08 (0.10) & 0.300 (0.011) & 0.0226 \\
+e-d-BH ($\beta=0.01$, paper default) & 0.01 & 1.72 (0.09) & 0.308 (0.011) & 0.0226 \\
+SB-DEVA-R ($\alpha=0.05$, locked) & 0.05 & 1.60 (0.12) & 0.226 (0.011) & 0.0276 \\
+SR e-detector (ARL $=20$) & 20 & 2.62 (0.12) & 0.332 (0.011) & 0.0286 \\
+e-d-BH ($\beta^\ast$, cross-fitted) & 0.0882 & 4.10 (0.16) & 0.453 (0.013) & 0.0647 \\
+SB-DEVA-R ($\alpha^\ast$, cross-fitted) & 0.107 & 3.84 (0.25) & 0.278 (0.012) & 0.0676 \\
+SR (ARL$^\ast$, cross-fitted) & 6.87 & 4.06 (0.17) & 0.392 (0.012) & 0.0452 \\
+B4 Cal ON (cross-fitted) & 1.04e-06 & 3.99 (0.09) & 0.260 (0.010) & 0.0442 \\
+B5 Cal ON (cross-fitted) & 0.000717 & 4.33 (0.09) & 0.242 (0.009) & 0.0458 \\
+B8 Cal ON (cross-fitted) & 0.00562 & 4.03 (0.15) & 0.302 (0.011) & 0.0567 \\
+\midrule
+\multicolumn{5}{l}{\emph{$r=5$, $K=50$, $K_0/K=0.80$, bound $\alpha K_0/K=4.00\%$, 200 test replicates}} \\
+RC-e-d-BH ($\beta=\alpha=0.05$, no tuning) & 0.05 & 2.01 (0.08) & 0.579 (0.013) & 0.0275 \\
+DC-e-d-BH ($\beta=0.05$, $B=5$/yr) & 0.05 & 1.14 (0.06) & 0.476 (0.013) & 0.0125 \\
+e-d-BH ($\beta=0.01$, paper default) & 0.01 & 0.97 (0.05) & 0.488 (0.013) & 0.0124 \\
+SB-DEVA-R ($\alpha=0.05$, locked) & 0.05 & 1.10 (0.07) & 0.444 (0.014) & 0.0216 \\
+SR e-detector (ARL $=20$) & 20 & 1.50 (0.07) & 0.505 (0.013) & 0.0167 \\
+e-d-BH ($\beta^\ast$, cross-fitted) & 0.199 & 3.96 (0.15) & 0.679 (0.012) & 0.0635 \\
+SB-DEVA-R ($\alpha^\ast$, cross-fitted) & 0.199 & 3.84 (0.20) & 0.541 (0.014) & 0.0768 \\
+SR (ARL$^\ast$, cross-fitted) & 2.63 & 3.92 (0.15) & 0.616 (0.012) & 0.0455 \\
+B4 Cal ON (cross-fitted) & 0.000142 & 4.08 (0.10) & 0.378 (0.011) & 0.0480 \\
+B5 Cal ON (cross-fitted) & 0.00137 & 4.27 (0.08) & 0.298 (0.011) & 0.0457 \\
+B8 Cal ON (cross-fitted) & 0.0119 & 3.91 (0.14) & 0.562 (0.012) & 0.0711 \\
+\midrule
+\multicolumn{5}{l}{\emph{$r=20$, $K=50$, $K_0/K=0.80$, bound $\alpha K_0/K=4.00\%$, 200 test replicates}} \\
+RC-e-d-BH ($\beta=\alpha=0.05$, no tuning) & 0.05 & 1.11 (0.06) & 0.807 (0.010) & 0.0170 \\
+DC-e-d-BH ($\beta=0.05$, $B=5$/yr) & 0.05 & 0.50 (0.04) & 0.730 (0.011) & 0.0058 \\
+e-d-BH ($\beta=0.01$, paper default) & 0.01 & 0.44 (0.03) & 0.750 (0.010) & 0.0058 \\
+SB-DEVA-R ($\alpha=0.05$, locked) & 0.05 & 0.77 (0.06) & 0.757 (0.010) & 0.0175 \\
+SR e-detector (ARL $=20$) & 20 & 0.69 (0.05) & 0.754 (0.011) & 0.0080 \\
+e-d-BH ($\beta^\ast$, cross-fitted) & 0.329 & 3.66 (0.14) & 0.882 (0.008) & 0.0699 \\
+SB-DEVA-R ($\alpha^\ast$, cross-fitted) & 0.269 & 3.30 (0.18) & 0.834 (0.009) & 0.0819 \\
+SR (ARL$^\ast$, cross-fitted) & 1.27 & 3.71 (0.15) & 0.843 (0.009) & 0.0476 \\
+B4 Cal ON (cross-fitted) & 0.00504 & 3.97 (0.09) & 0.570 (0.011) & 0.0563 \\
+B5 Cal ON (cross-fitted) & 0.001 & 3.68 (0.09) & 0.487 (0.011) & 0.0408 \\
+B8 Cal ON (cross-fitted) & 0.0266 & 3.77 (0.14) & 0.806 (0.010) & 0.0976 \\
+\bottomrule
+\end{tabular}
+\end{table}

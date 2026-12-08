@@ -1,0 +1,110 @@
+\section{Validation on German Surveillance Panels}\label{sec:application}
+
+\subsection{\texorpdfstring{$2\times N$}{2xN} calendar factorial and shape ablations}\label{sec:app-factorial}
+
+Table~\ref{tab:factorial_real} and Figure~\ref{fig:weekday} present the reporting-calendar factorial on the RKI COVID-19
+(50 validation onsets) and SurvStat influenza (41 onsets) panels together with the predictive-shape ablation. The RKI
+Sunday/Monday publication closure creates a sharp contrast between Calendar OFF and Calendar ON.
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \emph{B7's baseline artefact}. Under Calendar OFF, B7 achieves 0.66 detection at 1.19\% FAR with a pronounced
+Tuesday spike (5.02\% FAR vs.\ 0.37\% on Saturday). Matching reporting weekdays and skipping closed days removes the
+artefact and lowers B7's detection from 0.66 to 0.24 (FAR 0.42\%, Tuesday FAR 0.93\%). Its apparent sensitivity came
+largely from comparing Tuesday--Saturday arrivals with a 7-day average depressed by Sunday/Monday zeros.
+\item \emph{Calendar gains for classical and e-value rules}. Calendar ON reduces FAR for B4 (1.99\% to 1.56\%, FA/yr
+39.1 to 30.8), B5 (1.64\% to 1.40\%) and B8 (3.12\% to 2.22\%, eliminating Sunday/Monday alarms). Their detection is
+unchanged (0.76, 0.80 and 0.62), although B4 retains a 3.72\% Tuesday FAR against 0.93\% on Saturday. For the
+undiscounted e-value rules, Calendar ON improves both sensitivity and specificity. The SR e-detector rises from 0.32
+to 0.38 (FAR 0.29\% to 0.24\%, Tuesday 1.12\% to 0.19\%), and restarted e-d-BH at $\beta=0.01$ rises from 0.32 to 0.40
+(FAR 0.26\% to 0.24\%, Tuesday 0.74\% to 0.19\%, 4.7 FA/yr). For SB-DEVA-R at $\alpha=0.05$, Calendar ON narrows the
+Tuesday FAR from 2.42\% to 2.04\% (weekday FAR 1.49--2.04\% from Tuesday to Saturday, 0.00\% on Monday). It also
+reduces false-alarm episodes from 9.4 to 5.7 per year at an unchanged detection of 0.42. The locked RKI run has 17,200 open state-days. The boost
+bisection converged on 17,002 of them and stopped at the upper bound $b_{\max}$ on 198; no fallback at the lower
+bound or in the tail correction occurred.
+\item \emph{Decomposing the power loss of the first configuration}. Restoring the narrow heuristic shape of the first
+configuration (v1) inside the Calendar-ON architecture with $C_{\max}=500$ and the one-step band raises RKI detection
+from 0.42 to 0.56 (FAR 1.67\%). Placing the v1 shape, band and cap behind Calendar ON gives 0.50 (FAR 1.46\%). Widening the
+working shape to $\hat r_1$ accounts for most of the sensitivity cost of calibration.
+\end{enumerate}
+On weekly SurvStat influenza, where no reporting weekday is closed and 99.1\% of counts arrive within two weeks,
+Calendar OFF and ON coincide, as expected when closures are absent.
+
+\begin{figure}[!tbp]
+  \centering
+  \includegraphics[width=0.96\linewidth]{figures/fig_factorial_weekday.pdf}
+  \caption{Reporting-calendar effect on RKI COVID-19 validation data. (a) Mean arrivals per state-day by reporting
+  weekday (Sunday 0.02, Monday 0.17 vs.\ Tuesday--Saturday 32.0--45.8). (b) Tuesday backlog FAR under Calendar OFF vs.\
+  Calendar ON.}
+  \label{fig:weekday}
+\end{figure}
+
+\input{tables/table_factorial_real}
+
+\subsection{Alarm burden at comparable detection}\label{sec:app-frontier}
+
+Table~\ref{tab:matched_fa_real} and Figure~\ref{fig:matched_frontier}(d)--(e) compare the procedures along their
+alarm-burden frontiers, together with label-free total alarms per year, episode precision and recall within
+$\pm 7$ days, and quiet-cell FAR and FDP for cells preceded by at least 60 non-elevated days.
+
+On RKI validation data the restarted e-d-BH frontier lies below the SB-DEVA-R frontier in false alarms per year over
+the whole detection range. Table~\ref{tab:fa_ratio_rki} pairs operating points of similar detection. Restarted e-d-BH
+at $\beta=0.01$ detects 0.40 of onsets at 4.7 false alarms per panel-year (9 false alarms), against 0.42 at 25.6
+(49) for locked SB-DEVA-R, a ratio of 5.44 (exact conditional 95\% interval 2.65--12.61; paired 28-day block bootstrap
+3.5--9.0). At 0.54 against 0.50 detection the ratio is 4.25 (8.3 vs 35.5 FA/yr; 2.44--7.85), and at 0.56 against
+0.58 it is 3.65 (10.4 vs 38.1 FA/yr; 2.20--6.32). The advantage concerns burden rather than sensitivity. With 50 onsets
+in nine wave clusters, the cluster standard error of a detection rate is about 0.07, so the detection differences
+within each pair are not distinguishable. Against Calendar-ON classical baselines, restarted e-d-BH matches or slightly
+exceeds B4 at low alarm rates (0.46 vs 0.44 at 6.8 FA/yr; 0.54 at 8.3 FA/yr vs 0.54 at 12.0 FA/yr) and lies above B8
+(0.36 at 19.8 FA/yr). Figure~\ref{fig:coverage} shows the RKI alarm rasters across states.
+
+The RKI ablation (Table~\ref{tab:ablation_reset_rki}) repeats the decomposition of Section~\ref{sec:sim-ablation} on
+the validation data, again holding the step e-values fixed across arms. At level 0.05, Arm C reproduces the locked SB-DEVA-R
+point (0.42 detection at 25.6 FA/yr, quiet FAR 2.50\%). Adding reset alone, with discounting and boosting unchanged,
+keeps detection at 0.42 and lowers the burden to 8.3 FA/yr (95\% interval 4.8--13.6) and the quiet FAR to 0.63\%, close
+to Arm B (0.48 at 8.3 FA/yr). Without reset, the undiscounted accumulator alarms continuously once it crosses the
+threshold (about 720 FA/yr), so the usability of Arm B itself depends on resetting. The alarm-burden gap between the
+two back-ends on RKI is therefore explained mainly by resetting, in line with the simulated ablation and
+Lemma~\ref{lem:carryover}.
+
+On weekly SurvStat influenza (Figure~\ref{fig:matched_frontier}(e)), counts mature rapidly and the weekly predictive
+mean overshoots non-elevated arrivals (band clipped at $[0.65,1.02]$). At 1.6--2.0 FA/yr the three e-value back-ends tie at 0.49 detection, namely the SR e-detector
+($\mathrm{ARL}_0=20$ weeks) at 1.6 FA/yr, restarted e-d-BH ($\beta=0.03$) at 2.0 FA/yr and SB-DEVA-R
+($\alpha=0.02$--0.03) at 2.0 FA/yr. All three exceed B4 (0.34 at 2.0 FA/yr) and B8 (0.27 at 1.6 FA/yr). Locked
+SB-DEVA-R at $\alpha=0.05$ detects one additional onset (0.51 vs 0.49 of 41) at 1.6 times the false-alarm rate of
+restarted e-d-BH (3.2 vs 2.0 FA/yr; paired block-bootstrap interval of the ratio 0.80--3.50). On influenza the two
+back-ends thus trade one onset against about one false alarm per year.
+
+\begin{figure}[!tbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/fig_08_coverage.pdf}
+  \caption{RKI validation period across the 16 German states, showing matured elevated periods and the alarms of
+  SB-DEVA-R (Arm C), the first configuration v1 (calendar-unadjusted) and B7.}
+  \label{fig:coverage}
+\end{figure}
+
+\input{tables/table_matched_fa_real}
+\input{tables/table_fa_ratio_rki}
+\input{tables/table_ablation_reset_rki}
+
+\subsection{Renewal-certified e-d-BH on the validation panels}\label{sec:app-rc}
+
+Table~\ref{tab:innov_real} reports RC-e-d-BH at the a-priori level $\beta=0.05$ on both panels. Because the RKI
+validation period was seen during prototype development and both panels contain few wave clusters, these comparisons
+are descriptive. On RKI, RC-e-d-BH detects 0.48 of onsets at 8.3 FA/yr, against 0.42 at 25.6 FA/yr for locked
+SB-DEVA-R. The paired detection difference is $+0.06$ (wave-cluster bootstrap interval 0.00--0.11), with three onsets
+detected only by RC-e-d-BH and none only by SB-DEVA-R, and SB-DEVA-R has 3.06 times the false-alarm rate (paired block
+bootstrap 1.67--4.29). Clusters for these intervals start when consecutive onsets are more than 28 days apart, which
+gives five clusters on RKI and four on influenza. Relative to restarted e-d-BH at $\beta=0.01$, RC-e-d-BH detects four
+more onsets (0.48 vs 0.40) at 1.8 times the false-alarm rate (8.3 vs 4.7 FA/yr). On influenza, RC-e-d-BH detects 0.49
+at 2.0 FA/yr, one onset fewer than locked SB-DEVA-R, which raises 1.6 times as many false alarms. The doubly certified variant
+lowers the RKI burden to 4.2 FA/yr at 0.34 detection.
+
+\input{tables/innovation/table_innov_real}
+
+\subsection{Limits of public multi-jurisdiction benchmarks}\label{sec:app-landscape}
+
+Fifty RKI onsets in nine wave clusters (three holding 42 onsets) and 41 rapid-reporting influenza onsets cannot
+resolve small sensitivity differences. To look for a better benchmark, 19 readable RESPINOW-Data triangles and five
+external surveillance APIs were audited against the prospective evaluation criteria of $K\ge 20$ streams, lag-0 completeness $\le 35\%$, and $N_c\ge 20$
+temporal clusters (Appendix~\ref{app:landscape}, Table~\ref{tab:dataset_landscape}). No untouched public panel
+satisfies all three criteria, so current open benchmarking relies on simulation for power and on the German panels
+for calendar and operational calibration.

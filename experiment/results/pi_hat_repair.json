@@ -1,0 +1,3278 @@
+{
+ "meta": {
+  "alpha": 0.05,
+  "eval_start": 110,
+  "null_rs": [
+   20.0,
+   5.0,
+   2.0
+  ],
+  "null_reps": 20,
+  "power_reps": 16,
+  "wall_seconds": 347.01043559997925
+ },
+ "strategies": {
+  "P0_raw": {
+   "desc": "shipped pi-hat",
+   "null": {
+    "20.0": {
+     "mean": 0.04645161290322581,
+     "se": 0.004629903256260427
+    },
+    "5.0": {
+     "mean": 0.13999999999999999,
+     "se": 0.01176750513567483
+    },
+    "2.0": {
+     "mean": 0.31451612903225806,
+     "se": 0.016883054100063164
+    }
+   },
+   "power": {
+    "S2": {
+     "det_14": {
+      "mean": 0.9061601909836237,
+      "se": 0.02248108797368222
+     },
+     "fdp": {
+      "mean": 0.019184980237900627,
+      "se": 0.0026957752073003814
+     },
+     "far": {
+      "mean": 0.023441617807687803,
+      "se": 0.004595141897261705
+     }
+    },
+    "S8": {
+     "det_14": {
+      "mean": 0.7656742403305703,
+      "se": 0.03753203369754719
+     },
+     "fdp": {
+      "mean": 0.010561603390275372,
+      "se": 0.003654570573457987
+     },
+     "far": {
+      "mean": 0.005555535277010556,
+      "se": 0.0014677953426444012
+     }
+    }
+   }
+  },
+  "P1_smooth3": {
+   "desc": "width-3 moving average on pi_d (d>=1)",
+   "null": {
+    "20.0": {
+     "mean": 0.04758064516129032,
+     "se": 0.004812464192049539
+    },
+    "5.0": {
+     "mean": 0.14258064516129035,
+     "se": 0.011984710123329545
+    },
+    "2.0": {
+     "mean": 0.31725806451612903,
+     "se": 0.01698618008316888
+    }
+   },
+   "power": {
+    "S2": {
+     "det_14": {
+      "mean": 0.9061601909836237,
+      "se": 0.02248108797368222
+     },
+     "fdp": {
+      "mean": 0.019722246113624574,
+      "se": 0.002542614332021388
+     },
+     "far": {
+      "mean": 0.024540080062132905,
+      "se": 0.00466804798325744
+     }
+    },
+    "S8": {
+     "det_14": {
+      "mean": 0.7702118034618833,
+      "se": 0.03901430350509213
+     },
+     "fdp": {
+      "mean": 0.010251660965575988,
+      "se": 0.003479649589259145
+     },
+     "far": {
+      "mean": 0.005537096495532032,
+      "se": 0.0013957415397019676
+     }
+    }
+   }
+  },
+  "P2_concave": {
+   "desc": "non-decreasing concave CDF with chord cap",
+   "null": {
+    "20.0": {
+     "mean": 0.04693548387096774,
+     "se": 0.004612570778859496
+    },
+    "5.0": {
+     "mean": 0.14096774193548386,
+     "se": 0.01181557720192757
+    },
+    "2.0": {
+     "mean": 0.31709677419354837,
+     "se": 0.016922907449333086
+    }
+   },
+   "power": {
+    "S2": {
+     "det_14": {
+      "mean": 0.9061601909836237,
+      "se": 0.02248108797368222
+     },
+     "fdp": {
+      "mean": 0.019331326660680256,
+      "se": 0.002638006543424909
+     },
+     "far": {
+      "mean": 0.023930411302973756,
+      "se": 0.0047061998507542295
+     }
+    },
+    "S8": {
+     "det_14": {
+      "mean": 0.7695804903305703,
+      "se": 0.038481850817809506
+     },
+     "fdp": {
+      "mean": 0.010176231504961712,
+      "se": 0.0035569798030480227
+     },
+     "far": {
+      "mean": 0.005390517170887479,
+      "se": 0.001441548423240077
+     }
+    }
+   }
+  },
+  "P3_both": {
+   "desc": "smooth then concave",
+   "null": {
+    "20.0": {
+     "mean": 0.047903225806451614,
+     "se": 0.004893716764514561
+    },
+    "5.0": {
+     "mean": 0.14370967741935486,
+     "se": 0.012177096095283271
+    },
+    "2.0": {
+     "mean": 0.3185483870967742,
+     "se": 0.016937100739374506
+    }
+   },
+   "power": {
+    "S2": {
+     "det_14": {
+      "mean": 0.9061601909836237,
+      "se": 0.02248108797368222
+     },
+     "fdp": {
+      "mean": 0.019734564089658665,
+      "se": 0.0025353672744944673
+     },
+     "far": {
+      "mean": 0.024631055316863618,
+      "se": 0.0046805316561785324
+     }
+    },
+    "S8": {
+     "det_14": {
+      "mean": 0.7702118034618833,
+      "se": 0.03901430350509213
+     },
+     "fdp": {
+      "mean": 0.010236185664161209,
+      "se": 0.0035454083910806157
+     },
+     "far": {
+      "mean": 0.0055137913326231795,
+      "se": 0.0014158590481008996
+     }
+    }
+   }
+  }
+ },
+ "raw": [
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 20.0,
+   "seed": 40000,
+   "fwer": 0.03225806451612903,
+   "max_over_s": 0.03225806451612903
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 20.0,
+   "seed": 40001,
+   "fwer": 0.06451612903225806,
+   "max_over_s": 0.06451612903225806
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 20.0,
+   "seed": 40002,
+   "fwer": 0.05806451612903226,
+   "max_over_s": 0.05806451612903226
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 20.0,
+   "seed": 40004,
+   "fwer": 0.05806451612903226,
+   "max_over_s": 0.05806451612903226
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 20.0,
+   "seed": 40003,
+   "fwer": 0.03870967741935484,
+   "max_over_s": 0.03870967741935484
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 20.0,
+   "seed": 40005,
+   "fwer": 0.035483870967741936,
+   "max_over_s": 0.035483870967741936
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 20.0,
+   "seed": 40006,
+   "fwer": 0.07741935483870968,
+   "max_over_s": 0.07741935483870968
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 20.0,
+   "seed": 40008,
+   "fwer": 0.016129032258064516,
+   "max_over_s": 0.016129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 20.0,
+   "seed": 40007,
+   "fwer": 0.07419354838709677,
+   "max_over_s": 0.07419354838709677
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 20.0,
+   "seed": 40009,
+   "fwer": 0.07096774193548387,
+   "max_over_s": 0.07096774193548387
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 20.0,
+   "seed": 40010,
+   "fwer": 0.054838709677419356,
+   "max_over_s": 0.054838709677419356
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 20.0,
+   "seed": 40011,
+   "fwer": 0.07741935483870968,
+   "max_over_s": 0.07741935483870968
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 20.0,
+   "seed": 40012,
+   "fwer": 0.04516129032258064,
+   "max_over_s": 0.04516129032258064
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 20.0,
+   "seed": 40013,
+   "fwer": 0.041935483870967745,
+   "max_over_s": 0.041935483870967745
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 20.0,
+   "seed": 40014,
+   "fwer": 0.041935483870967745,
+   "max_over_s": 0.041935483870967745
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 20.0,
+   "seed": 40015,
+   "fwer": 0.02258064516129032,
+   "max_over_s": 0.02258064516129032
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 20.0,
+   "seed": 40016,
+   "fwer": 0.02903225806451613,
+   "max_over_s": 0.02903225806451613
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 20.0,
+   "seed": 40017,
+   "fwer": 0.02903225806451613,
+   "max_over_s": 0.02903225806451613
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 20.0,
+   "seed": 40018,
+   "fwer": 0.054838709677419356,
+   "max_over_s": 0.054838709677419356
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 20.0,
+   "seed": 40019,
+   "fwer": 0.0064516129032258064,
+   "max_over_s": 0.0064516129032258064
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 20.0,
+   "seed": 40000,
+   "fwer": 0.035483870967741936,
+   "max_over_s": 0.035483870967741936
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 20.0,
+   "seed": 40001,
+   "fwer": 0.05806451612903226,
+   "max_over_s": 0.05806451612903226
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 20.0,
+   "seed": 40002,
+   "fwer": 0.06129032258064516,
+   "max_over_s": 0.06129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 20.0,
+   "seed": 40003,
+   "fwer": 0.054838709677419356,
+   "max_over_s": 0.054838709677419356
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 20.0,
+   "seed": 40004,
+   "fwer": 0.054838709677419356,
+   "max_over_s": 0.054838709677419356
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 20.0,
+   "seed": 40005,
+   "fwer": 0.035483870967741936,
+   "max_over_s": 0.035483870967741936
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 20.0,
+   "seed": 40006,
+   "fwer": 0.07741935483870968,
+   "max_over_s": 0.07741935483870968
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 20.0,
+   "seed": 40007,
+   "fwer": 0.07741935483870968,
+   "max_over_s": 0.07741935483870968
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 20.0,
+   "seed": 40008,
+   "fwer": 0.016129032258064516,
+   "max_over_s": 0.016129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 20.0,
+   "seed": 40009,
+   "fwer": 0.07096774193548387,
+   "max_over_s": 0.07096774193548387
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 20.0,
+   "seed": 40010,
+   "fwer": 0.06129032258064516,
+   "max_over_s": 0.06129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 20.0,
+   "seed": 40011,
+   "fwer": 0.08387096774193549,
+   "max_over_s": 0.08387096774193549
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 20.0,
+   "seed": 40012,
+   "fwer": 0.041935483870967745,
+   "max_over_s": 0.041935483870967745
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 20.0,
+   "seed": 40013,
+   "fwer": 0.041935483870967745,
+   "max_over_s": 0.041935483870967745
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 20.0,
+   "seed": 40014,
+   "fwer": 0.041935483870967745,
+   "max_over_s": 0.041935483870967745
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 20.0,
+   "seed": 40015,
+   "fwer": 0.02258064516129032,
+   "max_over_s": 0.02258064516129032
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 20.0,
+   "seed": 40016,
+   "fwer": 0.02903225806451613,
+   "max_over_s": 0.02903225806451613
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 20.0,
+   "seed": 40017,
+   "fwer": 0.025806451612903226,
+   "max_over_s": 0.025806451612903226
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 20.0,
+   "seed": 40018,
+   "fwer": 0.054838709677419356,
+   "max_over_s": 0.054838709677419356
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 20.0,
+   "seed": 40019,
+   "fwer": 0.0064516129032258064,
+   "max_over_s": 0.0064516129032258064
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 20.0,
+   "seed": 40000,
+   "fwer": 0.035483870967741936,
+   "max_over_s": 0.035483870967741936
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 20.0,
+   "seed": 40001,
+   "fwer": 0.06451612903225806,
+   "max_over_s": 0.06451612903225806
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 20.0,
+   "seed": 40002,
+   "fwer": 0.05806451612903226,
+   "max_over_s": 0.05806451612903226
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 20.0,
+   "seed": 40003,
+   "fwer": 0.041935483870967745,
+   "max_over_s": 0.041935483870967745
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 20.0,
+   "seed": 40004,
+   "fwer": 0.05161290322580645,
+   "max_over_s": 0.05161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 20.0,
+   "seed": 40005,
+   "fwer": 0.035483870967741936,
+   "max_over_s": 0.035483870967741936
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 20.0,
+   "seed": 40006,
+   "fwer": 0.07741935483870968,
+   "max_over_s": 0.07741935483870968
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 20.0,
+   "seed": 40007,
+   "fwer": 0.07419354838709677,
+   "max_over_s": 0.07419354838709677
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 20.0,
+   "seed": 40008,
+   "fwer": 0.016129032258064516,
+   "max_over_s": 0.016129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 20.0,
+   "seed": 40009,
+   "fwer": 0.07096774193548387,
+   "max_over_s": 0.07096774193548387
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 20.0,
+   "seed": 40010,
+   "fwer": 0.05806451612903226,
+   "max_over_s": 0.05806451612903226
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 20.0,
+   "seed": 40011,
+   "fwer": 0.08064516129032258,
+   "max_over_s": 0.08064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 20.0,
+   "seed": 40012,
+   "fwer": 0.04516129032258064,
+   "max_over_s": 0.04516129032258064
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 20.0,
+   "seed": 40013,
+   "fwer": 0.041935483870967745,
+   "max_over_s": 0.041935483870967745
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 20.0,
+   "seed": 40014,
+   "fwer": 0.041935483870967745,
+   "max_over_s": 0.041935483870967745
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 20.0,
+   "seed": 40015,
+   "fwer": 0.02258064516129032,
+   "max_over_s": 0.02258064516129032
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 20.0,
+   "seed": 40016,
+   "fwer": 0.02903225806451613,
+   "max_over_s": 0.02903225806451613
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 20.0,
+   "seed": 40017,
+   "fwer": 0.03225806451612903,
+   "max_over_s": 0.03225806451612903
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 20.0,
+   "seed": 40018,
+   "fwer": 0.054838709677419356,
+   "max_over_s": 0.054838709677419356
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 20.0,
+   "seed": 40019,
+   "fwer": 0.0064516129032258064,
+   "max_over_s": 0.0064516129032258064
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 20.0,
+   "seed": 40000,
+   "fwer": 0.035483870967741936,
+   "max_over_s": 0.035483870967741936
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 20.0,
+   "seed": 40001,
+   "fwer": 0.05806451612903226,
+   "max_over_s": 0.05806451612903226
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 20.0,
+   "seed": 40002,
+   "fwer": 0.06129032258064516,
+   "max_over_s": 0.06129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 20.0,
+   "seed": 40003,
+   "fwer": 0.054838709677419356,
+   "max_over_s": 0.054838709677419356
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 20.0,
+   "seed": 40004,
+   "fwer": 0.05806451612903226,
+   "max_over_s": 0.05806451612903226
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 20.0,
+   "seed": 40005,
+   "fwer": 0.035483870967741936,
+   "max_over_s": 0.035483870967741936
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 20.0,
+   "seed": 40006,
+   "fwer": 0.07741935483870968,
+   "max_over_s": 0.07741935483870968
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 20.0,
+   "seed": 40007,
+   "fwer": 0.07741935483870968,
+   "max_over_s": 0.07741935483870968
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 20.0,
+   "seed": 40008,
+   "fwer": 0.016129032258064516,
+   "max_over_s": 0.016129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 20.0,
+   "seed": 40009,
+   "fwer": 0.07096774193548387,
+   "max_over_s": 0.07096774193548387
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 20.0,
+   "seed": 40010,
+   "fwer": 0.06129032258064516,
+   "max_over_s": 0.06129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 20.0,
+   "seed": 40011,
+   "fwer": 0.08709677419354839,
+   "max_over_s": 0.08709677419354839
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 20.0,
+   "seed": 40012,
+   "fwer": 0.041935483870967745,
+   "max_over_s": 0.041935483870967745
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 20.0,
+   "seed": 40013,
+   "fwer": 0.041935483870967745,
+   "max_over_s": 0.041935483870967745
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 20.0,
+   "seed": 40014,
+   "fwer": 0.041935483870967745,
+   "max_over_s": 0.041935483870967745
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 20.0,
+   "seed": 40015,
+   "fwer": 0.02258064516129032,
+   "max_over_s": 0.02258064516129032
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 20.0,
+   "seed": 40016,
+   "fwer": 0.02903225806451613,
+   "max_over_s": 0.02903225806451613
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 20.0,
+   "seed": 40017,
+   "fwer": 0.025806451612903226,
+   "max_over_s": 0.025806451612903226
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 20.0,
+   "seed": 40018,
+   "fwer": 0.054838709677419356,
+   "max_over_s": 0.054838709677419356
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 20.0,
+   "seed": 40019,
+   "fwer": 0.0064516129032258064,
+   "max_over_s": 0.0064516129032258064
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 5.0,
+   "seed": 41000,
+   "fwer": 0.2129032258064516,
+   "max_over_s": 0.2129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 5.0,
+   "seed": 41001,
+   "fwer": 0.07741935483870968,
+   "max_over_s": 0.07741935483870968
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 5.0,
+   "seed": 41002,
+   "fwer": 0.11290322580645161,
+   "max_over_s": 0.11290322580645161
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 5.0,
+   "seed": 41003,
+   "fwer": 0.22903225806451613,
+   "max_over_s": 0.22903225806451613
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 5.0,
+   "seed": 41004,
+   "fwer": 0.11612903225806452,
+   "max_over_s": 0.11612903225806452
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 5.0,
+   "seed": 41005,
+   "fwer": 0.14193548387096774,
+   "max_over_s": 0.14193548387096774
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 5.0,
+   "seed": 41006,
+   "fwer": 0.14516129032258066,
+   "max_over_s": 0.14516129032258066
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 5.0,
+   "seed": 41007,
+   "fwer": 0.13870967741935483,
+   "max_over_s": 0.13870967741935483
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 5.0,
+   "seed": 41008,
+   "fwer": 0.11935483870967742,
+   "max_over_s": 0.11935483870967742
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 5.0,
+   "seed": 41009,
+   "fwer": 0.06774193548387097,
+   "max_over_s": 0.06774193548387097
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 5.0,
+   "seed": 41010,
+   "fwer": 0.2032258064516129,
+   "max_over_s": 0.2032258064516129
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 5.0,
+   "seed": 41011,
+   "fwer": 0.04838709677419355,
+   "max_over_s": 0.04838709677419355
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 5.0,
+   "seed": 41012,
+   "fwer": 0.2161290322580645,
+   "max_over_s": 0.2161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 5.0,
+   "seed": 41013,
+   "fwer": 0.11612903225806452,
+   "max_over_s": 0.11612903225806452
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 5.0,
+   "seed": 41014,
+   "fwer": 0.14838709677419354,
+   "max_over_s": 0.14838709677419354
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 5.0,
+   "seed": 41015,
+   "fwer": 0.1064516129032258,
+   "max_over_s": 0.1064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 5.0,
+   "seed": 41016,
+   "fwer": 0.15161290322580645,
+   "max_over_s": 0.15161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 5.0,
+   "seed": 41017,
+   "fwer": 0.2064516129032258,
+   "max_over_s": 0.2064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 5.0,
+   "seed": 41018,
+   "fwer": 0.08064516129032258,
+   "max_over_s": 0.08064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 5.0,
+   "seed": 41019,
+   "fwer": 0.16129032258064516,
+   "max_over_s": 0.16129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 5.0,
+   "seed": 41000,
+   "fwer": 0.2161290322580645,
+   "max_over_s": 0.2161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 5.0,
+   "seed": 41001,
+   "fwer": 0.08064516129032258,
+   "max_over_s": 0.08064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 5.0,
+   "seed": 41002,
+   "fwer": 0.12258064516129032,
+   "max_over_s": 0.12258064516129032
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 5.0,
+   "seed": 41003,
+   "fwer": 0.23548387096774193,
+   "max_over_s": 0.23548387096774193
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 5.0,
+   "seed": 41004,
+   "fwer": 0.11612903225806452,
+   "max_over_s": 0.11612903225806452
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 5.0,
+   "seed": 41005,
+   "fwer": 0.14193548387096774,
+   "max_over_s": 0.14193548387096774
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 5.0,
+   "seed": 41006,
+   "fwer": 0.15161290322580645,
+   "max_over_s": 0.15161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 5.0,
+   "seed": 41007,
+   "fwer": 0.13548387096774195,
+   "max_over_s": 0.13548387096774195
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 5.0,
+   "seed": 41008,
+   "fwer": 0.11935483870967742,
+   "max_over_s": 0.11935483870967742
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 5.0,
+   "seed": 41009,
+   "fwer": 0.07096774193548387,
+   "max_over_s": 0.07096774193548387
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 5.0,
+   "seed": 41010,
+   "fwer": 0.2064516129032258,
+   "max_over_s": 0.2064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 5.0,
+   "seed": 41011,
+   "fwer": 0.05161290322580645,
+   "max_over_s": 0.05161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 5.0,
+   "seed": 41012,
+   "fwer": 0.21935483870967742,
+   "max_over_s": 0.21935483870967742
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 5.0,
+   "seed": 41013,
+   "fwer": 0.11290322580645161,
+   "max_over_s": 0.11290322580645161
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 5.0,
+   "seed": 41014,
+   "fwer": 0.15161290322580645,
+   "max_over_s": 0.15161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 5.0,
+   "seed": 41015,
+   "fwer": 0.1,
+   "max_over_s": 0.1
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 5.0,
+   "seed": 41016,
+   "fwer": 0.16774193548387098,
+   "max_over_s": 0.16774193548387098
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 5.0,
+   "seed": 41017,
+   "fwer": 0.2032258064516129,
+   "max_over_s": 0.2032258064516129
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 5.0,
+   "seed": 41018,
+   "fwer": 0.08064516129032258,
+   "max_over_s": 0.08064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 5.0,
+   "seed": 41019,
+   "fwer": 0.16774193548387098,
+   "max_over_s": 0.16774193548387098
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 5.0,
+   "seed": 41000,
+   "fwer": 0.2161290322580645,
+   "max_over_s": 0.2161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 5.0,
+   "seed": 41001,
+   "fwer": 0.08064516129032258,
+   "max_over_s": 0.08064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 5.0,
+   "seed": 41002,
+   "fwer": 0.11612903225806452,
+   "max_over_s": 0.11612903225806452
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 5.0,
+   "seed": 41003,
+   "fwer": 0.22903225806451613,
+   "max_over_s": 0.22903225806451613
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 5.0,
+   "seed": 41004,
+   "fwer": 0.11612903225806452,
+   "max_over_s": 0.11612903225806452
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 5.0,
+   "seed": 41005,
+   "fwer": 0.14193548387096774,
+   "max_over_s": 0.14193548387096774
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 5.0,
+   "seed": 41006,
+   "fwer": 0.14516129032258066,
+   "max_over_s": 0.14516129032258066
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 5.0,
+   "seed": 41007,
+   "fwer": 0.13225806451612904,
+   "max_over_s": 0.13225806451612904
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 5.0,
+   "seed": 41008,
+   "fwer": 0.11935483870967742,
+   "max_over_s": 0.11935483870967742
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 5.0,
+   "seed": 41009,
+   "fwer": 0.07096774193548387,
+   "max_over_s": 0.07096774193548387
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 5.0,
+   "seed": 41010,
+   "fwer": 0.2064516129032258,
+   "max_over_s": 0.2064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 5.0,
+   "seed": 41011,
+   "fwer": 0.04838709677419355,
+   "max_over_s": 0.04838709677419355
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 5.0,
+   "seed": 41012,
+   "fwer": 0.2161290322580645,
+   "max_over_s": 0.2161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 5.0,
+   "seed": 41013,
+   "fwer": 0.11612903225806452,
+   "max_over_s": 0.11612903225806452
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 5.0,
+   "seed": 41014,
+   "fwer": 0.14838709677419354,
+   "max_over_s": 0.14838709677419354
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 5.0,
+   "seed": 41015,
+   "fwer": 0.10967741935483871,
+   "max_over_s": 0.10967741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 5.0,
+   "seed": 41016,
+   "fwer": 0.16129032258064516,
+   "max_over_s": 0.16129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 5.0,
+   "seed": 41017,
+   "fwer": 0.2064516129032258,
+   "max_over_s": 0.2064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 5.0,
+   "seed": 41018,
+   "fwer": 0.07741935483870968,
+   "max_over_s": 0.07741935483870968
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 5.0,
+   "seed": 41019,
+   "fwer": 0.16129032258064516,
+   "max_over_s": 0.16129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 5.0,
+   "seed": 41000,
+   "fwer": 0.21935483870967742,
+   "max_over_s": 0.21935483870967742
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 5.0,
+   "seed": 41001,
+   "fwer": 0.08064516129032258,
+   "max_over_s": 0.08064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 5.0,
+   "seed": 41002,
+   "fwer": 0.12258064516129032,
+   "max_over_s": 0.12258064516129032
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 5.0,
+   "seed": 41003,
+   "fwer": 0.24516129032258063,
+   "max_over_s": 0.24516129032258063
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 5.0,
+   "seed": 41004,
+   "fwer": 0.11612903225806452,
+   "max_over_s": 0.11612903225806452
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 5.0,
+   "seed": 41005,
+   "fwer": 0.14193548387096774,
+   "max_over_s": 0.14193548387096774
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 5.0,
+   "seed": 41006,
+   "fwer": 0.15161290322580645,
+   "max_over_s": 0.15161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 5.0,
+   "seed": 41007,
+   "fwer": 0.13548387096774195,
+   "max_over_s": 0.13548387096774195
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 5.0,
+   "seed": 41008,
+   "fwer": 0.11935483870967742,
+   "max_over_s": 0.11935483870967742
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 5.0,
+   "seed": 41009,
+   "fwer": 0.07096774193548387,
+   "max_over_s": 0.07096774193548387
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 5.0,
+   "seed": 41010,
+   "fwer": 0.2064516129032258,
+   "max_over_s": 0.2064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 5.0,
+   "seed": 41011,
+   "fwer": 0.05161290322580645,
+   "max_over_s": 0.05161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 5.0,
+   "seed": 41012,
+   "fwer": 0.21935483870967742,
+   "max_over_s": 0.21935483870967742
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 5.0,
+   "seed": 41013,
+   "fwer": 0.11290322580645161,
+   "max_over_s": 0.11290322580645161
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 5.0,
+   "seed": 41014,
+   "fwer": 0.15483870967741936,
+   "max_over_s": 0.15483870967741936
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 5.0,
+   "seed": 41015,
+   "fwer": 0.1032258064516129,
+   "max_over_s": 0.1032258064516129
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 5.0,
+   "seed": 41016,
+   "fwer": 0.16774193548387098,
+   "max_over_s": 0.16774193548387098
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 5.0,
+   "seed": 41017,
+   "fwer": 0.2032258064516129,
+   "max_over_s": 0.2032258064516129
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 5.0,
+   "seed": 41018,
+   "fwer": 0.08387096774193549,
+   "max_over_s": 0.08387096774193549
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 5.0,
+   "seed": 41019,
+   "fwer": 0.16774193548387098,
+   "max_over_s": 0.16774193548387098
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 2.0,
+   "seed": 42000,
+   "fwer": 0.2838709677419355,
+   "max_over_s": 0.2838709677419355
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 2.0,
+   "seed": 42001,
+   "fwer": 0.4612903225806452,
+   "max_over_s": 0.4612903225806452
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 2.0,
+   "seed": 42002,
+   "fwer": 0.3161290322580645,
+   "max_over_s": 0.3161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 2.0,
+   "seed": 42003,
+   "fwer": 0.2967741935483871,
+   "max_over_s": 0.2967741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 2.0,
+   "seed": 42004,
+   "fwer": 0.25161290322580643,
+   "max_over_s": 0.25161290322580643
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 2.0,
+   "seed": 42005,
+   "fwer": 0.34838709677419355,
+   "max_over_s": 0.34838709677419355
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 2.0,
+   "seed": 42006,
+   "fwer": 0.3193548387096774,
+   "max_over_s": 0.3193548387096774
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 2.0,
+   "seed": 42007,
+   "fwer": 0.32903225806451614,
+   "max_over_s": 0.32903225806451614
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 2.0,
+   "seed": 42008,
+   "fwer": 0.23548387096774193,
+   "max_over_s": 0.23548387096774193
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 2.0,
+   "seed": 42009,
+   "fwer": 0.3032258064516129,
+   "max_over_s": 0.3032258064516129
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 2.0,
+   "seed": 42010,
+   "fwer": 0.3096774193548387,
+   "max_over_s": 0.3096774193548387
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 2.0,
+   "seed": 42011,
+   "fwer": 0.47096774193548385,
+   "max_over_s": 0.47096774193548385
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 2.0,
+   "seed": 42012,
+   "fwer": 0.22258064516129034,
+   "max_over_s": 0.22258064516129034
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 2.0,
+   "seed": 42013,
+   "fwer": 0.267741935483871,
+   "max_over_s": 0.267741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 2.0,
+   "seed": 42014,
+   "fwer": 0.3548387096774194,
+   "max_over_s": 0.3548387096774194
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 2.0,
+   "seed": 42015,
+   "fwer": 0.4,
+   "max_over_s": 0.4
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 2.0,
+   "seed": 42016,
+   "fwer": 0.36129032258064514,
+   "max_over_s": 0.36129032258064514
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 2.0,
+   "seed": 42017,
+   "fwer": 0.15161290322580645,
+   "max_over_s": 0.15161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 2.0,
+   "seed": 42018,
+   "fwer": 0.3225806451612903,
+   "max_over_s": 0.3225806451612903
+  },
+  {
+   "kind": "null",
+   "strategy": "P0_raw",
+   "r_true": 2.0,
+   "seed": 42019,
+   "fwer": 0.2838709677419355,
+   "max_over_s": 0.2838709677419355
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 2.0,
+   "seed": 42000,
+   "fwer": 0.27741935483870966,
+   "max_over_s": 0.27741935483870966
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 2.0,
+   "seed": 42001,
+   "fwer": 0.45806451612903226,
+   "max_over_s": 0.45806451612903226
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 2.0,
+   "seed": 42002,
+   "fwer": 0.31290322580645163,
+   "max_over_s": 0.31290322580645163
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 2.0,
+   "seed": 42003,
+   "fwer": 0.2967741935483871,
+   "max_over_s": 0.2967741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 2.0,
+   "seed": 42004,
+   "fwer": 0.25483870967741934,
+   "max_over_s": 0.25483870967741934
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 2.0,
+   "seed": 42005,
+   "fwer": 0.36129032258064514,
+   "max_over_s": 0.36129032258064514
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 2.0,
+   "seed": 42006,
+   "fwer": 0.32903225806451614,
+   "max_over_s": 0.32903225806451614
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 2.0,
+   "seed": 42007,
+   "fwer": 0.32903225806451614,
+   "max_over_s": 0.32903225806451614
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 2.0,
+   "seed": 42008,
+   "fwer": 0.23548387096774193,
+   "max_over_s": 0.23548387096774193
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 2.0,
+   "seed": 42009,
+   "fwer": 0.3064516129032258,
+   "max_over_s": 0.3064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 2.0,
+   "seed": 42010,
+   "fwer": 0.3032258064516129,
+   "max_over_s": 0.3032258064516129
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 2.0,
+   "seed": 42011,
+   "fwer": 0.46774193548387094,
+   "max_over_s": 0.46774193548387094
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 2.0,
+   "seed": 42012,
+   "fwer": 0.23548387096774193,
+   "max_over_s": 0.23548387096774193
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 2.0,
+   "seed": 42013,
+   "fwer": 0.2709677419354839,
+   "max_over_s": 0.2709677419354839
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 2.0,
+   "seed": 42014,
+   "fwer": 0.36451612903225805,
+   "max_over_s": 0.36451612903225805
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 2.0,
+   "seed": 42015,
+   "fwer": 0.4129032258064516,
+   "max_over_s": 0.4129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 2.0,
+   "seed": 42016,
+   "fwer": 0.36774193548387096,
+   "max_over_s": 0.36774193548387096
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 2.0,
+   "seed": 42017,
+   "fwer": 0.14838709677419354,
+   "max_over_s": 0.14838709677419354
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 2.0,
+   "seed": 42018,
+   "fwer": 0.3225806451612903,
+   "max_over_s": 0.3225806451612903
+  },
+  {
+   "kind": "null",
+   "strategy": "P1_smooth3",
+   "r_true": 2.0,
+   "seed": 42019,
+   "fwer": 0.2903225806451613,
+   "max_over_s": 0.2903225806451613
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 2.0,
+   "seed": 42000,
+   "fwer": 0.2838709677419355,
+   "max_over_s": 0.2838709677419355
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 2.0,
+   "seed": 42001,
+   "fwer": 0.45806451612903226,
+   "max_over_s": 0.45806451612903226
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 2.0,
+   "seed": 42002,
+   "fwer": 0.3193548387096774,
+   "max_over_s": 0.3193548387096774
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 2.0,
+   "seed": 42003,
+   "fwer": 0.2967741935483871,
+   "max_over_s": 0.2967741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 2.0,
+   "seed": 42004,
+   "fwer": 0.25806451612903225,
+   "max_over_s": 0.25806451612903225
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 2.0,
+   "seed": 42005,
+   "fwer": 0.35161290322580646,
+   "max_over_s": 0.35161290322580646
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 2.0,
+   "seed": 42006,
+   "fwer": 0.33225806451612905,
+   "max_over_s": 0.33225806451612905
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 2.0,
+   "seed": 42007,
+   "fwer": 0.32903225806451614,
+   "max_over_s": 0.32903225806451614
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 2.0,
+   "seed": 42008,
+   "fwer": 0.23548387096774193,
+   "max_over_s": 0.23548387096774193
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 2.0,
+   "seed": 42009,
+   "fwer": 0.3032258064516129,
+   "max_over_s": 0.3032258064516129
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 2.0,
+   "seed": 42010,
+   "fwer": 0.31290322580645163,
+   "max_over_s": 0.31290322580645163
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 2.0,
+   "seed": 42011,
+   "fwer": 0.47096774193548385,
+   "max_over_s": 0.47096774193548385
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 2.0,
+   "seed": 42012,
+   "fwer": 0.22258064516129034,
+   "max_over_s": 0.22258064516129034
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 2.0,
+   "seed": 42013,
+   "fwer": 0.27741935483870966,
+   "max_over_s": 0.27741935483870966
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 2.0,
+   "seed": 42014,
+   "fwer": 0.36774193548387096,
+   "max_over_s": 0.36774193548387096
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 2.0,
+   "seed": 42015,
+   "fwer": 0.4032258064516129,
+   "max_over_s": 0.4032258064516129
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 2.0,
+   "seed": 42016,
+   "fwer": 0.36129032258064514,
+   "max_over_s": 0.36129032258064514
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 2.0,
+   "seed": 42017,
+   "fwer": 0.14838709677419354,
+   "max_over_s": 0.14838709677419354
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 2.0,
+   "seed": 42018,
+   "fwer": 0.3225806451612903,
+   "max_over_s": 0.3225806451612903
+  },
+  {
+   "kind": "null",
+   "strategy": "P2_concave",
+   "r_true": 2.0,
+   "seed": 42019,
+   "fwer": 0.2870967741935484,
+   "max_over_s": 0.2870967741935484
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 2.0,
+   "seed": 42000,
+   "fwer": 0.2806451612903226,
+   "max_over_s": 0.2806451612903226
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 2.0,
+   "seed": 42001,
+   "fwer": 0.45806451612903226,
+   "max_over_s": 0.45806451612903226
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 2.0,
+   "seed": 42002,
+   "fwer": 0.31290322580645163,
+   "max_over_s": 0.31290322580645163
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 2.0,
+   "seed": 42003,
+   "fwer": 0.3,
+   "max_over_s": 0.3
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 2.0,
+   "seed": 42004,
+   "fwer": 0.2645161290322581,
+   "max_over_s": 0.2645161290322581
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 2.0,
+   "seed": 42005,
+   "fwer": 0.36129032258064514,
+   "max_over_s": 0.36129032258064514
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 2.0,
+   "seed": 42006,
+   "fwer": 0.32903225806451614,
+   "max_over_s": 0.32903225806451614
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 2.0,
+   "seed": 42007,
+   "fwer": 0.32903225806451614,
+   "max_over_s": 0.32903225806451614
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 2.0,
+   "seed": 42008,
+   "fwer": 0.23548387096774193,
+   "max_over_s": 0.23548387096774193
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 2.0,
+   "seed": 42009,
+   "fwer": 0.3064516129032258,
+   "max_over_s": 0.3064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 2.0,
+   "seed": 42010,
+   "fwer": 0.3064516129032258,
+   "max_over_s": 0.3064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 2.0,
+   "seed": 42011,
+   "fwer": 0.46774193548387094,
+   "max_over_s": 0.46774193548387094
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 2.0,
+   "seed": 42012,
+   "fwer": 0.23548387096774193,
+   "max_over_s": 0.23548387096774193
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 2.0,
+   "seed": 42013,
+   "fwer": 0.2709677419354839,
+   "max_over_s": 0.2709677419354839
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 2.0,
+   "seed": 42014,
+   "fwer": 0.36451612903225805,
+   "max_over_s": 0.36451612903225805
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 2.0,
+   "seed": 42015,
+   "fwer": 0.4161290322580645,
+   "max_over_s": 0.4161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 2.0,
+   "seed": 42016,
+   "fwer": 0.3709677419354839,
+   "max_over_s": 0.3709677419354839
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 2.0,
+   "seed": 42017,
+   "fwer": 0.14838709677419354,
+   "max_over_s": 0.14838709677419354
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 2.0,
+   "seed": 42018,
+   "fwer": 0.3225806451612903,
+   "max_over_s": 0.3225806451612903
+  },
+  {
+   "kind": "null",
+   "strategy": "P3_both",
+   "r_true": 2.0,
+   "seed": 42019,
+   "fwer": 0.2903225806451613,
+   "max_over_s": 0.2903225806451613
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S2",
+   "seed": 50002,
+   "det_14": 0.96,
+   "fdp": 0.002851033499643621,
+   "far": 0.0040858018386108275
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S2",
+   "seed": 50000,
+   "det_14": 1.0,
+   "fdp": 0.02108433734939759,
+   "far": 0.03684210526315789
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S2",
+   "seed": 50001,
+   "det_14": 0.9411764705882353,
+   "fdp": 0.01896813353566009,
+   "far": 0.07861635220125786
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S2",
+   "seed": 50003,
+   "det_14": 0.96,
+   "fdp": 0.036827195467422094,
+   "far": 0.038011695906432746
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S2",
+   "seed": 50004,
+   "det_14": 0.95,
+   "fdp": 0.030977734753146177,
+   "far": 0.014228546020453535
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S2",
+   "seed": 50005,
+   "det_14": 0.92,
+   "fdp": 0.0159798149705635,
+   "far": 0.01255783212161269
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S2",
+   "seed": 50006,
+   "det_14": 0.8148148148148148,
+   "fdp": 0.02713487629688747,
+   "far": 0.019871420222092345
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S2",
+   "seed": 50008,
+   "det_14": 0.875,
+   "fdp": 0.011666666666666667,
+   "far": 0.02443280977312391
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S2",
+   "seed": 50007,
+   "det_14": 0.875,
+   "fdp": 0.015785861358956762,
+   "far": 0.033478893740902474
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S2",
+   "seed": 50009,
+   "det_14": 0.7631578947368421,
+   "fdp": 0.0025789813023855577,
+   "far": 0.004819277108433735
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S2",
+   "seed": 50010,
+   "det_14": 0.9545454545454546,
+   "fdp": 0.013914656771799629,
+   "far": 0.008756567425569177
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S2",
+   "seed": 50011,
+   "det_14": 0.6875,
+   "fdp": 0.006922592825676526,
+   "far": 0.02178217821782178
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S2",
+   "seed": 50012,
+   "det_14": 1.0,
+   "fdp": 0.013610888710968775,
+   "far": 0.009381898454746136
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S2",
+   "seed": 50013,
+   "det_14": 1.0,
+   "fdp": 0.023682200152788387,
+   "far": 0.028258887876025523
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S2",
+   "seed": 50014,
+   "det_14": 0.85,
+   "fdp": 0.035856573705179286,
+   "far": 0.011941618752764263
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S2",
+   "seed": 50015,
+   "det_14": 0.9473684210526315,
+   "fdp": 0.029118136439267885,
+   "far": 0.028
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S2",
+   "seed": 50000,
+   "det_14": 1.0,
+   "fdp": 0.021722846441947566,
+   "far": 0.038157894736842106
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S2",
+   "seed": 50001,
+   "det_14": 0.9411764705882353,
+   "fdp": 0.0196078431372549,
+   "far": 0.08176100628930817
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S2",
+   "seed": 50002,
+   "det_14": 0.96,
+   "fdp": 0.004940014114326041,
+   "far": 0.007150153217568948
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S2",
+   "seed": 50003,
+   "det_14": 0.96,
+   "fdp": 0.036645525017618044,
+   "far": 0.038011695906432746
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S2",
+   "seed": 50004,
+   "det_14": 0.95,
+   "fdp": 0.030828516377649325,
+   "far": 0.014228546020453535
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S2",
+   "seed": 50005,
+   "det_14": 0.92,
+   "fdp": 0.018440905280804692,
+   "far": 0.014540647719762063
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S2",
+   "seed": 50006,
+   "det_14": 0.8148148148148148,
+   "fdp": 0.02711323763955343,
+   "far": 0.019871420222092345
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S2",
+   "seed": 50007,
+   "det_14": 0.875,
+   "fdp": 0.015785861358956762,
+   "far": 0.033478893740902474
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S2",
+   "seed": 50008,
+   "det_14": 0.875,
+   "fdp": 0.012479201331114808,
+   "far": 0.02617801047120419
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S2",
+   "seed": 50009,
+   "det_14": 0.7631578947368421,
+   "fdp": 0.0038338658146964857,
+   "far": 0.007228915662650603
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S2",
+   "seed": 50010,
+   "det_14": 0.9545454545454546,
+   "fdp": 0.013837638376383764,
+   "far": 0.008756567425569177
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S2",
+   "seed": 50011,
+   "det_14": 0.6875,
+   "fdp": 0.007476635514018692,
+   "far": 0.023762376237623763
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S2",
+   "seed": 50012,
+   "det_14": 1.0,
+   "fdp": 0.014354066985645933,
+   "far": 0.009933774834437087
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S2",
+   "seed": 50013,
+   "det_14": 1.0,
+   "fdp": 0.025095057034220533,
+   "far": 0.0300820419325433
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S2",
+   "seed": 50014,
+   "det_14": 0.85,
+   "fdp": 0.03430079155672823,
+   "far": 0.011499336576735958
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S2",
+   "seed": 50015,
+   "det_14": 0.9473684210526315,
+   "fdp": 0.029093931837073983,
+   "far": 0.028
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S2",
+   "seed": 50000,
+   "det_14": 1.0,
+   "fdp": 0.021052631578947368,
+   "far": 0.03684210526315789
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S2",
+   "seed": 50001,
+   "det_14": 0.9411764705882353,
+   "fdp": 0.019711902956785442,
+   "far": 0.08176100628930817
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S2",
+   "seed": 50002,
+   "det_14": 0.96,
+   "fdp": 0.0042643923240938165,
+   "far": 0.006128702757916241
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S2",
+   "seed": 50003,
+   "det_14": 0.96,
+   "fdp": 0.0368532955350815,
+   "far": 0.038011695906432746
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S2",
+   "seed": 50004,
+   "det_14": 0.95,
+   "fdp": 0.030917874396135265,
+   "far": 0.014228546020453535
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S2",
+   "seed": 50005,
+   "det_14": 0.92,
+   "fdp": 0.016006739679865205,
+   "far": 0.01255783212161269
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S2",
+   "seed": 50006,
+   "det_14": 0.8148148148148148,
+   "fdp": 0.027005559968228753,
+   "far": 0.019871420222092345
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S2",
+   "seed": 50007,
+   "det_14": 0.875,
+   "fdp": 0.01577503429355281,
+   "far": 0.033478893740902474
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S2",
+   "seed": 50008,
+   "det_14": 0.875,
+   "fdp": 0.011618257261410789,
+   "far": 0.02443280977312391
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S2",
+   "seed": 50009,
+   "det_14": 0.7631578947368421,
+   "fdp": 0.003215434083601286,
+   "far": 0.006024096385542169
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S2",
+   "seed": 50010,
+   "det_14": 0.9545454545454546,
+   "fdp": 0.013914656771799629,
+   "far": 0.008756567425569177
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S2",
+   "seed": 50011,
+   "det_14": 0.6875,
+   "fdp": 0.0075282308657465494,
+   "far": 0.023762376237623763
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S2",
+   "seed": 50012,
+   "det_14": 1.0,
+   "fdp": 0.01282051282051282,
+   "far": 0.008830022075055188
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S2",
+   "seed": 50014,
+   "det_14": 0.85,
+   "fdp": 0.03576158940397351,
+   "far": 0.011941618752764263
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S2",
+   "seed": 50013,
+   "det_14": 1.0,
+   "fdp": 0.02366412213740458,
+   "far": 0.028258887876025523
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S2",
+   "seed": 50015,
+   "det_14": 0.9473684210526315,
+   "fdp": 0.029190992493744787,
+   "far": 0.028
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S2",
+   "seed": 50000,
+   "det_14": 1.0,
+   "fdp": 0.021722846441947566,
+   "far": 0.038157894736842106
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S2",
+   "seed": 50001,
+   "det_14": 0.9411764705882353,
+   "fdp": 0.019593067068575734,
+   "far": 0.08176100628930817
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S2",
+   "seed": 50002,
+   "det_14": 0.96,
+   "fdp": 0.004940014114326041,
+   "far": 0.007150153217568948
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S2",
+   "seed": 50003,
+   "det_14": 0.96,
+   "fdp": 0.03651685393258427,
+   "far": 0.038011695906432746
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S2",
+   "seed": 50004,
+   "det_14": 0.95,
+   "fdp": 0.030798845043310877,
+   "far": 0.014228546020453535
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S2",
+   "seed": 50005,
+   "det_14": 0.92,
+   "fdp": 0.018379281537176273,
+   "far": 0.014540647719762063
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S2",
+   "seed": 50006,
+   "det_14": 0.8148148148148148,
+   "fdp": 0.027070063694267517,
+   "far": 0.019871420222092345
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S2",
+   "seed": 50008,
+   "det_14": 0.875,
+   "fdp": 0.012458471760797342,
+   "far": 0.02617801047120419
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S2",
+   "seed": 50007,
+   "det_14": 0.875,
+   "fdp": 0.016415868673050615,
+   "far": 0.034934497816593885
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S2",
+   "seed": 50009,
+   "det_14": 0.7631578947368421,
+   "fdp": 0.0038240917782026767,
+   "far": 0.007228915662650603
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S2",
+   "seed": 50010,
+   "det_14": 0.9545454545454546,
+   "fdp": 0.013774104683195593,
+   "far": 0.008756567425569177
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S2",
+   "seed": 50011,
+   "det_14": 0.6875,
+   "fdp": 0.007476635514018692,
+   "far": 0.023762376237623763
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S2",
+   "seed": 50012,
+   "det_14": 1.0,
+   "fdp": 0.014331210191082803,
+   "far": 0.009933774834437087
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S2",
+   "seed": 50014,
+   "det_14": 0.85,
+   "fdp": 0.03430079155672823,
+   "far": 0.011499336576735958
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S2",
+   "seed": 50013,
+   "det_14": 1.0,
+   "fdp": 0.025056947608200455,
+   "far": 0.0300820419325433
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S8",
+   "seed": 51000,
+   "det_14": 0.7777777777777778,
+   "fdp": 0.011544011544011544,
+   "far": 0.00699912510936133
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S8",
+   "seed": 51001,
+   "det_14": 0.6521739130434783,
+   "fdp": 0.028368794326241134,
+   "far": 0.00777000777000777
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S2",
+   "seed": 50015,
+   "det_14": 0.9473684210526315,
+   "fdp": 0.029093931837073983,
+   "far": 0.028
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S8",
+   "seed": 51002,
+   "det_14": 0.7777777777777778,
+   "fdp": 0.015128593040847202,
+   "far": 0.007535795026375283
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S8",
+   "seed": 51003,
+   "det_14": 0.9090909090909091,
+   "fdp": 0.00631911532385466,
+   "far": 0.001996007984031936
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S8",
+   "seed": 51004,
+   "det_14": 0.875,
+   "fdp": 0.002844950213371266,
+   "far": 0.005698005698005698
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S8",
+   "seed": 51005,
+   "det_14": 0.7272727272727273,
+   "fdp": 0.0056947608200455585,
+   "far": 0.00382262996941896
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S8",
+   "seed": 51006,
+   "det_14": 0.8571428571428571,
+   "fdp": 0.05434782608695652,
+   "far": 0.020080321285140562
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S8",
+   "seed": 51007,
+   "det_14": 0.8888888888888888,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S8",
+   "seed": 51008,
+   "det_14": 0.875,
+   "fdp": 0.0026019080659150044,
+   "far": 0.0035885167464114833
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S8",
+   "seed": 51009,
+   "det_14": 0.8888888888888888,
+   "fdp": 0.0054005400540054005,
+   "far": 0.006230529595015576
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S8",
+   "seed": 51010,
+   "det_14": 0.47058823529411764,
+   "fdp": 0.02594810379241517,
+   "far": 0.017252820172528202
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S8",
+   "seed": 51011,
+   "det_14": 0.9444444444444444,
+   "fdp": 0.008686210640608035,
+   "far": 0.006168080185042405
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S8",
+   "seed": 51012,
+   "det_14": 0.5882352941176471,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S8",
+   "seed": 51013,
+   "det_14": 0.4666666666666667,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S8",
+   "seed": 51015,
+   "det_14": 0.7692307692307693,
+   "fdp": 0.0021008403361344537,
+   "far": 0.0017467248908296944
+  },
+  {
+   "kind": "power",
+   "strategy": "P0_raw",
+   "scenario": "S8",
+   "seed": 51014,
+   "det_14": 0.782608695652174,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S8",
+   "seed": 51000,
+   "det_14": 0.7777777777777778,
+   "fdp": 0.010014306151645207,
+   "far": 0.006124234470691163
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S8",
+   "seed": 51001,
+   "det_14": 0.6521739130434783,
+   "fdp": 0.02702702702702703,
+   "far": 0.007381507381507382
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S8",
+   "seed": 51002,
+   "det_14": 0.8333333333333334,
+   "fdp": 0.015037593984962405,
+   "far": 0.007535795026375283
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S8",
+   "seed": 51003,
+   "det_14": 0.9090909090909091,
+   "fdp": 0.00625,
+   "far": 0.001996007984031936
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S8",
+   "seed": 51004,
+   "det_14": 0.9375,
+   "fdp": 0.002770083102493075,
+   "far": 0.005698005698005698
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S8",
+   "seed": 51005,
+   "det_14": 0.6818181818181818,
+   "fdp": 0.0056947608200455585,
+   "far": 0.00382262996941896
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S8",
+   "seed": 51006,
+   "det_14": 0.8571428571428571,
+   "fdp": 0.05170068027210884,
+   "far": 0.019076305220883535
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S8",
+   "seed": 51007,
+   "det_14": 0.8888888888888888,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S8",
+   "seed": 51009,
+   "det_14": 0.8888888888888888,
+   "fdp": 0.00530035335689046,
+   "far": 0.006230529595015576
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S8",
+   "seed": 51008,
+   "det_14": 0.875,
+   "fdp": 0.0025974025974025974,
+   "far": 0.0035885167464114833
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S8",
+   "seed": 51010,
+   "det_14": 0.47058823529411764,
+   "fdp": 0.02574257425742574,
+   "far": 0.017252820172528202
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S8",
+   "seed": 51011,
+   "det_14": 0.9444444444444444,
+   "fdp": 0.008676789587852495,
+   "far": 0.006168080185042405
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S8",
+   "seed": 51012,
+   "det_14": 0.5882352941176471,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S8",
+   "seed": 51013,
+   "det_14": 0.4666666666666667,
+   "fdp": 0.0011185682326621924,
+   "far": 0.0019723865877712033
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S8",
+   "seed": 51014,
+   "det_14": 0.782608695652174,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "P1_smooth3",
+   "scenario": "S8",
+   "seed": 51015,
+   "det_14": 0.7692307692307693,
+   "fdp": 0.0020964360587002098,
+   "far": 0.0017467248908296944
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S8",
+   "seed": 51000,
+   "det_14": 0.7777777777777778,
+   "fdp": 0.00872093023255814,
+   "far": 0.005249343832020997
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S8",
+   "seed": 51001,
+   "det_14": 0.6521739130434783,
+   "fdp": 0.026836158192090395,
+   "far": 0.007381507381507382
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S8",
+   "seed": 51002,
+   "det_14": 0.7777777777777778,
+   "fdp": 0.014992503748125937,
+   "far": 0.007535795026375283
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S8",
+   "seed": 51003,
+   "det_14": 0.9090909090909091,
+   "fdp": 0.006279434850863423,
+   "far": 0.001996007984031936
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S8",
+   "seed": 51004,
+   "det_14": 0.9375,
+   "fdp": 0.0027624309392265192,
+   "far": 0.005698005698005698
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S8",
+   "seed": 51005,
+   "det_14": 0.7272727272727273,
+   "fdp": 0.005668934240362812,
+   "far": 0.00382262996941896
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S8",
+   "seed": 51006,
+   "det_14": 0.8571428571428571,
+   "fdp": 0.05298913043478261,
+   "far": 0.01957831325301205
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S8",
+   "seed": 51007,
+   "det_14": 0.8888888888888888,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S8",
+   "seed": 51008,
+   "det_14": 0.875,
+   "fdp": 0.0025906735751295338,
+   "far": 0.0035885167464114833
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S8",
+   "seed": 51009,
+   "det_14": 0.8888888888888888,
+   "fdp": 0.005291005291005291,
+   "far": 0.006230529595015576
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S8",
+   "seed": 51010,
+   "det_14": 0.47058823529411764,
+   "fdp": 0.025896414342629483,
+   "far": 0.017252820172528202
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S8",
+   "seed": 51011,
+   "det_14": 0.9444444444444444,
+   "fdp": 0.008695652173913044,
+   "far": 0.006168080185042405
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S8",
+   "seed": 51012,
+   "det_14": 0.5882352941176471,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S8",
+   "seed": 51013,
+   "det_14": 0.4666666666666667,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S8",
+   "seed": 51014,
+   "det_14": 0.782608695652174,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "P2_concave",
+   "scenario": "S8",
+   "seed": 51015,
+   "det_14": 0.7692307692307693,
+   "fdp": 0.0020964360587002098,
+   "far": 0.0017467248908296944
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S8",
+   "seed": 51000,
+   "det_14": 0.7777777777777778,
+   "fdp": 0.008571428571428572,
+   "far": 0.005249343832020997
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S8",
+   "seed": 51001,
+   "det_14": 0.6521739130434783,
+   "fdp": 0.026988636363636364,
+   "far": 0.007381507381507382
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S8",
+   "seed": 51002,
+   "det_14": 0.8333333333333334,
+   "fdp": 0.015015015015015015,
+   "far": 0.007535795026375283
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S8",
+   "seed": 51003,
+   "det_14": 0.9090909090909091,
+   "fdp": 0.006259780907668232,
+   "far": 0.001996007984031936
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S8",
+   "seed": 51004,
+   "det_14": 0.9375,
+   "fdp": 0.002770083102493075,
+   "far": 0.005698005698005698
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S8",
+   "seed": 51005,
+   "det_14": 0.6818181818181818,
+   "fdp": 0.005681818181818182,
+   "far": 0.00382262996941896
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S8",
+   "seed": 51006,
+   "det_14": 0.8571428571428571,
+   "fdp": 0.05298913043478261,
+   "far": 0.01957831325301205
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S8",
+   "seed": 51007,
+   "det_14": 0.8888888888888888,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S8",
+   "seed": 51008,
+   "det_14": 0.875,
+   "fdp": 0.0025996533795493936,
+   "far": 0.0035885167464114833
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S8",
+   "seed": 51009,
+   "det_14": 0.8888888888888888,
+   "fdp": 0.0052863436123348016,
+   "far": 0.006230529595015576
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S8",
+   "seed": 51010,
+   "det_14": 0.47058823529411764,
+   "fdp": 0.02576808721506442,
+   "far": 0.017252820172528202
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S8",
+   "seed": 51011,
+   "det_14": 0.9444444444444444,
+   "fdp": 0.008639308855291577,
+   "far": 0.006168080185042405
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S8",
+   "seed": 51012,
+   "det_14": 0.5882352941176471,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S8",
+   "seed": 51013,
+   "det_14": 0.4666666666666667,
+   "fdp": 0.0011198208286674132,
+   "far": 0.0019723865877712033
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S8",
+   "seed": 51014,
+   "det_14": 0.782608695652174,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "P3_both",
+   "scenario": "S8",
+   "seed": 51015,
+   "det_14": 0.7692307692307693,
+   "fdp": 0.0020898641588296763,
+   "far": 0.0017467248908296944
+  }
+ ]
+}

@@ -1,0 +1,5043 @@
+{
+  "delay_profile": {
+    "all": {
+      "reference_days": 1275,
+      "share_by_lag": {
+        "0": 0.2820900788969726,
+        "1": 0.49792337321385544,
+        "3": 0.6617924652192134,
+        "7": 0.8138606987104017,
+        "14": 0.9090669282481766
+      }
+    },
+    "dev": {
+      "reference_days": 505,
+      "share_by_lag": {
+        "0": 0.2485367166954882,
+        "1": 0.4486642543549333,
+        "3": 0.6175303637028556,
+        "7": 0.7835002287959453,
+        "14": 0.8948457511030905
+      }
+    },
+    "heldout": {
+      "reference_days": 640,
+      "share_by_lag": {
+        "0": 0.3534794682675203,
+        "1": 0.6086796878620547,
+        "3": 0.7711546893771144,
+        "7": 0.8991362377324725,
+        "14": 0.9555748849445844
+      }
+    }
+  },
+  "negative_revisions_heldout": {
+    "by_reporting_date": {
+      "negative": 1490,
+      "cells": 896000,
+      "share": 0.0016629464285714286
+    },
+    "by_reference_date": {
+      "negative": 1310,
+      "cells": 896000,
+      "share": 0.0014620535714285714
+    },
+    "lags_1_7_by_reporting_date": 218
+  },
+  "negative_revisions_dev": {
+    "by_reporting_date": {
+      "negative": 3451,
+      "cells": 646400,
+      "share": 0.0053387995049504955
+    },
+    "by_reference_date": {
+      "negative": 3587,
+      "cells": 646400,
+      "share": 0.005549195544554455
+    },
+    "lags_1_7_by_reporting_date": 471
+  },
+  "arrivals_by_weekday": {
+    "dev": {
+      "Mon": {
+        "clipped_per_state_day": 8.91579861111111,
+        "net_per_state_day": 8.796006944444445,
+        "share_zero_days": 0.2777777777777778
+      },
+      "Tue": {
+        "clipped_per_state_day": 92.01128472222223,
+        "net_per_state_day": 91.390625,
+        "share_zero_days": 0.013888888888888888
+      },
+      "Wed": {
+        "clipped_per_state_day": 101.50173611111111,
+        "net_per_state_day": 100.65711805555556,
+        "share_zero_days": 0.0
+      },
+      "Thu": {
+        "clipped_per_state_day": 90.38975694444444,
+        "net_per_state_day": 89.62586805555556,
+        "share_zero_days": 0.0
+      },
+      "Fri": {
+        "clipped_per_state_day": 87.97916666666667,
+        "net_per_state_day": 87.05295138888889,
+        "share_zero_days": 0.0
+      },
+      "Sat": {
+        "clipped_per_state_day": 75.21917808219177,
+        "net_per_state_day": 74.58818493150685,
+        "share_zero_days": 0.0
+      },
+      "Sun": {
+        "clipped_per_state_day": 13.513020833333334,
+        "net_per_state_day": 13.366319444444445,
+        "share_zero_days": 0.4166666666666667
+      }
+    },
+    "heldout": {
+      "Mon": {
+        "clipped_per_state_day": 0.17,
+        "net_per_state_day": 0.169375,
+        "share_zero_days": 0.32
+      },
+      "Tue": {
+        "clipped_per_state_day": 44.284375,
+        "net_per_state_day": 43.973125,
+        "share_zero_days": 0.06
+      },
+      "Wed": {
+        "clipped_per_state_day": 45.794375,
+        "net_per_state_day": 45.579375,
+        "share_zero_days": 0.02
+      },
+      "Thu": {
+        "clipped_per_state_day": 40.608125,
+        "net_per_state_day": 40.37125,
+        "share_zero_days": 0.01
+      },
+      "Fri": {
+        "clipped_per_state_day": 37.243125,
+        "net_per_state_day": 37.0275,
+        "share_zero_days": 0.0
+      },
+      "Sat": {
+        "clipped_per_state_day": 31.950625,
+        "net_per_state_day": 31.74,
+        "share_zero_days": 0.01
+      },
+      "Sun": {
+        "clipped_per_state_day": 0.019375,
+        "net_per_state_day": 0.019375,
+        "share_zero_days": 0.96
+      }
+    }
+  },
+  "r1_clip_shares": {
+    "dev": {
+      "lower": 0.01881188118811881,
+      "upper": 0.07264851485148514,
+      "median": 16.342486608381407
+    },
+    "heldout": {
+      "lower": 0.128125,
+      "upper": 0.130625,
+      "median": 5.547918457945034
+    }
+  },
+  "closed_days": {
+    "dev": {
+      "Mon": 27,
+      "Tue": 0,
+      "Wed": 0,
+      "Thu": 0,
+      "Fri": 0,
+      "Sat": 0,
+      "Sun": 26
+    },
+    "heldout": {
+      "Mon": 86,
+      "Tue": 0,
+      "Wed": 0,
+      "Thu": 0,
+      "Fri": 0,
+      "Sat": 0,
+      "Sun": 100
+    },
+    "state_not_decayed_on_closed_days": true,
+    "max_abs_change_A_prev_over_closed_days": 0.0,
+    "alarms_on_closed_days_v2": 0
+  },
+  "weekday": {
+    "SB-DEVA-R v2": {
+      "Mon": {
+        "false_alarms": 0,
+        "nonelevated_cells": 541,
+        "far": 0.0,
+        "alarms": 46,
+        "elevated_alarms": 46,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.04343720491029273
+      },
+      "Tue": {
+        "false_alarms": 11,
+        "nonelevated_cells": 538,
+        "far": 0.020446096654275093,
+        "alarms": 477,
+        "elevated_alarms": 466,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.4387947269303202
+      },
+      "Wed": {
+        "false_alarms": 9,
+        "nonelevated_cells": 535,
+        "far": 0.016822429906542057,
+        "alarms": 478,
+        "elevated_alarms": 469,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.4403755868544601
+      },
+      "Thu": {
+        "false_alarms": 8,
+        "nonelevated_cells": 537,
+        "far": 0.0148975791433892,
+        "alarms": 487,
+        "elevated_alarms": 479,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.4506114769520226
+      },
+      "Fri": {
+        "false_alarms": 11,
+        "nonelevated_cells": 543,
+        "far": 0.020257826887661142,
+        "alarms": 472,
+        "elevated_alarms": 461,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.43614001892147586
+      },
+      "Sat": {
+        "false_alarms": 10,
+        "nonelevated_cells": 540,
+        "far": 0.018518518518518517,
+        "alarms": 482,
+        "elevated_alarms": 472,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.44528301886792454
+      },
+      "Sun": {
+        "false_alarms": 0,
+        "nonelevated_cells": 543,
+        "far": 0.0,
+        "alarms": 0,
+        "elevated_alarms": 0,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.0
+      }
+    },
+    "SB-DEVA-R legacy": {
+      "Mon": {
+        "false_alarms": 2,
+        "nonelevated_cells": 541,
+        "far": 0.0036968576709796672,
+        "alarms": 96,
+        "elevated_alarms": 94,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.08876298394711993
+      },
+      "Tue": {
+        "false_alarms": 22,
+        "nonelevated_cells": 538,
+        "far": 0.040892193308550186,
+        "alarms": 417,
+        "elevated_alarms": 395,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.371939736346516
+      },
+      "Wed": {
+        "false_alarms": 14,
+        "nonelevated_cells": 535,
+        "far": 0.026168224299065422,
+        "alarms": 470,
+        "elevated_alarms": 456,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.428169014084507
+      },
+      "Thu": {
+        "false_alarms": 15,
+        "nonelevated_cells": 537,
+        "far": 0.027932960893854747,
+        "alarms": 525,
+        "elevated_alarms": 510,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.4797742238946378
+      },
+      "Fri": {
+        "false_alarms": 13,
+        "nonelevated_cells": 543,
+        "far": 0.02394106813996317,
+        "alarms": 539,
+        "elevated_alarms": 526,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.49763481551561023
+      },
+      "Sat": {
+        "false_alarms": 18,
+        "nonelevated_cells": 540,
+        "far": 0.03333333333333333,
+        "alarms": 542,
+        "elevated_alarms": 524,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.49433962264150944
+      },
+      "Sun": {
+        "false_alarms": 7,
+        "nonelevated_cells": 543,
+        "far": 0.01289134438305709,
+        "alarms": 319,
+        "elevated_alarms": 312,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.29517502365184484
+      }
+    },
+    "SB-DEVA-P v2": {
+      "Mon": {
+        "false_alarms": 0,
+        "nonelevated_cells": 541,
+        "far": 0.0,
+        "alarms": 52,
+        "elevated_alarms": 52,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.049102927289896126
+      },
+      "Tue": {
+        "false_alarms": 15,
+        "nonelevated_cells": 538,
+        "far": 0.027881040892193308,
+        "alarms": 526,
+        "elevated_alarms": 511,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.4811676082862524
+      },
+      "Wed": {
+        "false_alarms": 10,
+        "nonelevated_cells": 535,
+        "far": 0.018691588785046728,
+        "alarms": 530,
+        "elevated_alarms": 520,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.48826291079812206
+      },
+      "Thu": {
+        "false_alarms": 10,
+        "nonelevated_cells": 537,
+        "far": 0.0186219739292365,
+        "alarms": 543,
+        "elevated_alarms": 533,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.5014111006585137
+      },
+      "Fri": {
+        "false_alarms": 13,
+        "nonelevated_cells": 543,
+        "far": 0.02394106813996317,
+        "alarms": 530,
+        "elevated_alarms": 517,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.489120151371807
+      },
+      "Sat": {
+        "false_alarms": 13,
+        "nonelevated_cells": 540,
+        "far": 0.024074074074074074,
+        "alarms": 536,
+        "elevated_alarms": 523,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.49339622641509434
+      },
+      "Sun": {
+        "false_alarms": 0,
+        "nonelevated_cells": 543,
+        "far": 0.0,
+        "alarms": 0,
+        "elevated_alarms": 0,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.0
+      }
+    },
+    "Seq-DEVA-R v2": {
+      "Mon": {
+        "false_alarms": 0,
+        "nonelevated_cells": 541,
+        "far": 0.0,
+        "alarms": 27,
+        "elevated_alarms": 27,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.025495750708215296
+      },
+      "Tue": {
+        "false_alarms": 7,
+        "nonelevated_cells": 538,
+        "far": 0.013011152416356878,
+        "alarms": 403,
+        "elevated_alarms": 396,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.3728813559322034
+      },
+      "Wed": {
+        "false_alarms": 4,
+        "nonelevated_cells": 535,
+        "far": 0.007476635514018692,
+        "alarms": 402,
+        "elevated_alarms": 398,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.37370892018779345
+      },
+      "Thu": {
+        "false_alarms": 5,
+        "nonelevated_cells": 537,
+        "far": 0.00931098696461825,
+        "alarms": 420,
+        "elevated_alarms": 415,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.39040451552210725
+      },
+      "Fri": {
+        "false_alarms": 6,
+        "nonelevated_cells": 543,
+        "far": 0.011049723756906077,
+        "alarms": 413,
+        "elevated_alarms": 407,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.38505203405865657
+      },
+      "Sat": {
+        "false_alarms": 7,
+        "nonelevated_cells": 540,
+        "far": 0.012962962962962963,
+        "alarms": 415,
+        "elevated_alarms": 408,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.3849056603773585
+      },
+      "Sun": {
+        "false_alarms": 0,
+        "nonelevated_cells": 543,
+        "far": 0.0,
+        "alarms": 0,
+        "elevated_alarms": 0,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.0
+      }
+    },
+    "v2 (pi=1)": {
+      "Mon": {
+        "false_alarms": 0,
+        "nonelevated_cells": 541,
+        "far": 0.0,
+        "alarms": 27,
+        "elevated_alarms": 27,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.025495750708215296
+      },
+      "Tue": {
+        "false_alarms": 8,
+        "nonelevated_cells": 538,
+        "far": 0.01486988847583643,
+        "alarms": 397,
+        "elevated_alarms": 389,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.3662900188323917
+      },
+      "Wed": {
+        "false_alarms": 4,
+        "nonelevated_cells": 535,
+        "far": 0.007476635514018692,
+        "alarms": 447,
+        "elevated_alarms": 443,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.415962441314554
+      },
+      "Thu": {
+        "false_alarms": 7,
+        "nonelevated_cells": 537,
+        "far": 0.01303538175046555,
+        "alarms": 477,
+        "elevated_alarms": 470,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.44214487300094074
+      },
+      "Fri": {
+        "false_alarms": 8,
+        "nonelevated_cells": 543,
+        "far": 0.014732965009208104,
+        "alarms": 463,
+        "elevated_alarms": 455,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.4304635761589404
+      },
+      "Sat": {
+        "false_alarms": 9,
+        "nonelevated_cells": 540,
+        "far": 0.016666666666666666,
+        "alarms": 466,
+        "elevated_alarms": 457,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.43113207547169813
+      },
+      "Sun": {
+        "false_alarms": 0,
+        "nonelevated_cells": 543,
+        "far": 0.0,
+        "alarms": 0,
+        "elevated_alarms": 0,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.0
+      }
+    },
+    "v2 (same-lag)": {
+      "Mon": {
+        "false_alarms": 0,
+        "nonelevated_cells": 541,
+        "far": 0.0,
+        "alarms": 28,
+        "elevated_alarms": 28,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.02644003777148253
+      },
+      "Tue": {
+        "false_alarms": 14,
+        "nonelevated_cells": 538,
+        "far": 0.026022304832713755,
+        "alarms": 467,
+        "elevated_alarms": 453,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.4265536723163842
+      },
+      "Wed": {
+        "false_alarms": 8,
+        "nonelevated_cells": 535,
+        "far": 0.014953271028037384,
+        "alarms": 467,
+        "elevated_alarms": 459,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.4309859154929577
+      },
+      "Thu": {
+        "false_alarms": 9,
+        "nonelevated_cells": 537,
+        "far": 0.01675977653631285,
+        "alarms": 484,
+        "elevated_alarms": 475,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.4468485418626529
+      },
+      "Fri": {
+        "false_alarms": 9,
+        "nonelevated_cells": 543,
+        "far": 0.016574585635359115,
+        "alarms": 463,
+        "elevated_alarms": 454,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.4295175023651845
+      },
+      "Sat": {
+        "false_alarms": 10,
+        "nonelevated_cells": 540,
+        "far": 0.018518518518518517,
+        "alarms": 463,
+        "elevated_alarms": 453,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.42735849056603775
+      },
+      "Sun": {
+        "false_alarms": 0,
+        "nonelevated_cells": 543,
+        "far": 0.0,
+        "alarms": 0,
+        "elevated_alarms": 0,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.0
+      }
+    },
+    "v2 (lag-0, same-lag mean)": {
+      "Mon": {
+        "false_alarms": 0,
+        "nonelevated_cells": 541,
+        "far": 0.0,
+        "alarms": 14,
+        "elevated_alarms": 14,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.013220018885741265
+      },
+      "Tue": {
+        "false_alarms": 21,
+        "nonelevated_cells": 538,
+        "far": 0.03903345724907063,
+        "alarms": 595,
+        "elevated_alarms": 574,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.5404896421845574
+      },
+      "Wed": {
+        "false_alarms": 15,
+        "nonelevated_cells": 535,
+        "far": 0.028037383177570093,
+        "alarms": 573,
+        "elevated_alarms": 558,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.523943661971831
+      },
+      "Thu": {
+        "false_alarms": 10,
+        "nonelevated_cells": 537,
+        "far": 0.0186219739292365,
+        "alarms": 542,
+        "elevated_alarms": 532,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.5004703668861712
+      },
+      "Fri": {
+        "false_alarms": 8,
+        "nonelevated_cells": 543,
+        "far": 0.014732965009208104,
+        "alarms": 481,
+        "elevated_alarms": 473,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.4474929044465468
+      },
+      "Sat": {
+        "false_alarms": 4,
+        "nonelevated_cells": 540,
+        "far": 0.007407407407407408,
+        "alarms": 425,
+        "elevated_alarms": 421,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.39716981132075474
+      },
+      "Sun": {
+        "false_alarms": 0,
+        "nonelevated_cells": 543,
+        "far": 0.0,
+        "alarms": 0,
+        "elevated_alarms": 0,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.0
+      }
+    },
+    "v2 (unclipped increments)": {
+      "Mon": {
+        "false_alarms": 0,
+        "nonelevated_cells": 541,
+        "far": 0.0,
+        "alarms": 46,
+        "elevated_alarms": 46,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.04343720491029273
+      },
+      "Tue": {
+        "false_alarms": 11,
+        "nonelevated_cells": 538,
+        "far": 0.020446096654275093,
+        "alarms": 477,
+        "elevated_alarms": 466,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.4387947269303202
+      },
+      "Wed": {
+        "false_alarms": 8,
+        "nonelevated_cells": 535,
+        "far": 0.014953271028037384,
+        "alarms": 475,
+        "elevated_alarms": 467,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.4384976525821596
+      },
+      "Thu": {
+        "false_alarms": 8,
+        "nonelevated_cells": 537,
+        "far": 0.0148975791433892,
+        "alarms": 487,
+        "elevated_alarms": 479,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.4506114769520226
+      },
+      "Fri": {
+        "false_alarms": 11,
+        "nonelevated_cells": 543,
+        "far": 0.020257826887661142,
+        "alarms": 472,
+        "elevated_alarms": 461,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.43614001892147586
+      },
+      "Sat": {
+        "false_alarms": 10,
+        "nonelevated_cells": 540,
+        "far": 0.018518518518518517,
+        "alarms": 481,
+        "elevated_alarms": 471,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.44433962264150945
+      },
+      "Sun": {
+        "false_alarms": 0,
+        "nonelevated_cells": 543,
+        "far": 0.0,
+        "alarms": 0,
+        "elevated_alarms": 0,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.0
+      }
+    },
+    "v2 (C_max=5000)": {
+      "Mon": {
+        "false_alarms": 0,
+        "nonelevated_cells": 541,
+        "far": 0.0,
+        "alarms": 58,
+        "elevated_alarms": 58,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.05476864966949953
+      },
+      "Tue": {
+        "false_alarms": 13,
+        "nonelevated_cells": 538,
+        "far": 0.024163568773234202,
+        "alarms": 553,
+        "elevated_alarms": 540,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.5084745762711864
+      },
+      "Wed": {
+        "false_alarms": 11,
+        "nonelevated_cells": 535,
+        "far": 0.020560747663551402,
+        "alarms": 548,
+        "elevated_alarms": 537,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.504225352112676
+      },
+      "Thu": {
+        "false_alarms": 11,
+        "nonelevated_cells": 537,
+        "far": 0.020484171322160148,
+        "alarms": 548,
+        "elevated_alarms": 537,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.5051740357478833
+      },
+      "Fri": {
+        "false_alarms": 12,
+        "nonelevated_cells": 543,
+        "far": 0.022099447513812154,
+        "alarms": 549,
+        "elevated_alarms": 537,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.5080416272469253
+      },
+      "Sat": {
+        "false_alarms": 13,
+        "nonelevated_cells": 540,
+        "far": 0.024074074074074074,
+        "alarms": 539,
+        "elevated_alarms": 526,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.4962264150943396
+      },
+      "Sun": {
+        "false_alarms": 0,
+        "nonelevated_cells": 543,
+        "far": 0.0,
+        "alarms": 0,
+        "elevated_alarms": 0,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.0
+      }
+    },
+    "v2 (legacy band)": {
+      "Mon": {
+        "false_alarms": 0,
+        "nonelevated_cells": 541,
+        "far": 0.0,
+        "alarms": 24,
+        "elevated_alarms": 24,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.0226628895184136
+      },
+      "Tue": {
+        "false_alarms": 9,
+        "nonelevated_cells": 538,
+        "far": 0.016728624535315983,
+        "alarms": 410,
+        "elevated_alarms": 401,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.3775894538606403
+      },
+      "Wed": {
+        "false_alarms": 6,
+        "nonelevated_cells": 535,
+        "far": 0.011214953271028037,
+        "alarms": 416,
+        "elevated_alarms": 410,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.38497652582159625
+      },
+      "Thu": {
+        "false_alarms": 6,
+        "nonelevated_cells": 537,
+        "far": 0.0111731843575419,
+        "alarms": 419,
+        "elevated_alarms": 413,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.3885230479774224
+      },
+      "Fri": {
+        "false_alarms": 7,
+        "nonelevated_cells": 543,
+        "far": 0.01289134438305709,
+        "alarms": 414,
+        "elevated_alarms": 407,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.38505203405865657
+      },
+      "Sat": {
+        "false_alarms": 9,
+        "nonelevated_cells": 540,
+        "far": 0.016666666666666666,
+        "alarms": 422,
+        "elevated_alarms": 413,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.389622641509434
+      },
+      "Sun": {
+        "false_alarms": 0,
+        "nonelevated_cells": 543,
+        "far": 0.0,
+        "alarms": 0,
+        "elevated_alarms": 0,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.0
+      }
+    },
+    "v2 (no closed-day skip)": {
+      "Mon": {
+        "false_alarms": 2,
+        "nonelevated_cells": 541,
+        "far": 0.0036968576709796672,
+        "alarms": 336,
+        "elevated_alarms": 334,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.3153918791312559
+      },
+      "Tue": {
+        "false_alarms": 11,
+        "nonelevated_cells": 538,
+        "far": 0.020446096654275093,
+        "alarms": 448,
+        "elevated_alarms": 437,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.4114877589453861
+      },
+      "Wed": {
+        "false_alarms": 8,
+        "nonelevated_cells": 535,
+        "far": 0.014953271028037384,
+        "alarms": 455,
+        "elevated_alarms": 447,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.4197183098591549
+      },
+      "Thu": {
+        "false_alarms": 8,
+        "nonelevated_cells": 537,
+        "far": 0.0148975791433892,
+        "alarms": 465,
+        "elevated_alarms": 457,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.4299153339604892
+      },
+      "Fri": {
+        "false_alarms": 11,
+        "nonelevated_cells": 543,
+        "far": 0.020257826887661142,
+        "alarms": 463,
+        "elevated_alarms": 452,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.42762535477767266
+      },
+      "Sat": {
+        "false_alarms": 12,
+        "nonelevated_cells": 540,
+        "far": 0.022222222222222223,
+        "alarms": 471,
+        "elevated_alarms": 459,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.4330188679245283
+      },
+      "Sun": {
+        "false_alarms": 7,
+        "nonelevated_cells": 543,
+        "far": 0.01289134438305709,
+        "alarms": 387,
+        "elevated_alarms": 380,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.3595080416272469
+      }
+    },
+    "v2 (lag-only delay)": {
+      "Mon": {
+        "false_alarms": 0,
+        "nonelevated_cells": 541,
+        "far": 0.0,
+        "alarms": 2,
+        "elevated_alarms": 2,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.0018885741265344666
+      },
+      "Tue": {
+        "false_alarms": 17,
+        "nonelevated_cells": 538,
+        "far": 0.031598513011152414,
+        "alarms": 501,
+        "elevated_alarms": 484,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.455743879472693
+      },
+      "Wed": {
+        "false_alarms": 11,
+        "nonelevated_cells": 535,
+        "far": 0.020560747663551402,
+        "alarms": 497,
+        "elevated_alarms": 486,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.4563380281690141
+      },
+      "Thu": {
+        "false_alarms": 9,
+        "nonelevated_cells": 537,
+        "far": 0.01675977653631285,
+        "alarms": 502,
+        "elevated_alarms": 493,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.46378174976481656
+      },
+      "Fri": {
+        "false_alarms": 11,
+        "nonelevated_cells": 543,
+        "far": 0.020257826887661142,
+        "alarms": 464,
+        "elevated_alarms": 453,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.42857142857142855
+      },
+      "Sat": {
+        "false_alarms": 10,
+        "nonelevated_cells": 540,
+        "far": 0.018518518518518517,
+        "alarms": 452,
+        "elevated_alarms": 442,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.4169811320754717
+      },
+      "Sun": {
+        "false_alarms": 0,
+        "nonelevated_cells": 543,
+        "far": 0.0,
+        "alarms": 0,
+        "elevated_alarms": 0,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.0
+      }
+    },
+    "v2 (14-day closure window)": {
+      "Mon": {
+        "false_alarms": 0,
+        "nonelevated_cells": 541,
+        "far": 0.0,
+        "alarms": 10,
+        "elevated_alarms": 10,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.009442870632672332
+      },
+      "Tue": {
+        "false_alarms": 11,
+        "nonelevated_cells": 538,
+        "far": 0.020446096654275093,
+        "alarms": 481,
+        "elevated_alarms": 470,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.4425612052730697
+      },
+      "Wed": {
+        "false_alarms": 9,
+        "nonelevated_cells": 535,
+        "far": 0.016822429906542057,
+        "alarms": 484,
+        "elevated_alarms": 475,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.4460093896713615
+      },
+      "Thu": {
+        "false_alarms": 8,
+        "nonelevated_cells": 537,
+        "far": 0.0148975791433892,
+        "alarms": 492,
+        "elevated_alarms": 484,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.4553151458137347
+      },
+      "Fri": {
+        "false_alarms": 11,
+        "nonelevated_cells": 543,
+        "far": 0.020257826887661142,
+        "alarms": 474,
+        "elevated_alarms": 463,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.4380321665089877
+      },
+      "Sat": {
+        "false_alarms": 10,
+        "nonelevated_cells": 540,
+        "far": 0.018518518518518517,
+        "alarms": 483,
+        "elevated_alarms": 473,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.44622641509433963
+      },
+      "Sun": {
+        "false_alarms": 0,
+        "nonelevated_cells": 543,
+        "far": 0.0,
+        "alarms": 0,
+        "elevated_alarms": 0,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.0
+      }
+    },
+    "MS-DEVA-R": {
+      "Mon": {
+        "false_alarms": 2,
+        "nonelevated_cells": 541,
+        "far": 0.0036968576709796672,
+        "alarms": 246,
+        "elevated_alarms": 244,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.23040604343720492
+      },
+      "Tue": {
+        "false_alarms": 5,
+        "nonelevated_cells": 538,
+        "far": 0.00929368029739777,
+        "alarms": 268,
+        "elevated_alarms": 263,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.24764595103578155
+      },
+      "Wed": {
+        "false_alarms": 2,
+        "nonelevated_cells": 535,
+        "far": 0.003738317757009346,
+        "alarms": 281,
+        "elevated_alarms": 279,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.2619718309859155
+      },
+      "Thu": {
+        "false_alarms": 2,
+        "nonelevated_cells": 537,
+        "far": 0.0037243947858473,
+        "alarms": 303,
+        "elevated_alarms": 301,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.2831608654750706
+      },
+      "Fri": {
+        "false_alarms": 2,
+        "nonelevated_cells": 543,
+        "far": 0.003683241252302026,
+        "alarms": 303,
+        "elevated_alarms": 301,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.2847682119205298
+      },
+      "Sat": {
+        "false_alarms": 3,
+        "nonelevated_cells": 540,
+        "far": 0.005555555555555556,
+        "alarms": 314,
+        "elevated_alarms": 311,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.29339622641509433
+      },
+      "Sun": {
+        "false_alarms": 2,
+        "nonelevated_cells": 543,
+        "far": 0.003683241252302026,
+        "alarms": 274,
+        "elevated_alarms": 272,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.25733207190160834
+      }
+    },
+    "DEVA-1d-R": {
+      "Mon": {
+        "false_alarms": 3,
+        "nonelevated_cells": 541,
+        "far": 0.005545286506469501,
+        "alarms": 76,
+        "elevated_alarms": 73,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.06893295561850803
+      },
+      "Tue": {
+        "false_alarms": 3,
+        "nonelevated_cells": 538,
+        "far": 0.0055762081784386614,
+        "alarms": 93,
+        "elevated_alarms": 90,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.0847457627118644
+      },
+      "Wed": {
+        "false_alarms": 5,
+        "nonelevated_cells": 535,
+        "far": 0.009345794392523364,
+        "alarms": 108,
+        "elevated_alarms": 103,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.09671361502347418
+      },
+      "Thu": {
+        "false_alarms": 5,
+        "nonelevated_cells": 537,
+        "far": 0.00931098696461825,
+        "alarms": 122,
+        "elevated_alarms": 117,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.11006585136406397
+      },
+      "Fri": {
+        "false_alarms": 5,
+        "nonelevated_cells": 543,
+        "far": 0.009208103130755065,
+        "alarms": 118,
+        "elevated_alarms": 113,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.10690633869441817
+      },
+      "Sat": {
+        "false_alarms": 1,
+        "nonelevated_cells": 540,
+        "far": 0.001851851851851852,
+        "alarms": 107,
+        "elevated_alarms": 106,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.1
+      },
+      "Sun": {
+        "false_alarms": 2,
+        "nonelevated_cells": 543,
+        "far": 0.003683241252302026,
+        "alarms": 85,
+        "elevated_alarms": 83,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.07852412488174078
+      }
+    },
+    "DEVA-1d-P": {
+      "Mon": {
+        "false_alarms": 4,
+        "nonelevated_cells": 541,
+        "far": 0.0073937153419593345,
+        "alarms": 122,
+        "elevated_alarms": 118,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.11142587346553352
+      },
+      "Tue": {
+        "false_alarms": 7,
+        "nonelevated_cells": 538,
+        "far": 0.013011152416356878,
+        "alarms": 163,
+        "elevated_alarms": 156,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.14689265536723164
+      },
+      "Wed": {
+        "false_alarms": 7,
+        "nonelevated_cells": 535,
+        "far": 0.013084112149532711,
+        "alarms": 200,
+        "elevated_alarms": 193,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.1812206572769953
+      },
+      "Thu": {
+        "false_alarms": 7,
+        "nonelevated_cells": 537,
+        "far": 0.01303538175046555,
+        "alarms": 239,
+        "elevated_alarms": 232,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.21825023518344308
+      },
+      "Fri": {
+        "false_alarms": 9,
+        "nonelevated_cells": 543,
+        "far": 0.016574585635359115,
+        "alarms": 236,
+        "elevated_alarms": 227,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.21475875118259224
+      },
+      "Sat": {
+        "false_alarms": 3,
+        "nonelevated_cells": 540,
+        "far": 0.005555555555555556,
+        "alarms": 227,
+        "elevated_alarms": 224,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.21132075471698114
+      },
+      "Sun": {
+        "false_alarms": 5,
+        "nonelevated_cells": 543,
+        "far": 0.009208103130755065,
+        "alarms": 146,
+        "elevated_alarms": 141,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.13339640491958374
+      }
+    },
+    "AVG-LAGS-R": {
+      "Mon": {
+        "false_alarms": 3,
+        "nonelevated_cells": 541,
+        "far": 0.005545286506469501,
+        "alarms": 75,
+        "elevated_alarms": 72,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.0679886685552408
+      },
+      "Tue": {
+        "false_alarms": 3,
+        "nonelevated_cells": 538,
+        "far": 0.0055762081784386614,
+        "alarms": 92,
+        "elevated_alarms": 89,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.08380414312617702
+      },
+      "Wed": {
+        "false_alarms": 5,
+        "nonelevated_cells": 535,
+        "far": 0.009345794392523364,
+        "alarms": 106,
+        "elevated_alarms": 101,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.09483568075117371
+      },
+      "Thu": {
+        "false_alarms": 5,
+        "nonelevated_cells": 537,
+        "far": 0.00931098696461825,
+        "alarms": 121,
+        "elevated_alarms": 116,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.10912511759172154
+      },
+      "Fri": {
+        "false_alarms": 5,
+        "nonelevated_cells": 543,
+        "far": 0.009208103130755065,
+        "alarms": 109,
+        "elevated_alarms": 104,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.09839167455061495
+      },
+      "Sat": {
+        "false_alarms": 1,
+        "nonelevated_cells": 540,
+        "far": 0.001851851851851852,
+        "alarms": 102,
+        "elevated_alarms": 101,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.09528301886792453
+      },
+      "Sun": {
+        "false_alarms": 2,
+        "nonelevated_cells": 543,
+        "far": 0.003683241252302026,
+        "alarms": 85,
+        "elevated_alarms": 83,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.07852412488174078
+      }
+    },
+    "B1_naive": {
+      "Mon": {
+        "false_alarms": 2,
+        "nonelevated_cells": 541,
+        "far": 0.0036968576709796672,
+        "alarms": 78,
+        "elevated_alarms": 76,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.07176581680830972
+      },
+      "Tue": {
+        "false_alarms": 3,
+        "nonelevated_cells": 538,
+        "far": 0.0055762081784386614,
+        "alarms": 90,
+        "elevated_alarms": 87,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.08192090395480225
+      },
+      "Wed": {
+        "false_alarms": 3,
+        "nonelevated_cells": 535,
+        "far": 0.005607476635514018,
+        "alarms": 117,
+        "elevated_alarms": 114,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.10704225352112676
+      },
+      "Thu": {
+        "false_alarms": 3,
+        "nonelevated_cells": 537,
+        "far": 0.00558659217877095,
+        "alarms": 118,
+        "elevated_alarms": 115,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.10818438381937912
+      },
+      "Fri": {
+        "false_alarms": 5,
+        "nonelevated_cells": 543,
+        "far": 0.009208103130755065,
+        "alarms": 117,
+        "elevated_alarms": 112,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.10596026490066225
+      },
+      "Sat": {
+        "false_alarms": 1,
+        "nonelevated_cells": 540,
+        "far": 0.001851851851851852,
+        "alarms": 109,
+        "elevated_alarms": 108,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.1018867924528302
+      },
+      "Sun": {
+        "false_alarms": 1,
+        "nonelevated_cells": 543,
+        "far": 0.001841620626151013,
+        "alarms": 88,
+        "elevated_alarms": 87,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.08230842005676443
+      }
+    },
+    "B2_wait": {
+      "Mon": {
+        "false_alarms": 10,
+        "nonelevated_cells": 541,
+        "far": 0.018484288354898338,
+        "alarms": 129,
+        "elevated_alarms": 119,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.11237016052880075
+      },
+      "Tue": {
+        "false_alarms": 14,
+        "nonelevated_cells": 538,
+        "far": 0.026022304832713755,
+        "alarms": 163,
+        "elevated_alarms": 149,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.14030131826741996
+      },
+      "Wed": {
+        "false_alarms": 14,
+        "nonelevated_cells": 535,
+        "far": 0.026168224299065422,
+        "alarms": 157,
+        "elevated_alarms": 143,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.13427230046948357
+      },
+      "Thu": {
+        "false_alarms": 6,
+        "nonelevated_cells": 537,
+        "far": 0.0111731843575419,
+        "alarms": 166,
+        "elevated_alarms": 160,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.15051740357478832
+      },
+      "Fri": {
+        "false_alarms": 6,
+        "nonelevated_cells": 543,
+        "far": 0.011049723756906077,
+        "alarms": 147,
+        "elevated_alarms": 141,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.13339640491958374
+      },
+      "Sat": {
+        "false_alarms": 6,
+        "nonelevated_cells": 540,
+        "far": 0.011111111111111112,
+        "alarms": 149,
+        "elevated_alarms": 143,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.1349056603773585
+      },
+      "Sun": {
+        "false_alarms": 8,
+        "nonelevated_cells": 543,
+        "far": 0.014732965009208104,
+        "alarms": 130,
+        "elevated_alarms": 122,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.11542100283822138
+      }
+    },
+    "B7_prov_bh": {
+      "Mon": {
+        "false_alarms": 0,
+        "nonelevated_cells": 541,
+        "far": 0.0,
+        "alarms": 0,
+        "elevated_alarms": 0,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.0
+      },
+      "Tue": {
+        "false_alarms": 27,
+        "nonelevated_cells": 538,
+        "far": 0.05018587360594796,
+        "alarms": 565,
+        "elevated_alarms": 538,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.5065913370998116
+      },
+      "Wed": {
+        "false_alarms": 9,
+        "nonelevated_cells": 535,
+        "far": 0.016822429906542057,
+        "alarms": 286,
+        "elevated_alarms": 277,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.26009389671361505
+      },
+      "Thu": {
+        "false_alarms": 4,
+        "nonelevated_cells": 537,
+        "far": 0.0074487895716946,
+        "alarms": 180,
+        "elevated_alarms": 176,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.16556914393226718
+      },
+      "Fri": {
+        "false_alarms": 3,
+        "nonelevated_cells": 543,
+        "far": 0.0055248618784530384,
+        "alarms": 182,
+        "elevated_alarms": 179,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.1693472090823084
+      },
+      "Sat": {
+        "false_alarms": 2,
+        "nonelevated_cells": 540,
+        "far": 0.003703703703703704,
+        "alarms": 136,
+        "elevated_alarms": 134,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.12641509433962264
+      },
+      "Sun": {
+        "false_alarms": 0,
+        "nonelevated_cells": 543,
+        "far": 0.0,
+        "alarms": 0,
+        "elevated_alarms": 0,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.0
+      }
+    },
+    "B3_cusum": {
+      "Mon": {
+        "false_alarms": 0,
+        "nonelevated_cells": 541,
+        "far": 0.0,
+        "alarms": 0,
+        "elevated_alarms": 0,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.0
+      },
+      "Tue": {
+        "false_alarms": 7,
+        "nonelevated_cells": 538,
+        "far": 0.013011152416356878,
+        "alarms": 149,
+        "elevated_alarms": 142,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.1337099811676083
+      },
+      "Wed": {
+        "false_alarms": 6,
+        "nonelevated_cells": 535,
+        "far": 0.011214953271028037,
+        "alarms": 164,
+        "elevated_alarms": 158,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.14835680751173708
+      },
+      "Thu": {
+        "false_alarms": 3,
+        "nonelevated_cells": 537,
+        "far": 0.00558659217877095,
+        "alarms": 175,
+        "elevated_alarms": 172,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.16180620884289745
+      },
+      "Fri": {
+        "false_alarms": 7,
+        "nonelevated_cells": 543,
+        "far": 0.01289134438305709,
+        "alarms": 186,
+        "elevated_alarms": 179,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.1693472090823084
+      },
+      "Sat": {
+        "false_alarms": 2,
+        "nonelevated_cells": 540,
+        "far": 0.003703703703703704,
+        "alarms": 174,
+        "elevated_alarms": 172,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.16226415094339622
+      },
+      "Sun": {
+        "false_alarms": 0,
+        "nonelevated_cells": 543,
+        "far": 0.0,
+        "alarms": 1,
+        "elevated_alarms": 1,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.000946073793755913
+      }
+    },
+    "B4_strict": {
+      "Mon": {
+        "false_alarms": 0,
+        "nonelevated_cells": 541,
+        "far": 0.0,
+        "alarms": 0,
+        "elevated_alarms": 0,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.0
+      },
+      "Tue": {
+        "false_alarms": 13,
+        "nonelevated_cells": 538,
+        "far": 0.024163568773234202,
+        "alarms": 244,
+        "elevated_alarms": 231,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.2175141242937853
+      },
+      "Wed": {
+        "false_alarms": 3,
+        "nonelevated_cells": 535,
+        "far": 0.005607476635514018,
+        "alarms": 125,
+        "elevated_alarms": 122,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.11455399061032864
+      },
+      "Thu": {
+        "false_alarms": 2,
+        "nonelevated_cells": 537,
+        "far": 0.0037243947858473,
+        "alarms": 99,
+        "elevated_alarms": 97,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.09125117591721543
+      },
+      "Fri": {
+        "false_alarms": 0,
+        "nonelevated_cells": 543,
+        "far": 0.0,
+        "alarms": 121,
+        "elevated_alarms": 121,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.11447492904446546
+      },
+      "Sat": {
+        "false_alarms": 1,
+        "nonelevated_cells": 540,
+        "far": 0.001851851851851852,
+        "alarms": 94,
+        "elevated_alarms": 93,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.08773584905660377
+      },
+      "Sun": {
+        "false_alarms": 0,
+        "nonelevated_cells": 543,
+        "far": 0.0,
+        "alarms": 1,
+        "elevated_alarms": 1,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.000946073793755913
+      }
+    },
+    "B4_relaxed": {
+      "Mon": {
+        "false_alarms": 0,
+        "nonelevated_cells": 541,
+        "far": 0.0,
+        "alarms": 0,
+        "elevated_alarms": 0,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.0
+      },
+      "Tue": {
+        "false_alarms": 26,
+        "nonelevated_cells": 538,
+        "far": 0.048327137546468404,
+        "alarms": 465,
+        "elevated_alarms": 439,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.4133709981167608
+      },
+      "Wed": {
+        "false_alarms": 18,
+        "nonelevated_cells": 535,
+        "far": 0.03364485981308411,
+        "alarms": 314,
+        "elevated_alarms": 296,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.27793427230046946
+      },
+      "Thu": {
+        "false_alarms": 10,
+        "nonelevated_cells": 537,
+        "far": 0.0186219739292365,
+        "alarms": 272,
+        "elevated_alarms": 262,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.2464722483537159
+      },
+      "Fri": {
+        "false_alarms": 13,
+        "nonelevated_cells": 543,
+        "far": 0.02394106813996317,
+        "alarms": 242,
+        "elevated_alarms": 229,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.21665089877010407
+      },
+      "Sat": {
+        "false_alarms": 8,
+        "nonelevated_cells": 540,
+        "far": 0.014814814814814815,
+        "alarms": 262,
+        "elevated_alarms": 254,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.23962264150943396
+      },
+      "Sun": {
+        "false_alarms": 0,
+        "nonelevated_cells": 543,
+        "far": 0.0,
+        "alarms": 1,
+        "elevated_alarms": 1,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.000946073793755913
+      }
+    },
+    "B4_Agg_relaxed": {
+      "Mon": {
+        "false_alarms": 23,
+        "nonelevated_cells": 541,
+        "far": 0.04251386321626617,
+        "alarms": 619,
+        "elevated_alarms": 596,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.562795089707271
+      },
+      "Tue": {
+        "false_alarms": 30,
+        "nonelevated_cells": 538,
+        "far": 0.055762081784386616,
+        "alarms": 649,
+        "elevated_alarms": 619,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.5828625235404896
+      },
+      "Wed": {
+        "false_alarms": 29,
+        "nonelevated_cells": 535,
+        "far": 0.05420560747663551,
+        "alarms": 684,
+        "elevated_alarms": 655,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.6150234741784038
+      },
+      "Thu": {
+        "false_alarms": 30,
+        "nonelevated_cells": 537,
+        "far": 0.055865921787709494,
+        "alarms": 713,
+        "elevated_alarms": 683,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.6425211665098777
+      },
+      "Fri": {
+        "false_alarms": 32,
+        "nonelevated_cells": 543,
+        "far": 0.058931860036832415,
+        "alarms": 724,
+        "elevated_alarms": 692,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.6546830652790918
+      },
+      "Sat": {
+        "false_alarms": 32,
+        "nonelevated_cells": 540,
+        "far": 0.05925925925925926,
+        "alarms": 742,
+        "elevated_alarms": 710,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.6698113207547169
+      },
+      "Sun": {
+        "false_alarms": 25,
+        "nonelevated_cells": 543,
+        "far": 0.04604051565377532,
+        "alarms": 668,
+        "elevated_alarms": 643,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.6083254493850521
+      }
+    },
+    "B5_nbexc": {
+      "Mon": {
+        "false_alarms": 0,
+        "nonelevated_cells": 541,
+        "far": 0.0,
+        "alarms": 1,
+        "elevated_alarms": 1,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.0009442870632672333
+      },
+      "Tue": {
+        "false_alarms": 21,
+        "nonelevated_cells": 538,
+        "far": 0.03903345724907063,
+        "alarms": 348,
+        "elevated_alarms": 327,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.307909604519774
+      },
+      "Wed": {
+        "false_alarms": 12,
+        "nonelevated_cells": 535,
+        "far": 0.022429906542056073,
+        "alarms": 243,
+        "elevated_alarms": 231,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.21690140845070421
+      },
+      "Thu": {
+        "false_alarms": 10,
+        "nonelevated_cells": 537,
+        "far": 0.0186219739292365,
+        "alarms": 229,
+        "elevated_alarms": 219,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.20602069614299154
+      },
+      "Fri": {
+        "false_alarms": 9,
+        "nonelevated_cells": 543,
+        "far": 0.016574585635359115,
+        "alarms": 223,
+        "elevated_alarms": 214,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.20245979186376536
+      },
+      "Sat": {
+        "false_alarms": 10,
+        "nonelevated_cells": 540,
+        "far": 0.018518518518518517,
+        "alarms": 239,
+        "elevated_alarms": 229,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.2160377358490566
+      },
+      "Sun": {
+        "false_alarms": 0,
+        "nonelevated_cells": 543,
+        "far": 0.0,
+        "alarms": 1,
+        "elevated_alarms": 1,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.000946073793755913
+      }
+    },
+    "B6_nowcast_cusum": {
+      "Mon": {
+        "false_alarms": 3,
+        "nonelevated_cells": 541,
+        "far": 0.005545286506469501,
+        "alarms": 90,
+        "elevated_alarms": 87,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.0821529745042493
+      },
+      "Tue": {
+        "false_alarms": 1,
+        "nonelevated_cells": 538,
+        "far": 0.0018587360594795538,
+        "alarms": 45,
+        "elevated_alarms": 44,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.04143126177024482
+      },
+      "Wed": {
+        "false_alarms": 3,
+        "nonelevated_cells": 535,
+        "far": 0.005607476635514018,
+        "alarms": 213,
+        "elevated_alarms": 210,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.19718309859154928
+      },
+      "Thu": {
+        "false_alarms": 19,
+        "nonelevated_cells": 537,
+        "far": 0.035381750465549346,
+        "alarms": 478,
+        "elevated_alarms": 459,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.431796801505174
+      },
+      "Fri": {
+        "false_alarms": 14,
+        "nonelevated_cells": 543,
+        "far": 0.02578268876611418,
+        "alarms": 418,
+        "elevated_alarms": 404,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.38221381267738885
+      },
+      "Sat": {
+        "false_alarms": 20,
+        "nonelevated_cells": 540,
+        "far": 0.037037037037037035,
+        "alarms": 453,
+        "elevated_alarms": 433,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.40849056603773587
+      },
+      "Sun": {
+        "false_alarms": 39,
+        "nonelevated_cells": 543,
+        "far": 0.0718232044198895,
+        "alarms": 636,
+        "elevated_alarms": 597,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.5648060548722801
+      }
+    },
+    "B8_bayes_nowcast": {
+      "Mon": {
+        "false_alarms": 13,
+        "nonelevated_cells": 541,
+        "far": 0.024029574861367836,
+        "alarms": 502,
+        "elevated_alarms": 489,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.46175637393767704
+      },
+      "Tue": {
+        "false_alarms": 20,
+        "nonelevated_cells": 538,
+        "far": 0.03717472118959108,
+        "alarms": 518,
+        "elevated_alarms": 498,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.4689265536723164
+      },
+      "Wed": {
+        "false_alarms": 14,
+        "nonelevated_cells": 535,
+        "far": 0.026168224299065422,
+        "alarms": 573,
+        "elevated_alarms": 559,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.5248826291079812
+      },
+      "Thu": {
+        "false_alarms": 17,
+        "nonelevated_cells": 537,
+        "far": 0.03165735567970205,
+        "alarms": 593,
+        "elevated_alarms": 576,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.541862652869238
+      },
+      "Fri": {
+        "false_alarms": 17,
+        "nonelevated_cells": 543,
+        "far": 0.03130755064456722,
+        "alarms": 610,
+        "elevated_alarms": 593,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.5610217596972564
+      },
+      "Sat": {
+        "false_alarms": 20,
+        "nonelevated_cells": 540,
+        "far": 0.037037037037037035,
+        "alarms": 624,
+        "elevated_alarms": 604,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.569811320754717
+      },
+      "Sun": {
+        "false_alarms": 17,
+        "nonelevated_cells": 543,
+        "far": 0.03130755064456722,
+        "alarms": 548,
+        "elevated_alarms": 531,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.5023651844843898
+      }
+    },
+    "B8_bayes_nowcast_strict": {
+      "Mon": {
+        "false_alarms": 13,
+        "nonelevated_cells": 541,
+        "far": 0.024029574861367836,
+        "alarms": 502,
+        "elevated_alarms": 489,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.46175637393767704
+      },
+      "Tue": {
+        "false_alarms": 20,
+        "nonelevated_cells": 538,
+        "far": 0.03717472118959108,
+        "alarms": 518,
+        "elevated_alarms": 498,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.4689265536723164
+      },
+      "Wed": {
+        "false_alarms": 14,
+        "nonelevated_cells": 535,
+        "far": 0.026168224299065422,
+        "alarms": 573,
+        "elevated_alarms": 559,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.5248826291079812
+      },
+      "Thu": {
+        "false_alarms": 17,
+        "nonelevated_cells": 537,
+        "far": 0.03165735567970205,
+        "alarms": 593,
+        "elevated_alarms": 576,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.541862652869238
+      },
+      "Fri": {
+        "false_alarms": 17,
+        "nonelevated_cells": 543,
+        "far": 0.03130755064456722,
+        "alarms": 610,
+        "elevated_alarms": 593,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.5610217596972564
+      },
+      "Sat": {
+        "false_alarms": 20,
+        "nonelevated_cells": 540,
+        "far": 0.037037037037037035,
+        "alarms": 624,
+        "elevated_alarms": 604,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.569811320754717
+      },
+      "Sun": {
+        "false_alarms": 17,
+        "nonelevated_cells": 543,
+        "far": 0.03130755064456722,
+        "alarms": 548,
+        "elevated_alarms": 531,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.5023651844843898
+      }
+    },
+    "e-LOND": {
+      "Mon": {
+        "false_alarms": 0,
+        "nonelevated_cells": 541,
+        "far": 0.0,
+        "alarms": 0,
+        "elevated_alarms": 0,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.0
+      },
+      "Tue": {
+        "false_alarms": 0,
+        "nonelevated_cells": 538,
+        "far": 0.0,
+        "alarms": 24,
+        "elevated_alarms": 24,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.022598870056497175
+      },
+      "Wed": {
+        "false_alarms": 0,
+        "nonelevated_cells": 535,
+        "far": 0.0,
+        "alarms": 21,
+        "elevated_alarms": 21,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.01971830985915493
+      },
+      "Thu": {
+        "false_alarms": 0,
+        "nonelevated_cells": 537,
+        "far": 0.0,
+        "alarms": 14,
+        "elevated_alarms": 14,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.01317027281279398
+      },
+      "Fri": {
+        "false_alarms": 0,
+        "nonelevated_cells": 543,
+        "far": 0.0,
+        "alarms": 28,
+        "elevated_alarms": 28,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.026490066225165563
+      },
+      "Sat": {
+        "false_alarms": 1,
+        "nonelevated_cells": 540,
+        "far": 0.001851851851851852,
+        "alarms": 15,
+        "elevated_alarms": 14,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.013207547169811321
+      },
+      "Sun": {
+        "false_alarms": 0,
+        "nonelevated_cells": 543,
+        "far": 0.0,
+        "alarms": 0,
+        "elevated_alarms": 0,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.0
+      }
+    },
+    "SR-e-detector": {
+      "Mon": {
+        "false_alarms": 0,
+        "nonelevated_cells": 541,
+        "far": 0.0,
+        "alarms": 0,
+        "elevated_alarms": 0,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.0
+      },
+      "Tue": {
+        "false_alarms": 1,
+        "nonelevated_cells": 538,
+        "far": 0.0018587360594795538,
+        "alarms": 114,
+        "elevated_alarms": 113,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.1064030131826742
+      },
+      "Wed": {
+        "false_alarms": 4,
+        "nonelevated_cells": 535,
+        "far": 0.007476635514018692,
+        "alarms": 114,
+        "elevated_alarms": 110,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.10328638497652583
+      },
+      "Thu": {
+        "false_alarms": 1,
+        "nonelevated_cells": 537,
+        "far": 0.00186219739292365,
+        "alarms": 107,
+        "elevated_alarms": 106,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.09971777986829727
+      },
+      "Fri": {
+        "false_alarms": 1,
+        "nonelevated_cells": 543,
+        "far": 0.001841620626151013,
+        "alarms": 130,
+        "elevated_alarms": 129,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.12204351939451277
+      },
+      "Sat": {
+        "false_alarms": 2,
+        "nonelevated_cells": 540,
+        "far": 0.003703703703703704,
+        "alarms": 130,
+        "elevated_alarms": 128,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.12075471698113208
+      },
+      "Sun": {
+        "false_alarms": 0,
+        "nonelevated_cells": 543,
+        "far": 0.0,
+        "alarms": 0,
+        "elevated_alarms": 0,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.0
+      }
+    },
+    "e-process-eBH": {
+      "Mon": {
+        "false_alarms": 17,
+        "nonelevated_cells": 541,
+        "far": 0.031423290203327174,
+        "alarms": 142,
+        "elevated_alarms": 125,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.11803588290840415
+      },
+      "Tue": {
+        "false_alarms": 259,
+        "nonelevated_cells": 538,
+        "far": 0.48141263940520446,
+        "alarms": 1032,
+        "elevated_alarms": 773,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.7278719397363466
+      },
+      "Wed": {
+        "false_alarms": 253,
+        "nonelevated_cells": 535,
+        "far": 0.47289719626168225,
+        "alarms": 1028,
+        "elevated_alarms": 775,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.7276995305164319
+      },
+      "Thu": {
+        "false_alarms": 249,
+        "nonelevated_cells": 537,
+        "far": 0.46368715083798884,
+        "alarms": 1027,
+        "elevated_alarms": 778,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.7318908748824082
+      },
+      "Fri": {
+        "false_alarms": 250,
+        "nonelevated_cells": 543,
+        "far": 0.4604051565377532,
+        "alarms": 1020,
+        "elevated_alarms": 770,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.7284768211920529
+      },
+      "Sat": {
+        "false_alarms": 250,
+        "nonelevated_cells": 540,
+        "far": 0.46296296296296297,
+        "alarms": 1021,
+        "elevated_alarms": 771,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.7273584905660377
+      },
+      "Sun": {
+        "false_alarms": 0,
+        "nonelevated_cells": 543,
+        "far": 0.0,
+        "alarms": 0,
+        "elevated_alarms": 0,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.0
+      }
+    },
+    "SB-DEVA-R v2 (dev-tuned alpha, FDP<=5%)": {
+      "Mon": {
+        "false_alarms": 0,
+        "nonelevated_cells": 541,
+        "far": 0.0,
+        "alarms": 58,
+        "elevated_alarms": 58,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.05476864966949953
+      },
+      "Tue": {
+        "false_alarms": 17,
+        "nonelevated_cells": 538,
+        "far": 0.031598513011152414,
+        "alarms": 553,
+        "elevated_alarms": 536,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.504708097928437
+      },
+      "Wed": {
+        "false_alarms": 13,
+        "nonelevated_cells": 535,
+        "far": 0.024299065420560748,
+        "alarms": 554,
+        "elevated_alarms": 541,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.507981220657277
+      },
+      "Thu": {
+        "false_alarms": 11,
+        "nonelevated_cells": 537,
+        "far": 0.020484171322160148,
+        "alarms": 553,
+        "elevated_alarms": 542,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.5098777046095955
+      },
+      "Fri": {
+        "false_alarms": 13,
+        "nonelevated_cells": 543,
+        "far": 0.02394106813996317,
+        "alarms": 558,
+        "elevated_alarms": 545,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.5156102175969726
+      },
+      "Sat": {
+        "false_alarms": 14,
+        "nonelevated_cells": 540,
+        "far": 0.025925925925925925,
+        "alarms": 558,
+        "elevated_alarms": 544,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.5132075471698113
+      },
+      "Sun": {
+        "false_alarms": 0,
+        "nonelevated_cells": 543,
+        "far": 0.0,
+        "alarms": 0,
+        "elevated_alarms": 0,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.0
+      }
+    },
+    "SB-DEVA-R v2 (dev-tuned alpha, FDP<=7%)": {
+      "Mon": {
+        "false_alarms": 0,
+        "nonelevated_cells": 541,
+        "far": 0.0,
+        "alarms": 58,
+        "elevated_alarms": 58,
+        "elevated_cells": 1059,
+        "elevated_alarm_rate": 0.05476864966949953
+      },
+      "Tue": {
+        "false_alarms": 17,
+        "nonelevated_cells": 538,
+        "far": 0.031598513011152414,
+        "alarms": 553,
+        "elevated_alarms": 536,
+        "elevated_cells": 1062,
+        "elevated_alarm_rate": 0.504708097928437
+      },
+      "Wed": {
+        "false_alarms": 13,
+        "nonelevated_cells": 535,
+        "far": 0.024299065420560748,
+        "alarms": 554,
+        "elevated_alarms": 541,
+        "elevated_cells": 1065,
+        "elevated_alarm_rate": 0.507981220657277
+      },
+      "Thu": {
+        "false_alarms": 11,
+        "nonelevated_cells": 537,
+        "far": 0.020484171322160148,
+        "alarms": 553,
+        "elevated_alarms": 542,
+        "elevated_cells": 1063,
+        "elevated_alarm_rate": 0.5098777046095955
+      },
+      "Fri": {
+        "false_alarms": 13,
+        "nonelevated_cells": 543,
+        "far": 0.02394106813996317,
+        "alarms": 558,
+        "elevated_alarms": 545,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.5156102175969726
+      },
+      "Sat": {
+        "false_alarms": 14,
+        "nonelevated_cells": 540,
+        "far": 0.025925925925925925,
+        "alarms": 558,
+        "elevated_alarms": 544,
+        "elevated_cells": 1060,
+        "elevated_alarm_rate": 0.5132075471698113
+      },
+      "Sun": {
+        "false_alarms": 0,
+        "nonelevated_cells": 543,
+        "far": 0.0,
+        "alarms": 0,
+        "elevated_alarms": 0,
+        "elevated_cells": 1057,
+        "elevated_alarm_rate": 0.0
+      }
+    }
+  },
+  "weekday_open_days": {
+    "SB-DEVA-R v2": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 11,
+          "far": 0.020446096654275093
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 9,
+          "far": 0.016822429906542057
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 8,
+          "far": 0.0148975791433892
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 11,
+          "far": 0.020257826887661142
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 10,
+          "far": 0.018518518518518517
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 1.006309048975351,
+        "dof": 5,
+        "p_value": 0.9620553013162255,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 1.3724442379182156,
+      "range_far_open": [
+        0.0148975791433892,
+        0.020446096654275093
+      ]
+    },
+    "SB-DEVA-R legacy": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 22,
+          "far": 0.040892193308550186
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 14,
+          "far": 0.026168224299065422
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 15,
+          "far": 0.027932960893854747
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 13,
+          "far": 0.02394106813996317
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 18,
+          "far": 0.03333333333333333
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 3.952853966020644,
+        "dof": 5,
+        "p_value": 0.556223647080808,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 1.708035458964827,
+      "range_far_open": [
+        0.02394106813996317,
+        0.040892193308550186
+      ]
+    },
+    "SB-DEVA-P v2": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 15,
+          "far": 0.027881040892193308
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 10,
+          "far": 0.018691588785046728
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 10,
+          "far": 0.0186219739292365
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 13,
+          "far": 0.02394106813996317
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 13,
+          "far": 0.024074074074074074
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 1.9546514622988516,
+        "dof": 5,
+        "p_value": 0.855383631332782,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 1.4972118959107805,
+      "range_far_open": [
+        0.0186219739292365,
+        0.027881040892193308
+      ]
+    },
+    "Seq-DEVA-R v2": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 7,
+          "far": 0.013011152416356878
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 4,
+          "far": 0.007476635514018692
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 5,
+          "far": 0.00931098696461825
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 6,
+          "far": 0.011049723756906077
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 7,
+          "far": 0.012962962962962963
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 1.3570217265173266,
+        "dof": 5,
+        "p_value": 0.9289562699042928,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 1.7402416356877324,
+      "range_far_open": [
+        0.007476635514018692,
+        0.013011152416356878
+      ]
+    },
+    "v2 (pi=1)": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 8,
+          "far": 0.01486988847583643
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 4,
+          "far": 0.007476635514018692
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 7,
+          "far": 0.01303538175046555
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 8,
+          "far": 0.014732965009208104
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 9,
+          "far": 0.016666666666666666
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 2.283820758992854,
+        "dof": 5,
+        "p_value": 0.8086402109163265,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 2.2291666666666665,
+      "range_far_open": [
+        0.007476635514018692,
+        0.016666666666666666
+      ]
+    },
+    "v2 (same-lag)": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 14,
+          "far": 0.026022304832713755
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 8,
+          "far": 0.014953271028037384
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 9,
+          "far": 0.01675977653631285
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 9,
+          "far": 0.016574585635359115
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 10,
+          "far": 0.018518518518518517
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 2.5942311751389835,
+        "dof": 5,
+        "p_value": 0.7622415752244686,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 1.7402416356877324,
+      "range_far_open": [
+        0.014953271028037384,
+        0.026022304832713755
+      ]
+    },
+    "v2 (lag-0, same-lag mean)": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 21,
+          "far": 0.03903345724907063
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 15,
+          "far": 0.028037383177570093
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 10,
+          "far": 0.0186219739292365
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 8,
+          "far": 0.014732965009208104
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 4,
+          "far": 0.007407407407407408
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 15.910218042846898,
+        "dof": 5,
+        "p_value": 0.007105135418687449,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 5.269516728624535,
+      "range_far_open": [
+        0.007407407407407408,
+        0.03903345724907063
+      ]
+    },
+    "v2 (unclipped increments)": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 11,
+          "far": 0.020446096654275093
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 8,
+          "far": 0.014953271028037384
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 8,
+          "far": 0.0148975791433892
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 11,
+          "far": 0.020257826887661142
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 10,
+          "far": 0.018518518518518517
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 1.257132920436191,
+        "dof": 5,
+        "p_value": 0.9392802349059016,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 1.3724442379182156,
+      "range_far_open": [
+        0.0148975791433892,
+        0.020446096654275093
+      ]
+    },
+    "v2 (C_max=5000)": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 13,
+          "far": 0.024163568773234202
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 11,
+          "far": 0.020560747663551402
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 11,
+          "far": 0.020484171322160148
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 12,
+          "far": 0.022099447513812154
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 13,
+          "far": 0.024074074074074074
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 0.7325290812829205,
+        "dof": 5,
+        "p_value": 0.9811358181215778,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 1.179621493747888,
+      "range_far_open": [
+        0.020484171322160148,
+        0.024163568773234202
+      ]
+    },
+    "v2 (legacy band)": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 9,
+          "far": 0.016728624535315983
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 6,
+          "far": 0.011214953271028037
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 6,
+          "far": 0.0111731843575419
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 7,
+          "far": 0.01289134438305709
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 9,
+          "far": 0.016666666666666666
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 1.496538394284716,
+        "dof": 5,
+        "p_value": 0.9134689369182551,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 1.4972118959107805,
+      "range_far_open": [
+        0.0111731843575419,
+        0.016728624535315983
+      ]
+    },
+    "v2 (no closed-day skip)": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 11,
+          "far": 0.020446096654275093
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 8,
+          "far": 0.014953271028037384
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 8,
+          "far": 0.0148975791433892
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 11,
+          "far": 0.020257826887661142
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 12,
+          "far": 0.022222222222222223
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 1.7150365853520841,
+        "dof": 5,
+        "p_value": 0.8869999866401327,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 1.4916666666666667,
+      "range_far_open": [
+        0.0148975791433892,
+        0.022222222222222223
+      ]
+    },
+    "v2 (lag-only delay)": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 17,
+          "far": 0.031598513011152414
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 11,
+          "far": 0.020560747663551402
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 9,
+          "far": 0.01675977653631285
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 11,
+          "far": 0.020257826887661142
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 10,
+          "far": 0.018518518518518517
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 3.8846650333137682,
+        "dof": 5,
+        "p_value": 0.5661381454257947,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 1.8853779429987607,
+      "range_far_open": [
+        0.01675977653631285,
+        0.031598513011152414
+      ]
+    },
+    "v2 (14-day closure window)": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 11,
+          "far": 0.020446096654275093
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 9,
+          "far": 0.016822429906542057
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 8,
+          "far": 0.0148975791433892
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 11,
+          "far": 0.020257826887661142
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 10,
+          "far": 0.018518518518518517
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 1.006309048975351,
+        "dof": 5,
+        "p_value": 0.9620553013162255,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 1.3724442379182156,
+      "range_far_open": [
+        0.0148975791433892,
+        0.020446096654275093
+      ]
+    },
+    "MS-DEVA-R": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 5,
+          "far": 0.00929368029739777
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 2,
+          "far": 0.003738317757009346
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 2,
+          "far": 0.0037243947858473
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 2,
+          "far": 0.003683241252302026
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 3,
+          "far": 0.005555555555555556
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 2.555520742539837,
+        "dof": 5,
+        "p_value": 0.7681113054835929,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 2.5232342007434942,
+      "range_far_open": [
+        0.003683241252302026,
+        0.00929368029739777
+      ]
+    },
+    "DEVA-1d-R": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 3,
+          "far": 0.0055762081784386614
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 5,
+          "far": 0.009345794392523364
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 5,
+          "far": 0.00931098696461825
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 5,
+          "far": 0.009208103130755065
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 1,
+          "far": 0.001851851851851852
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 3.555454170824833,
+        "dof": 5,
+        "p_value": 0.615013821716313,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 5.046728971962616,
+      "range_far_open": [
+        0.001851851851851852,
+        0.009345794392523364
+      ]
+    },
+    "DEVA-1d-P": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 7,
+          "far": 0.013011152416356878
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 7,
+          "far": 0.013084112149532711
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 7,
+          "far": 0.01303538175046555
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 9,
+          "far": 0.016574585635359115
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 3,
+          "far": 0.005555555555555556
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 3.1648556286506357,
+        "dof": 5,
+        "p_value": 0.6745870063195991,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 2.983425414364641,
+      "range_far_open": [
+        0.005555555555555556,
+        0.016574585635359115
+      ]
+    },
+    "AVG-LAGS-R": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 3,
+          "far": 0.0055762081784386614
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 5,
+          "far": 0.009345794392523364
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 5,
+          "far": 0.00931098696461825
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 5,
+          "far": 0.009208103130755065
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 1,
+          "far": 0.001851851851851852
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 3.555454170824833,
+        "dof": 5,
+        "p_value": 0.615013821716313,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 5.046728971962616,
+      "range_far_open": [
+        0.001851851851851852,
+        0.009345794392523364
+      ]
+    },
+    "B1_naive": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 3,
+          "far": 0.0055762081784386614
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 3,
+          "far": 0.005607476635514018
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 3,
+          "far": 0.00558659217877095
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 5,
+          "far": 0.009208103130755065
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 1,
+          "far": 0.001851851851851852
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 2.7638840139426817,
+        "dof": 5,
+        "p_value": 0.7363316560970836,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 4.972375690607735,
+      "range_far_open": [
+        0.001851851851851852,
+        0.009208103130755065
+      ]
+    },
+    "B2_wait": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 14,
+          "far": 0.026022304832713755
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 14,
+          "far": 0.026168224299065422
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 6,
+          "far": 0.0111731843575419
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 6,
+          "far": 0.011049723756906077
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 6,
+          "far": 0.011111111111111112
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 9.001663299189337,
+        "dof": 5,
+        "p_value": 0.10899783292959213,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 2.368224299065421,
+      "range_far_open": [
+        0.011049723756906077,
+        0.026168224299065422
+      ]
+    },
+    "B7_prov_bh": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 27,
+          "far": 0.05018587360594796
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 9,
+          "far": 0.016822429906542057
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 4,
+          "far": 0.0074487895716946
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 3,
+          "far": 0.0055248618784530384
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 2,
+          "far": 0.003703703703703704
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 49.82020574340354,
+        "dof": 5,
+        "p_value": 1.5082970342099333e-09,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 13.550185873605948,
+      "range_far_open": [
+        0.003703703703703704,
+        0.05018587360594796
+      ]
+    },
+    "B3_cusum": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 7,
+          "far": 0.013011152416356878
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 6,
+          "far": 0.011214953271028037
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 3,
+          "far": 0.00558659217877095
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 7,
+          "far": 0.01289134438305709
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 2,
+          "far": 0.003703703703703704
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 4.622279116008198,
+        "dof": 5,
+        "p_value": 0.4636914310167116,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 3.513011152416357,
+      "range_far_open": [
+        0.003703703703703704,
+        0.013011152416356878
+      ]
+    },
+    "B4_strict": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 13,
+          "far": 0.024163568773234202
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 3,
+          "far": 0.005607476635514018
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 2,
+          "far": 0.0037243947858473
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 1,
+          "far": 0.001851851851851852
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 29.756776238851185,
+        "dof": 5,
+        "p_value": 1.6466630931357115e-05,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": null,
+      "range_far_open": [
+        0.0,
+        0.024163568773234202
+      ]
+    },
+    "B4_relaxed": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 26,
+          "far": 0.048327137546468404
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 18,
+          "far": 0.03364485981308411
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 10,
+          "far": 0.0186219739292365
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 13,
+          "far": 0.02394106813996317
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 8,
+          "far": 0.014814814814814815
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 14.989196718641898,
+        "dof": 5,
+        "p_value": 0.01040859853215301,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 3.2620817843866172,
+      "range_far_open": [
+        0.014814814814814815,
+        0.048327137546468404
+      ]
+    },
+    "B4_Agg_relaxed": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 2,
+          "far": 0.1111111111111111
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 30,
+          "far": 0.055762081784386616
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 29,
+          "far": 0.05420560747663551
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 30,
+          "far": 0.055865921787709494
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 32,
+          "far": 0.058931860036832415
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 32,
+          "far": 0.05925925925925926
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 1.1705145909443784,
+        "dof": 5,
+        "p_value": 0.9476746195897955,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 1.0932311621966795,
+      "range_far_open": [
+        0.05420560747663551,
+        0.05925925925925926
+      ]
+    },
+    "B5_nbexc": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 21,
+          "far": 0.03903345724907063
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 12,
+          "far": 0.022429906542056073
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 10,
+          "far": 0.0186219739292365
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 9,
+          "far": 0.016574585635359115
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 10,
+          "far": 0.018518518518518517
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 8.569953344814392,
+        "dof": 5,
+        "p_value": 0.1274964547582899,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 2.355018587360595,
+      "range_far_open": [
+        0.016574585635359115,
+        0.03903345724907063
+      ]
+    },
+    "B6_nowcast_cusum": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 1,
+          "far": 0.0018587360594795538
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 3,
+          "far": 0.005607476635514018
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 19,
+          "far": 0.035381750465549346
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 14,
+          "far": 0.02578268876611418
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 20,
+          "far": 0.037037037037037035
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 28.8670756469986,
+        "dof": 5,
+        "p_value": 2.4622154690474808e-05,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 19.925925925925927,
+      "range_far_open": [
+        0.0018587360594795538,
+        0.037037037037037035
+      ]
+    },
+    "B8_bayes_nowcast": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 1,
+          "far": 0.05555555555555555
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 20,
+          "far": 0.03717472118959108
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 14,
+          "far": 0.026168224299065422
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 17,
+          "far": 0.03165735567970205
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 17,
+          "far": 0.03130755064456722
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 20,
+          "far": 0.037037037037037035
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 1.724304935505415,
+        "dof": 5,
+        "p_value": 0.8858236357906267,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 1.4206054168879447,
+      "range_far_open": [
+        0.026168224299065422,
+        0.03717472118959108
+      ]
+    },
+    "B8_bayes_nowcast_strict": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 1,
+          "far": 0.05555555555555555
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 20,
+          "far": 0.03717472118959108
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 14,
+          "far": 0.026168224299065422
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 17,
+          "far": 0.03165735567970205
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 17,
+          "far": 0.03130755064456722
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 20,
+          "far": 0.037037037037037035
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 1.724304935505415,
+        "dof": 5,
+        "p_value": 0.8858236357906267,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 1.4206054168879447,
+      "range_far_open": [
+        0.026168224299065422,
+        0.03717472118959108
+      ]
+    },
+    "e-LOND": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 1,
+          "far": 0.001851851851851852
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 4.021853901872352,
+        "dof": 5,
+        "p_value": 0.5462738330037873,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": null,
+      "range_far_open": [
+        0.0,
+        0.001851851851851852
+      ]
+    },
+    "SR-e-detector": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 1,
+          "far": 0.0018587360594795538
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 4,
+          "far": 0.007476635514018692
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 1,
+          "far": 0.00186219739292365
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 1,
+          "far": 0.001841620626151013
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 2,
+          "far": 0.003703703703703704
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 3.9283972032556473,
+        "dof": 5,
+        "p_value": 0.5597704632225432,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 4.059813084112149,
+      "range_far_open": [
+        0.001841620626151013,
+        0.007476635514018692
+      ]
+    },
+    "e-process-eBH": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 17,
+          "far": 0.9444444444444444
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 259,
+          "far": 0.48141263940520446
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 253,
+          "far": 0.47289719626168225
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 249,
+          "far": 0.46368715083798884
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 250,
+          "far": 0.4604051565377532
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 250,
+          "far": 0.46296296296296297
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 16.931505216631745,
+        "dof": 5,
+        "p_value": 0.004631547872336165,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 1.045628252788104,
+      "range_far_open": [
+        0.4604051565377532,
+        0.48141263940520446
+      ]
+    },
+    "SB-DEVA-R v2 (dev-tuned alpha, FDP<=5%)": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 17,
+          "far": 0.031598513011152414
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 13,
+          "far": 0.024299065420560748
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 11,
+          "far": 0.020484171322160148
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 13,
+          "far": 0.02394106813996317
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 14,
+          "far": 0.025925925925925925
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 1.9196017408075357,
+        "dof": 5,
+        "p_value": 0.860154104749575,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 1.5425819533626224,
+      "range_far_open": [
+        0.020484171322160148,
+        0.031598513011152414
+      ]
+    },
+    "SB-DEVA-R v2 (dev-tuned alpha, FDP<=7%)": {
+      "by_weekday": {
+        "Mon": {
+          "open_days": 14,
+          "nonelevated_cells": 18,
+          "false_alarms": 0,
+          "far": 0.0
+        },
+        "Tue": {
+          "open_days": 100,
+          "nonelevated_cells": 538,
+          "false_alarms": 17,
+          "far": 0.031598513011152414
+        },
+        "Wed": {
+          "open_days": 100,
+          "nonelevated_cells": 535,
+          "false_alarms": 13,
+          "far": 0.024299065420560748
+        },
+        "Thu": {
+          "open_days": 100,
+          "nonelevated_cells": 537,
+          "false_alarms": 11,
+          "far": 0.020484171322160148
+        },
+        "Fri": {
+          "open_days": 100,
+          "nonelevated_cells": 543,
+          "false_alarms": 13,
+          "far": 0.02394106813996317
+        },
+        "Sat": {
+          "open_days": 100,
+          "nonelevated_cells": 540,
+          "false_alarms": 14,
+          "far": 0.025925925925925925
+        },
+        "Sun": {
+          "open_days": 0,
+          "nonelevated_cells": 0,
+          "false_alarms": 0,
+          "far": null
+        }
+      },
+      "homogeneity_chi2": {
+        "chi2": 1.9196017408075357,
+        "dof": 5,
+        "p_value": 0.860154104749575,
+        "weekdays": 6
+      },
+      "max_over_min_far_open": 1.5425819533626224,
+      "range_far_open": [
+        0.020484171322160148,
+        0.031598513011152414
+      ]
+    }
+  },
+  "holiday_far": {
+    "SB-DEVA-R v2": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 49,
+        "far": 0.013706293706293707
+      }
+    },
+    "SB-DEVA-R legacy": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 91,
+        "far": 0.025454545454545455
+      }
+    },
+    "SB-DEVA-P v2": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 61,
+        "far": 0.017062937062937062
+      }
+    },
+    "Seq-DEVA-R v2": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 29,
+        "far": 0.008111888111888113
+      }
+    },
+    "v2 (pi=1)": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 36,
+        "far": 0.01006993006993007
+      }
+    },
+    "v2 (same-lag)": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 1,
+        "far": 0.01
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 49,
+        "far": 0.013706293706293707
+      }
+    },
+    "v2 (lag-0, same-lag mean)": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 58,
+        "far": 0.016223776223776225
+      }
+    },
+    "v2 (unclipped increments)": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 48,
+        "far": 0.013426573426573427
+      }
+    },
+    "v2 (C_max=5000)": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 60,
+        "far": 0.016783216783216783
+      }
+    },
+    "v2 (legacy band)": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 37,
+        "far": 0.01034965034965035
+      }
+    },
+    "v2 (no closed-day skip)": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 2,
+        "far": 0.02
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 57,
+        "far": 0.015944055944055943
+      }
+    },
+    "v2 (lag-only delay)": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 58,
+        "far": 0.016223776223776225
+      }
+    },
+    "v2 (14-day closure window)": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 49,
+        "far": 0.013706293706293707
+      }
+    },
+    "MS-DEVA-R": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 18,
+        "far": 0.005034965034965035
+      }
+    },
+    "DEVA-1d-R": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 2,
+        "far": 0.02
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 2,
+        "far": 0.0196078431372549
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 20,
+        "far": 0.005594405594405594
+      }
+    },
+    "DEVA-1d-P": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 4,
+        "far": 0.04
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 3,
+        "far": 0.029411764705882353
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 35,
+        "far": 0.009790209790209791
+      }
+    },
+    "AVG-LAGS-R": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 2,
+        "far": 0.02
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 2,
+        "far": 0.0196078431372549
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 20,
+        "far": 0.005594405594405594
+      }
+    },
+    "B1_naive": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 1,
+        "far": 0.01
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 1,
+        "far": 0.00980392156862745
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 16,
+        "far": 0.0044755244755244755
+      }
+    },
+    "B2_wait": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 2,
+        "far": 0.02
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 2,
+        "far": 0.0196078431372549
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 60,
+        "far": 0.016783216783216783
+      }
+    },
+    "B7_prov_bh": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 45,
+        "far": 0.012587412587412588
+      }
+    },
+    "B3_cusum": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 25,
+        "far": 0.006993006993006993
+      }
+    },
+    "B4_strict": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 19,
+        "far": 0.005314685314685315
+      }
+    },
+    "B4_relaxed": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 1,
+        "far": 0.01
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 74,
+        "far": 0.0206993006993007
+      }
+    },
+    "B4_Agg_relaxed": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 2,
+        "far": 0.02
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 2,
+        "far": 0.0196078431372549
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 197,
+        "far": 0.05510489510489511
+      }
+    },
+    "B5_nbexc": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 1,
+        "far": 0.01
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 61,
+        "far": 0.017062937062937062
+      }
+    },
+    "B6_nowcast_cusum": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 12,
+        "far": 0.12
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 87,
+        "far": 0.024335664335664337
+      }
+    },
+    "B8_bayes_nowcast": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 2,
+        "far": 0.02
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 1,
+        "far": 0.00980392156862745
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 115,
+        "far": 0.032167832167832165
+      }
+    },
+    "B8_bayes_nowcast_strict": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 2,
+        "far": 0.02
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 1,
+        "far": 0.00980392156862745
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 115,
+        "far": 0.032167832167832165
+      }
+    },
+    "e-LOND": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 1,
+        "far": 0.0002797202797202797
+      }
+    },
+    "SR-e-detector": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 9,
+        "far": 0.0025174825174825175
+      }
+    },
+    "e-process-eBH": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 18,
+        "far": 0.18
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 29,
+        "far": 0.28431372549019607
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 1231,
+        "far": 0.3443356643356643
+      }
+    },
+    "SB-DEVA-R v2 (dev-tuned alpha, FDP<=5%)": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 68,
+        "far": 0.01902097902097902
+      }
+    },
+    "SB-DEVA-R v2 (dev-tuned alpha, FDP<=7%)": {
+      "holiday": {
+        "days": 16,
+        "nonelevated_cells": 100,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "day_after_holiday": {
+        "days": 15,
+        "nonelevated_cells": 102,
+        "false_alarms": 0,
+        "far": 0.0
+      },
+      "other": {
+        "days": 669,
+        "nonelevated_cells": 3575,
+        "false_alarms": 68,
+        "far": 0.01902097902097902
+      }
+    }
+  },
+  "finite_memory_bounds": {
+    "lambdas": [
+      0.0,
+      0.7,
+      0.88
+    ],
+    "C_max": 500.0,
+    "alpha": 0.05,
+    "45": {
+      "min_open_steps_in_window": 31,
+      "eps": 3.1644806255972138,
+      "fdr_bound": 0.20822403127986072
+    },
+    "60": {
+      "min_open_steps_in_window": 42,
+      "eps": 0.77496234806775,
+      "fdr_bound": 0.0887481174033875
+    },
+    "70": {
+      "min_open_steps_in_window": 50,
+      "eps": 0.27868754522934647,
+      "fdr_bound": 0.06393437726146732
+    },
+    "90": {
+      "min_open_steps_in_window": 64,
+      "eps": 0.046544728120326055,
+      "fdr_bound": 0.0523272364060163
+    }
+  },
+  "influenza_completeness": {
+    "min_final": 10.0,
+    "cells": 1891,
+    "median_lag0_share": 0.5096153846153846,
+    "pooled_lag0_share": 0.4779465074417907,
+    "pooled_lag2_share": 0.9911800613343555
+  },
+  "influenza_false_alarm_cells": {
+    "SB-DEVA-R v2": [
+      [
+        "DE-BB-BE",
+        "2023-11-05"
+      ],
+      [
+        "DE-MV",
+        "2023-10-08"
+      ],
+      [
+        "DE-MV",
+        "2023-10-15"
+      ],
+      [
+        "DE-NI-HB",
+        "2025-10-12"
+      ],
+      [
+        "DE-NI-HB",
+        "2025-10-19"
+      ],
+      [
+        "DE-NI-HB",
+        "2025-10-26"
+      ],
+      [
+        "DE-NW",
+        "2024-03-10"
+      ],
+      [
+        "DE-ST",
+        "2023-09-03"
+      ]
+    ],
+    "SB-DEVA-R legacy": [
+      [
+        "DE-BB-BE",
+        "2023-11-05"
+      ],
+      [
+        "DE-MV",
+        "2023-10-08"
+      ],
+      [
+        "DE-MV",
+        "2023-10-15"
+      ],
+      [
+        "DE-MV",
+        "2025-09-14"
+      ],
+      [
+        "DE-MV",
+        "2025-09-21"
+      ],
+      [
+        "DE-NI-HB",
+        "2025-10-12"
+      ],
+      [
+        "DE-NI-HB",
+        "2025-10-19"
+      ],
+      [
+        "DE-NI-HB",
+        "2025-10-26"
+      ],
+      [
+        "DE-NW",
+        "2024-03-10"
+      ],
+      [
+        "DE-ST",
+        "2023-09-03"
+      ]
+    ],
+    "B7_prov_bh": [
+      [
+        "DE-MV",
+        "2023-10-08"
+      ],
+      [
+        "DE-MV",
+        "2025-09-14"
+      ],
+      [
+        "DE-NI-HB",
+        "2025-10-12"
+      ],
+      [
+        "DE-NI-HB",
+        "2025-10-19"
+      ],
+      [
+        "DE-NI-HB",
+        "2025-10-26"
+      ]
+    ],
+    "overlap_v2_legacy": [
+      [
+        "DE-BB-BE",
+        "2023-11-05"
+      ],
+      [
+        "DE-MV",
+        "2023-10-08"
+      ],
+      [
+        "DE-MV",
+        "2023-10-15"
+      ],
+      [
+        "DE-NI-HB",
+        "2025-10-12"
+      ],
+      [
+        "DE-NI-HB",
+        "2025-10-19"
+      ],
+      [
+        "DE-NI-HB",
+        "2025-10-26"
+      ],
+      [
+        "DE-NW",
+        "2024-03-10"
+      ],
+      [
+        "DE-ST",
+        "2023-09-03"
+      ]
+    ]
+  },
+  "meta": {
+    "command": "python experiment/code/audit_diagnostics.py",
+    "utc": "2026-12-07 17:20:23",
+    "git_commit": "d0ec809",
+    "python": "3.11.2",
+    "platform": "Linux",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.1.1"
+  }
+}

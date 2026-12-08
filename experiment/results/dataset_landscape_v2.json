@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "command": "python experiment/code/run_dataset_landscape.py",
+    "utc": "2026-12-08 07:54:39",
+    "git_commit": "db89ba5",
+    "python": "3.11.9",
+    "platform": "Windows",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.1.1"
+  },
+  "criteria": {
+    "min_clusters_Nc": 20,
+    "max_lag0_completeness": 0.35,
+    "min_streams_K": 20,
+    "untouched_non_rki": true
+  },
+  "n_respinow_triangles_audited": 19,
+  "n_respinow_triangles_listed": 13,
+  "n_passed_all_criteria": 0,
+  "representative_triangles": [
+    {
+      "dataset": "RESPINOW AGI-ARE",
+      "repo": "RESPINOW-Data",
+      "freq": "weekly",
+      "K": 5,
+      "T": 84,
+      "lag0": 0.939,
+      "events": 14,
+      "n_clusters": 3,
+      "kish_neff": 3.0,
+      "status": "K<20, lag0>0.35, Nc<20"
+    },
+    {
+      "dataset": "RESPINOW AGI-abs-ARE",
+      "repo": "RESPINOW-Data",
+      "freq": "weekly",
+      "K": 5,
+      "T": 169,
+      "lag0": 0.955,
+      "events": 27,
+      "n_clusters": 7,
+      "kish_neff": 6.0,
+      "status": "K<20, lag0>0.35, Nc<20"
+    },
+    {
+      "dataset": "RESPINOW CVN-Influenza",
+      "repo": "RESPINOW-Data",
+      "freq": "weekly",
+      "K": 1,
+      "T": 185,
+      "lag0": 0.013,
+      "events": 4,
+      "n_clusters": 4,
+      "kish_neff": 4.0,
+      "status": "K=1 (national only)"
+    },
+    {
+      "dataset": "RESPINOW CVN-Pneumococcal",
+      "repo": "RESPINOW-Data",
+      "freq": "weekly",
+      "K": 1,
+      "T": 185,
+      "lag0": 0.33,
+      "events": 5,
+      "n_clusters": 5,
+      "kish_neff": 5.0,
+      "status": "K=1 (national only)"
+    },
+    {
+      "dataset": "RESPINOW CVN-RSV",
+      "repo": "RESPINOW-Data",
+      "freq": "weekly",
+      "K": 1,
+      "T": 185,
+      "lag0": 0.052,
+      "events": 4,
+      "n_clusters": 4,
+      "kish_neff": 4.0,
+      "status": "K=1 (national only)"
+    },
+    {
+      "dataset": "RESPINOW NRZ-Influenza (tests)",
+      "repo": "RESPINOW-Data",
+      "freq": "weekly",
+      "K": 11,
+      "T": 177,
+      "lag0": 0.159,
+      "events": 63,
+      "n_clusters": 8,
+      "kish_neff": 5.8,
+      "status": "K<20, Nc<20"
+    },
+    {
+      "dataset": "RESPINOW NRZ-RSV (tests)",
+      "repo": "RESPINOW-Data",
+      "freq": "weekly",
+      "K": 10,
+      "T": 177,
+      "lag0": 0.372,
+      "events": 61,
+      "n_clusters": 9,
+      "kish_neff": 6.0,
+      "status": "K<20, lag0>0.35, Nc<20"
+    },
+    {
+      "dataset": "RESPINOW ICOSARI-SARI",
+      "repo": "RESPINOW-Data",
+      "freq": "weekly",
+      "K": 6,
+      "T": 205,
+      "lag0": 0.761,
+      "events": 26,
+      "n_clusters": 8,
+      "kish_neff": 6.3,
+      "status": "K<20, lag0>0.35, Nc<20"
+    },
+    {
+      "dataset": "RESPINOW SARI-COVID19",
+      "repo": "RESPINOW-Data",
+      "freq": "weekly",
+      "K": 2,
+      "T": 113,
+      "lag0": 0.504,
+      "events": 6,
+      "n_clusters": 5,
+      "kish_neff": 4.5,
+      "status": "K<20, lag0>0.35, Nc<20"
+    },
+    {
+      "dataset": "RESPINOW SurvStat-COVID19",
+      "repo": "RESPINOW-Data",
+      "freq": "weekly",
+      "K": 6,
+      "T": 67,
+      "lag0": 0.549,
+      "events": 8,
+      "n_clusters": 3,
+      "kish_neff": 2.5,
+      "status": "K<20, lag0>0.35, Nc<20"
+    },
+    {
+      "dataset": "RESPINOW SurvStat-Influenza",
+      "repo": "RESPINOW-Data",
+      "freq": "weekly",
+      "K": 6,
+      "T": 220,
+      "lag0": 0.49,
+      "events": 31,
+      "n_clusters": 6,
+      "kish_neff": 5.3,
+      "status": "K<20, lag0>0.35, Nc<20 (note: 12 regions in Hub)"
+    },
+    {
+      "dataset": "RESPINOW SurvStat-Pneumococcal",
+      "repo": "RESPINOW-Data",
+      "freq": "weekly",
+      "K": 5,
+      "T": 220,
+      "lag0": 0.435,
+      "events": 28,
+      "n_clusters": 11,
+      "kish_neff": 7.5,
+      "status": "K<20, lag0>0.35, Nc<20"
+    },
+    {
+      "dataset": "RESPINOW SurvStat-RSV",
+      "repo": "RESPINOW-Data",
+      "freq": "weekly",
+      "K": 6,
+      "T": 87,
+      "lag0": 0.529,
+      "events": 17,
+      "n_clusters": 3,
+      "kish_neff": 2.7,
+      "status": "K<20, lag0>0.35, Nc<20"
+    },
+    {
+      "dataset": "RKI COVID-19 state x age (ref, contaminated)",
+      "repo": "RKI-Hub (same CSV)",
+      "freq": "daily",
+      "K": 45,
+      "T": 1355,
+      "lag0": 0.271,
+      "events": 340,
+      "n_clusters": 16,
+      "kish_neff": 8.8,
+      "status": "Same CSV (contaminated); Nc=16 < 20"
+    }
+  ],
+  "external_platforms": [
+    {
+      "platform": "Brazil InfoDengue API (alertcity)",
+      "access": "HTTP 200 (public)",
+      "triangle_available": false,
+      "note": "Returns aggregated weekly casos and model-smoothed casos_est; no (onset_week, report_week) matrix."
+    },
+    {
+      "platform": "lsbastos/Delay & covid19br/nowcaster",
+      "access": "GitHub public",
+      "triangle_available": true,
+      "note": "Single-jurisdiction examples only (Rio dengue .RData, PR SARI CSV; K=1)."
+    },
+    {
+      "platform": "CMU Delphi Epidata (fluview/flusurv)",
+      "access": "HTTP 401 Unauthorized",
+      "triangle_available": false,
+      "note": "Requires authenticated API credentials for historical issues queries."
+    },
+    {
+      "platform": "US CDC nowcastNHSN / Nowcasting_scale_up",
+      "access": "GitHub public",
+      "triangle_available": false,
+      "note": "Repository contains test fixtures/vignette .rds slices, not full multi-state historical triangle CSVs."
+    },
+    {
+      "platform": "Brazil OpenDATASUS SRAG raw line-lists",
+      "access": "Read timeout / multi-GB",
+      "triangle_available": false,
+      "note": "Requires aggregating multi-gigabyte individual case line-lists (DT_SIN_PRI, DT_DIGITA)."
+    }
+  ]
+}

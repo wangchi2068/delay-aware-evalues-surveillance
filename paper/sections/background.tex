@@ -1,0 +1,65 @@
+\section{Background and design space}\label{sec:background}
+
+\subsection{Composite-null e-values and conditional boosting}\label{sec:bg-evalues}
+
+An e-value is a nonnegative random variable with null expectation at most one; unlike $p$-values, e-values can be
+multiplied along a filtration and combined across arbitrarily dependent tests \cite{vovk2021values,ramdas2023game}.
+For composite nulls indexed by a nuisance band $\phi\in[\phi_L,\phi_U]$, dividing an alternative predictive mixture by
+the supremum of the null likelihood over the band produces a universal-inference or safe-testing step e-value
+\cite{wasserman2020universal,grunwald2024safe} whenever the conditional law falls inside the band. The e-BH procedure
+of Wang and Ramdas \cite{wang2022false} rejects the $k^*$ largest of $K$ statistics satisfying
+$E_{(k)}\ge K/(\alpha k)$ and guarantees $\mathrm{FDR}\le\alpha K_0/K$ under arbitrary dependence. Because e-BH acts
+only through a discrete truncation map, Wang and Ramdas \cite{wang2022false} introduced boosting factors, and
+Fithian and Lei \cite{fithian2022conditional} and Lee and Ren \cite{lee2024boosting} sharpened them via conditional
+calibration. Conditioning on $\mathcal{F}_{s-1}$ makes any predictable recursion multiplier $A_i(s-1)$ measurable,
+which yields conditional boosting when the conditional null law of the next observation is known.
+
+\subsection{Sequential change detection and multi-stream trade-offs}\label{sec:bg-multistream}
+
+E-detectors \cite{shin2024detectors} accumulate nonnegative e-processes, such as the Shiryaev--Roberts recursion
+$R_i(s)=e_i(s)(1+R_i(s-1))$, and guarantee a lower bound on the average run length (ARL) even when nuisance quantities
+are estimated causally from the past \cite{shekhar2023reducing}. Optimality properties of the classical
+Shiryaev--Roberts procedure have been established with renewal-theoretic arguments \cite{pollak2009optimality}. Across
+$K$ parallel streams, Dandapanthula and Ramdas \cite{dandapanthula2025multiple} proved that any procedure with finite
+ARL has worst-case FDR and FWER equal to one at suitably chosen stopping times. E-detectors combined with e-BH (e-d-BH)
+instead control an error-over-patience ratio at a single stopping time, and Wang, Dandapanthula and Ramdas
+\cite{wang2025stopped} characterise e-BH at stopping times under filtration leakage. Recent
+work controls the FDR at all times for change detection in sensor networks whose active set changes
+\cite{lee2025sensorfdr}, and a review covers multi-stream quickest change detection under sparsity, heterogeneity and
+sensing constraints \cite{halme2026mqcd}. Online FDR procedures with global horizon decay such as e-LOND \cite{xu2024online,javanmard2018online},
+accept-to-reject rules \cite{fischer2024online} and decaying-memory FDR \cite{ramdas2017decaying} address a sequence of
+hypotheses rather than repeated tests of the same $K$ streams. Related online work considers delayed ground-truth
+feedback \cite{lu2025feedback}, staggered test durations \cite{zrnic2021asynchronous}, and quickest detection on
+complete observations \cite{tartakovsky2024quickest,chen2023compound,gang2023structureadaptive}.
+
+Three multi-stream designs arise from one step e-value front-end. The first is a thresholded open-step
+Shiryaev--Roberts e-detector with ARL and alarm-count control \cite{shin2024detectors}. The second is undiscounted,
+unboosted restarted e-d-BH, which applies e-BH to the accumulated statistics on each open day and resets rejected
+streams \cite{dandapanthula2025multiple}. The third is a discounted, capped ($C_{\max}$), conditionally boosted
+recursion (bounded-memory SB-DEVA-R), which gives up ARL and optional-stopping statements in exchange for a per-time
+finite-memory FDR bound under working-model conditions. The third design shares its motivation with decaying-memory FDR
+\cite{ramdas2017decaying}, which discounts the past so that evidence accumulated long ago cannot be spent on later
+rejections.
+Section~\ref{sec:renewal} shows that the second design achieves a comparable effect through resetting.
+
+\subsection{Reporting delays, calendars and surveillance baselines}\label{sec:bg-classical}
+
+Prospective outbreak detection has a long statistical tradition \cite{unkel2012statistical}. Delay-adjusted
+aberration rules extend Farrington-type exceedance methods
+\cite{farrington1996statistical,noufaily2013improved,salmon2015bayesian,noufaily2015modelling,salmon2016monitoring,noufaily2016detection},
+which serve as reference methods in large multi-series systems \cite{enki2016comparison} and whose performance depends
+on the baseline window and on past aberrations \cite{gopaluni2025evaluation}; multisite variants pool information
+across jurisdictions \cite{duchemin2023statistical}. Bayesian nowcasting corrects right-truncated counts
+\cite{hohle2014bayesian,bastos2019modelling,mcgough2020nowcasting,li2021bayesian,stoner2023gdm}, related models treat
+events subject to reporting delay with EM algorithms \cite{verbelen2022modeling}, delay corrections enter forecasting
+and near-real-time surveillance \cite{beesley2022addressing,desalazar2022near}, and practical guidance exists for
+estimating delay distributions under right truncation \cite{charniga2024best}. Nowcasting performance has been audited
+prospectively on the German hospitalisation hub \cite{wolffram2023collaborative}, and noisy, delayed epidemic curves
+carry limited information about growth \cite{parag2022quantifying}. Struchen, Vial and Andersson
+\cite{struchen2017value} accumulated likelihood-ratio evidence across delayed syndromic streams under a binomial
+delay model, without cross-stream multiplicity bounds or publication closures. Classical Farrington, exceedance and
+two-stage nowcast detectors operate per series and typically apply the Benjamini--Hochberg procedure
+\cite{benjamini1995controlling} across jurisdictions without finite-sample guarantees under dependence or delay
+estimation error. Lag-only delay profiles, moreover, ignore periodic publication shutdowns such as zero reports on
+Sundays and Mondays followed by Tuesday backlogs. Evaluating classical and e-value back-ends behind an identical reporting-calendar
+front-end isolates what the calendar correction achieves on its own and what the e-value decision layer adds.

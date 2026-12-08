@@ -1,0 +1,85 @@
+\section{Discussion and Practice Guidelines}\label{sec:discussion}
+
+\subsection{Separating the delay front-end from the e-value back-end}\label{sec:disc-sep}
+
+Factoring surveillance detectors into a causal reporting-calendar front-end and pluggable decision back-ends resolves
+two ambiguities of earlier evaluations. The $2\times N$ factorial shows that reporting closures corrupt both e-value
+and classical procedures. Weekday-stratified delay estimation with closed-day suppression therefore belongs in the
+shared front-end; on RKI it removes B7's Tuesday baseline artefact (detection 0.66 to 0.24) and lowers classical FAR
+for B4, B5 and B8. Behind this shared front-end, four of five classical comparators still exceed the 4.00\%
+mixed-panel target by a factor of 3.8 to 6.3 under Sunday/Monday closures (15.2--25.2\%). B8 exceeds it on open days
+(6.23\% $\mathrm{FDR}_s$, 9.71\% FWER), and the classical rules also trail along recalibrated frontiers at
+$r\in\{2,5,20\}$. The e-value layer therefore supplies multiplicity calibration under delay-induced and cross-stream
+dependence that the calendar correction alone does not provide.
+
+The comparison of back-ends turns on resetting. At matched realised error, restarted e-d-BH detects more onsets than
+SB-DEVA-R in every simulated dispersion regime, under in-sample, split-half and held-out cross-fitted calibration. On
+RKI, SB-DEVA-R raises 3.7--5.4 times as many false alarms per year at comparable detection. The factorial ablation identifies
+resetting as the main source of this gap. Adding reset to Arm C, with discounting and boosting unchanged, lowers the
+RKI burden from 25.6 to 8.3 false alarms per year at unchanged detection. Boosting is close to neutral at matched
+error, and the discounted accumulator mainly makes the back-end conservative. Lemma~\ref{lem:carryover} explains the
+mechanism, since a reset stream carries less than one unit of evidence into any quiet period. Because the ablation
+crosses components on one set of panels and one front-end, other front-ends or dispersion regimes could weight the
+components differently.
+
+The renewal ledger also changes the status of the reset back-ends. Restarted e-d-BH was previously a heuristic whose
+level had to be tuned on labelled simulations; Proposition~\ref{prop:renewal} bounds its time-averaged FDR under a
+panel-averaged drift condition that is weaker than the pointwise conditions (H1)--(H2) behind
+Proposition~\ref{prop:finite}, and Proposition~\ref{prop:capped} turns that condition into a finite quantity that can
+be audited. Setting $\beta=\alpha$ then fixes the level a priori. In the pre-registered evaluation this label-free
+level held the bound in every cell where the audit supported the drift condition and raised detection substantially
+over both the locked SB-DEVA-R and the conservative default $\beta=0.01$. The price of certification without labels
+is conservativeness. Restarted e-d-BH cross-fitted to 4\% with labelled tuning data detects more, and at $r=20$ a
+cross-fitted SB-DEVA-R does as well. The bound is an expectation averaged over time, not a per-day guarantee, and the
+condition it requires is a property of the front-end and the data, which failed under AR(1) baseline drift.
+
+\subsection{Operational selection guidelines}\label{sec:disc-practice}
+
+Table~\ref{tab:practice_guide} summarises the selection among the three calendar-aware e-value back-ends. For routine
+multi-jurisdiction alerting, the calendar-aware front-end with restarted e-d-BH at $\beta=\alpha$ is the default,
+since it has the time-averaged FDR certificate and the highest detection at matched error. When an explicit annual budget of
+null alarms is the operational constraint, the SR e-detector with $c=K n_{\mathrm{yr}}/B$
+(Proposition~\ref{prop:resetcount}) or the doubly certified DC-e-d-BH provides it at some cost in detection. SB-DEVA-R
+remains appropriate when a fixed-day (per-time) FDR statement with a simulation anchor is required and a higher
+carryover burden is acceptable. Its theorem rests on pointwise conditions that fail on 7.2--14.5\% (H1) and
+2.9--14.8\% (H2) of realised null stream-days. In every case, dispersion clips should be fixed on development data of
+the target system; lowering the $\hat r_{i,1}$ clip from 2 to 0.5 restores simulated control at $r=1$ for SB-DEVA-R.
+
+\begin{table}[!tbp]
+\centering
+\caption{Operational decision guide across the three calendar-aware e-value back-ends. RKI operating points refer to
+the validation split with Calendar ON.}
+\label{tab:practice_guide}
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{3.7cm}}
+\toprule
+Back-end arm & Formal theory scope & Observed operating profile & Recommended use \\
+\midrule
+Arm A: SR e-detector & Expected null alarms per stream at most $(n+\Delta_i(n))/c$ with reset (Prop.~\ref{prop:resetcount}); single-cycle ARL without reset (Prop.~\ref{prop:eop}(a)) & RKI 0.38 detection at 4.7 FA/yr at the default threshold; matched-FDR power below Arm B & An explicit annual budget of null alarms per stream \\
+Arm B: restarted e-d-BH (RC-e-d-BH at $\beta=\alpha$) & Time-averaged FDR at most $\beta|\mathcal{H}_0|/K$ under the panel-averaged drift condition, any dependence (Props.~\ref{prop:renewal},~\ref{prop:capped}); fails under AR(1) drift and at $r=1$ & Highest matched-FDR detection at $r\in\{2,5,20\}$; RKI 0.40 at 4.7 FA/yr ($\beta=0.01$) and 0.48 at 8.3 FA/yr ($\beta=0.05$) & Default for routine surveillance; DC variant when an alarm budget must also hold \\
+Arm C: SB-DEVA-R & Per-time finite-memory FDR (Prop.~\ref{prop:finite}) under pointwise (H1)--(H2), nominal under working-model validity; realised violations 7.2--14.5\% (H1) and 2.9--14.8\% (H2) & Highest RKI burden (25.6 FA/yr, quiet FAR 2.50\%); 0.51 detection on influenza at 3.2 FA/yr & When a per-time theorem-plus-simulation anchor is required, accepting a higher carryover burden \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Limitations}\label{sec:disc-limitations}
+
+The conclusions are bounded in five respects. Neither the pointwise conditions (H1)--(H2) nor the panel-averaged
+drift condition is guaranteed by the front-end. The pointwise conditions fail on a non-trivial share of realised null
+stream-days, the drift condition was established only in the audited wave-free and shared-frailty settings, and both
+SB-DEVA-R and RC-e-d-BH exceed their bounds under extreme overdispersion ($r=1$) and persistent AR(1) baseline drift.
+Robust alternatives that do not rely on a working model, such as conformal e-detectors \cite{bhattacharyya2026conformal}
+or model-assisted betting across streams \cite{spertus2026betting}, are a possible remedy that was not evaluated
+here. The ambiguity band $[\phi_L,\phi_U]$ is a pooled interquartile calibration rather than a coverage
+guarantee. The configuration rule selected the narrowest candidate quantile, and the band sits at its lower clip on
+RKI and at both clips on influenza. True ratios exceed $\phi_U$ on 29.3--36.5\% of realised stream-days, which is the
+direct source of the pointwise violations. The renewal bound concerns a time-averaged expectation and is
+typically conservative; it does not control the FDR on an individual day, and the panel-averaged drift condition can
+hold while individual null streams have positive excess. The 2023--2024 RKI period was seen during exploratory
+development of the cap, weekday window and closed-day rule, and both validation panels contain few wave clusters.
+Real-data comparisons among tuned detectors are therefore descriptive, and public triangles lack an untouched
+multi-cluster, heavy-delay benchmark (Table~\ref{tab:dataset_landscape}). Finally, the pre-registered evaluation departed from its
+protocol in two disclosed respects. The drift audit reports the capped excess of Proposition~\ref{prop:capped}
+alongside the pre-specified uncapped excess, which is not finite for this front-end. The reset ablation was not
+repeated on the test block. The closed-day rule also tracks periodic weekday patterns rather than unannounced single-day outages,
+whose backlog elevates the next open day.

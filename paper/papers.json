@@ -1,0 +1,914 @@
+[
+ {
+  "bib_key": "bastos2019modelling",
+  "title": "A modelling approach for correcting reporting delays in disease surveillance data",
+  "authors": [
+   "Leonardo S Bastos",
+   "Theodoros Economou",
+   "Marcelo F C Gomes",
+   "Daniel A M Villela",
+   "Flavio C Coelho",
+   "Oswaldo G Cruz",
+   "Oliver Stoner",
+   "Trevor Bailey",
+   "Claudia T Codeço"
+  ],
+  "year": 2019,
+  "venue": "Statistics in Medicine",
+  "url": "https://doi.org/10.1002/sim.8303",
+  "original_language": "en",
+  "doi": "10.1002/sim.8303",
+  "supports": "run-off triangle model for delay correction in surveillance (exemplar)",
+  "locations": "Sec. 2-3",
+  "full_text": "sources/deepread/c013701ef684548e6c577cc01dced725/result.md",
+  "verified_by": "Crossref API"
+ },
+ {
+  "bib_key": "beesley2022addressing",
+  "title": "Addressing delayed case reporting in infectious disease forecast modeling",
+  "authors": [
+   "Lauren J. Beesley",
+   "Dave Osthus",
+   "Sara Y. Del Valle"
+  ],
+  "year": 2022,
+  "venue": "PLOS Computational Biology",
+  "url": "https://doi.org/10.1371/journal.pcbi.1010115",
+  "original_language": "en",
+  "doi": "10.1371/journal.pcbi.1010115",
+  "verified_by": "Crossref API",
+  "supports": "Background 2.4: delay corrections inside epidemic forecasting models"
+ },
+ {
+  "bib_key": "benjamini1995controlling",
+  "title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+  "authors": [
+   "Yoav Benjamini",
+   "Yosef Hochberg"
+  ],
+  "year": 1995,
+  "venue": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+  "url": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x",
+  "original_language": "en",
+  "doi": "10.1111/j.2517-6161.1995.tb02031.x",
+  "verified_by": "Crossref API",
+  "supports": "Methods 3.6: the BH procedure applied across states by comparators B4, B5, B7 and B8"
+ },
+ {
+  "bib_key": "charniga2024best",
+  "title": "Best practices for estimating and reporting epidemiological delay distributions of infectious diseases",
+  "authors": [
+   "Kelly Charniga",
+   "Sang Woo Park",
+   "Andrei R. Akhmetzhanov",
+   "Anne Cori",
+   "Jonathan Dushoff",
+   "Sebastian Funk",
+   "Katelyn M. Gostic",
+   "Natalie M. Linton",
+   "Adrian Lison",
+   "Christopher E. Overton",
+   "Juliet R. C. Pulliam",
+   "Thomas Ward",
+   "Simon Cauchemez",
+   "Sam Abbott"
+  ],
+  "year": 2024,
+  "venue": "PLOS Computational Biology",
+  "url": "https://doi.org/10.1371/journal.pcbi.1012520",
+  "original_language": "en",
+  "doi": "10.1371/journal.pcbi.1012520",
+  "verified_by": "Crossref API",
+  "supports": "Background 2.4: estimating delay distributions under right truncation"
+ },
+ {
+  "bib_key": "chen2023compound",
+  "title": "Compound Sequential Change-point Detection in Parallel Data Streams",
+  "authors": [
+   "Yunxiao Chen",
+   "Xiaoou Li"
+  ],
+  "year": 2023,
+  "venue": "Statistica Sinica",
+  "url": "https://doi.org/10.5705/ss.202020.0508",
+  "original_language": "en",
+  "doi": "10.5705/ss.202020.0508",
+  "verified_by": "Crossref API",
+  "supports": "Background 2.5: compound procedures for parallel streams as related formulations"
+ },
+ {
+  "bib_key": "dandapanthula2025multiple",
+  "title": "Multiple testing in multi-stream sequential change detection",
+  "authors": [
+   "Sanjit Dandapanthula",
+   "Aaditya Ramdas"
+  ],
+  "year": 2025,
+  "venue": "arXiv",
+  "url": "https://arxiv.org/abs/2501.04130",
+  "original_language": "en",
+  "arxiv_id": "2501.04130",
+  "supports": "finite ARL forces worst-case FDR/FWER one; error over patience; e-process e-BH gives FDR at stopping times when finite ARL is forfeited",
+  "locations": "Abstract; Sec. 1-2 (Theorem 2.1, Definition 2.2)",
+  "full_text": "sources/deepread/d92ce4ea190caf976847b0488cdf7788/result.md",
+  "verified_by": "arXiv export API"
+ },
+ {
+  "bib_key": "desalazar2022near",
+  "title": "Near real-time surveillance of the SARS-CoV-2 epidemic with incomplete data",
+  "authors": [
+   "Pablo M. De Salazar",
+   "Fred Lu",
+   "James A Hay",
+   "Diana Gómez-Barroso",
+   "Pablo Fernández-Navarro",
+   "Elena V Martínez",
+   "Jenaro Astray-Mochales",
+   "Rocío Amillategui",
+   "Ana García-Fulgueiras",
+   "Maria D Chirlaque",
+   "Alonso Sánchez-Migallón",
+   "Amparo Larrauri",
+   "María J Sierra",
+   "Marc Lipsitch",
+   "Fernando Simón",
+   "Mauricio Santillana",
+   "Miguel A Hernán"
+  ],
+  "year": 2022,
+  "venue": "PLOS Computational Biology",
+  "url": "https://doi.org/10.1371/journal.pcbi.1009964",
+  "original_language": "en",
+  "doi": "10.1371/journal.pcbi.1009964",
+  "verified_by": "Crossref API",
+  "supports": "Background 2.4: near-real-time surveillance with incomplete data"
+ },
+ {
+  "bib_key": "duchemin2023statistical",
+  "title": "A statistical algorithm for outbreak detection in multisite settings: an application to sick leave monitoring",
+  "authors": [
+   "Tom Duchemin",
+   "Angela Noufaily",
+   "Mounia N Hocine"
+  ],
+  "year": 2023,
+  "venue": "Bioinformatics Advances",
+  "url": "https://doi.org/10.1093/bioadv/vbad079",
+  "original_language": "en",
+  "doi": "10.1093/bioadv/vbad079",
+  "verified_by": "Crossref API",
+  "supports": "Background 2.3: multisite outbreak detection pooling information across jurisdictions"
+ },
+ {
+  "bib_key": "enki2016comparison",
+  "title": "Comparison of Statistical Algorithms for the Detection of Infectious Disease Outbreaks in Large Multiple Surveillance Systems",
+  "authors": [
+   "Doyo G. Enki",
+   "Paul H. Garthwaite",
+   "C. Paddy Farrington",
+   "Angela Noufaily",
+   "Nick J. Andrews",
+   "Andre Charlett"
+  ],
+  "year": 2016,
+  "venue": "PLOS ONE",
+  "url": "https://doi.org/10.1371/journal.pone.0160759",
+  "original_language": "en",
+  "doi": "10.1371/journal.pone.0160759",
+  "verified_by": "Crossref API",
+  "supports": "Background 2.3: Farrington-type rules as reference methods of routine multi-series surveillance"
+ },
+ {
+  "bib_key": "farrington1996statistical",
+  "title": "A Statistical Algorithm for the Early Detection of Outbreaks of Infectious Disease",
+  "authors": [
+   "C. P. Farrington",
+   "N. J. Andrews",
+   "A. D. Beale",
+   "M. A. Catchpole"
+  ],
+  "year": 1996,
+  "venue": "Journal of the Royal Statistical Society. Series A (Statistics in Society)",
+  "url": "https://doi.org/10.2307/2983331",
+  "original_language": "en",
+  "doi": "10.2307/2983331",
+  "verified_by": "Crossref API",
+  "supports": "Introduction and Background 2.3: the Farrington algorithm; Methods 3.6: basis of comparator B4"
+ },
+ {
+  "bib_key": "fithian2022conditional",
+  "title": "Conditional calibration for false discovery rate control under dependence",
+  "authors": [
+   "William Fithian",
+   "Lihua Lei"
+  ],
+  "year": 2022,
+  "venue": "The Annals of Statistics",
+  "url": "https://doi.org/10.1214/21-aos2137",
+  "original_language": "en",
+  "doi": "10.1214/21-aos2137",
+  "supports": "conditional calibration of per-hypothesis rejection rules for finite-sample FDR control under dependence (dBH)",
+  "locations": "Abstract; Sec. 1",
+  "full_text": "sources/deepread/deb98e244288206ce6bb9c1e6dc3462e/result.md",
+  "verified_by": "Crossref API"
+ },
+ {
+  "bib_key": "gang2023structureadaptive",
+  "title": "Structure–Adaptive Sequential Testing for Online False Discovery Rate Control",
+  "authors": [
+   "Bowen Gang",
+   "Wenguang Sun",
+   "Weinan Wang"
+  ],
+  "year": 2023,
+  "venue": "Journal of the American Statistical Association",
+  "url": "https://doi.org/10.1080/01621459.2021.1955688",
+  "original_language": "en",
+  "doi": "10.1080/01621459.2021.1955688",
+  "verified_by": "Crossref API",
+  "supports": "Background 2.5: structure-adaptive online FDR procedures for parallel streams"
+ },
+ {
+  "bib_key": "gopaluni2025evaluation",
+  "title": "Evaluation of Rolling Surveillance Methods in Context of Prior Aberrations: A Simulation Study With Routine Data From Low‐ and Middle‐Income Countries",
+  "authors": [
+   "Anuraag Gopaluni",
+   "Nicholas B. Link",
+   "Emma Boley",
+   "Isabel Fulcher",
+   "Muhammed Semakula",
+   "Bethany Hedt-Gauthier"
+  ],
+  "year": 2025,
+  "venue": "Statistics in Medicine",
+  "url": "https://doi.org/10.1002/sim.70075",
+  "original_language": "en",
+  "doi": "10.1002/sim.70075",
+  "verified_by": "Crossref API",
+  "supports": "Background 2.3: performance of Farrington-type rules depends on the baseline window and past aberrations"
+ },
+ {
+  "bib_key": "hohle2014bayesian",
+  "title": "Bayesian nowcasting during the STEC O104:H4 outbreak in Germany, 2011",
+  "authors": [
+   "Michael Höhle",
+   "Matthias an der Heiden"
+  ],
+  "year": 2014,
+  "venue": "Biometrics",
+  "url": "https://doi.org/10.1111/biom.12194",
+  "original_language": "en",
+  "doi": "10.1111/biom.12194",
+  "supports": "Poisson-Gamma hierarchy with binomial reporting gives a negative-binomial type posterior predictive for not-yet-reported counts (Bayesian nowcasting)",
+  "locations": "Sec. 3.2 Eq. (3)-(4)",
+  "full_text": "sources/deepread/bf2465a0a6b2be7ea97ec464d9a06bdd/result.md",
+  "verified_by": "Crossref API"
+ },
+ {
+  "bib_key": "javanmard2018online",
+  "title": "Online rules for control of false discovery rate and false discovery exceedance",
+  "authors": [
+   "Adel Javanmard",
+   "Andrea Montanari"
+  ],
+  "year": 2018,
+  "venue": "The Annals of Statistics",
+  "url": "https://doi.org/10.1214/17-aos1559",
+  "original_language": "en",
+  "doi": "10.1214/17-aos1559",
+  "verified_by": "Crossref API",
+  "supports": "Background 2.2 and Methods 3.6: the summable test-level sequence used by the corrected e-LOND comparator"
+ },
+ {
+  "bib_key": "kunsch1989jackknife",
+  "title": "The Jackknife and the Bootstrap for General Stationary Observations",
+  "authors": [
+   "Hans R. Künsch"
+  ],
+  "year": 1989,
+  "venue": "The Annals of Statistics",
+  "url": "https://doi.org/10.1214/aos/1176347265",
+  "original_language": "en",
+  "doi": "10.1214/aos/1176347265",
+  "verified_by": "Crossref API",
+  "supports": "Methods 3.7: moving-block bootstrap intervals for held-out FDP and FAR"
+ },
+ {
+  "bib_key": "lee2024boosting",
+  "title": "Boosting e-BH via conditional calibration",
+  "authors": [
+   "Junu Lee",
+   "Zhimei Ren"
+  ],
+  "year": 2024,
+  "venue": "arXiv",
+  "url": "https://arxiv.org/abs/2404.17562",
+  "original_language": "en",
+  "arxiv_id": "2404.17562",
+  "supports": "conditional calibration boosts e-BH without losing FDR control by conditioning on a sufficient statistic",
+  "locations": "Abstract; Sec. 3 Eq. (3), Theorem 1",
+  "full_text": "sources/deepread/bec2232e507a7f3dd2c34f19e0732287/result.md",
+  "verified_by": "arXiv export API"
+ },
+ {
+  "bib_key": "li2021bayesian",
+  "title": "Bayesian back-calculation and nowcasting for line list data during the COVID-19 pandemic",
+  "authors": [
+   "Tenglong Li",
+   "Laura F. White"
+  ],
+  "year": 2021,
+  "venue": "PLOS Computational Biology",
+  "url": "https://doi.org/10.1371/journal.pcbi.1009210",
+  "original_language": "en",
+  "doi": "10.1371/journal.pcbi.1009210",
+  "verified_by": "Crossref API",
+  "supports": "Background 2.4: back-calculation and nowcasting for line-list data"
+ },
+ {
+  "bib_key": "mcgough2020nowcasting",
+  "title": "Nowcasting by Bayesian Smoothing: A flexible, generalizable model for real-time epidemic tracking",
+  "authors": [
+   "Sarah F. McGough",
+   "Michael A. Johansson",
+   "Marc Lipsitch",
+   "Nicolas A. Menzies"
+  ],
+  "year": 2020,
+  "venue": "PLOS Computational Biology",
+  "url": "https://doi.org/10.1371/journal.pcbi.1007735",
+  "original_language": "en",
+  "doi": "10.1371/journal.pcbi.1007735",
+  "verified_by": "Crossref API",
+  "supports": "Introduction and Background 2.4: nowcasting by Bayesian smoothing of the reporting triangle"
+ },
+ {
+  "bib_key": "morris2019using",
+  "title": "Using simulation studies to evaluate statistical methods",
+  "authors": [
+   "Tim P. Morris",
+   "Ian R. White",
+   "Michael J. Crowther"
+  ],
+  "year": 2019,
+  "venue": "Statistics in Medicine",
+  "url": "https://doi.org/10.1002/sim.8086",
+  "original_language": "en",
+  "doi": "10.1002/sim.8086",
+  "verified_by": "Crossref API",
+  "supports": "Simulation 5: ADEMP structure of the simulation study"
+ },
+ {
+  "bib_key": "noufaily2013improved",
+  "title": "An improved algorithm for outbreak detection in multiple surveillance systems",
+  "authors": [
+   "Angela Noufaily",
+   "Doyo G. Enki",
+   "Paddy Farrington",
+   "Paul Garthwaite",
+   "Nick Andrews",
+   "André Charlett"
+  ],
+  "year": 2013,
+  "venue": "Statistics in Medicine",
+  "url": "https://doi.org/10.1002/sim.5595",
+  "original_language": "en",
+  "doi": "10.1002/sim.5595",
+  "verified_by": "Crossref API",
+  "supports": "Introduction and Background 2.3: improved Farrington algorithm; Methods 3.6: basis of comparator B4"
+ },
+ {
+  "bib_key": "noufaily2015modelling",
+  "title": "Modelling Reporting Delays for Outbreak Detection in Infectious Disease Data",
+  "authors": [
+   "Angela Noufaily",
+   "Yonas Ghebremichael-Weldeselassie",
+   "Doyo Gragn Enki",
+   "Paul Garthwaite",
+   "Nick Andrews",
+   "André Charlett",
+   "Paddy Farrington"
+  ],
+  "year": 2015,
+  "venue": "Journal of the Royal Statistical Society Series A: Statistics in Society",
+  "url": "https://doi.org/10.1111/rssa.12055",
+  "original_language": "en",
+  "doi": "10.1111/rssa.12055",
+  "verified_by": "Crossref API",
+  "supports": "Introduction and Background 2.3: delay-adjusted quasi-Poisson outbreak detection"
+ },
+ {
+  "bib_key": "noufaily2016detection",
+  "title": "Detection of Infectious Disease Outbreaks From Laboratory Data With Reporting Delays",
+  "authors": [
+   "Angela Noufaily",
+   "Paddy Farrington",
+   "Paul Garthwaite",
+   "Doyo Gragn Enki",
+   "Nick Andrews",
+   "Andre Charlett"
+  ],
+  "year": 2016,
+  "venue": "Journal of the American Statistical Association",
+  "url": "https://doi.org/10.1080/01621459.2015.1119047",
+  "original_language": "en",
+  "doi": "10.1080/01621459.2015.1119047",
+  "verified_by": "Crossref API",
+  "supports": "Background 2.3: outbreak detection from laboratory data with reporting delays"
+ },
+ {
+  "bib_key": "parag2022quantifying",
+  "title": "Quantifying the information in noisy epidemic curves",
+  "authors": [
+   "Kris V. Parag",
+   "Christl A. Donnelly",
+   "Alexander E. Zarebski"
+  ],
+  "year": 2022,
+  "venue": "Nature Computational Science",
+  "url": "https://doi.org/10.1038/s43588-022-00313-1",
+  "original_language": "en",
+  "doi": "10.1038/s43588-022-00313-1",
+  "verified_by": "Crossref API",
+  "supports": "Background 2.4: limits on the information in noisy epidemic curves"
+ },
+ {
+  "bib_key": "ramdas2023game",
+  "title": "Game-Theoretic Statistics and Safe Anytime-Valid Inference",
+  "authors": [
+   "Aaditya Ramdas",
+   "Peter Grünwald",
+   "Vladimir Vovk",
+   "Glenn Shafer"
+  ],
+  "year": 2023,
+  "venue": "Statistical Science",
+  "url": "https://doi.org/10.1214/23-sts894",
+  "original_language": "en",
+  "doi": "10.1214/23-sts894",
+  "verified_by": "Crossref API",
+  "supports": "Background 2.1: properties of e-values (multiplication along a filtration, averaging, optional thresholding)"
+ },
+ {
+  "bib_key": "respinow2024hub",
+  "title": "RESPINOW-Hub",
+  "authors": [
+   "KITmetricslab"
+  ],
+  "year": 2024,
+  "venue": "GitHub repository",
+  "url": "https://github.com/KITmetricslab/RESPINOW-Hub",
+  "original_language": "en",
+  "verified_by": "publisher/proceedings page fetched in session",
+  "supports": "Methods 3.1: source of the weekly SurvStat influenza reporting triangle"
+ },
+ {
+  "bib_key": "salmon2015bayesian",
+  "title": "Bayesian outbreak detection in the presence of reporting delays",
+  "authors": [
+   "Maëlle Salmon",
+   "Dirk Schumacher",
+   "Klaus Stark",
+   "Michael Höhle"
+  ],
+  "year": 2015,
+  "venue": "Biometrical Journal",
+  "url": "https://doi.org/10.1002/bimj.201400159",
+  "original_language": "en",
+  "doi": "10.1002/bimj.201400159",
+  "verified_by": "Crossref API",
+  "supports": "Introduction and Background 2.3: Bayesian outbreak detection under reporting delays (bodaDelay); Methods 3.6: CRAN reference comparator"
+ },
+ {
+  "bib_key": "salmon2016monitoring",
+  "title": "Monitoring Count Time Series in R : Aberration Detection in Public Health Surveillance",
+  "authors": [
+   "Maëlle Salmon",
+   "Dirk Schumacher",
+   "Michael Höhle"
+  ],
+  "year": 2016,
+  "venue": "Journal of Statistical Software",
+  "url": "https://doi.org/10.18637/jss.v070.i10",
+  "original_language": "en",
+  "doi": "10.18637/jss.v070.i10",
+  "verified_by": "Crossref API",
+  "supports": "Background 2.3 and Methods 3.6: the R package surveillance used for the CRAN reference implementations"
+ },
+ {
+  "bib_key": "shekhar2023reducing",
+  "title": "Reducing sequential change detection to sequential estimation",
+  "authors": [
+   "Shubhanshu Shekhar",
+   "Aaditya Ramdas"
+  ],
+  "year": 2023,
+  "venue": "arXiv",
+  "url": "https://arxiv.org/abs/2309.09111",
+  "original_language": "en",
+  "arxiv_id": "2309.09111",
+  "verified_by": "arXiv export API",
+  "supports": "Background 2.2: reduction of change detection to sequential estimation"
+ },
+ {
+  "bib_key": "shin2024detectors",
+  "title": "E-detectors: A Nonparametric Framework for Sequential Change Detection",
+  "authors": [
+   "Jaehyeok Shin",
+   "Aaditya Ramdas",
+   "Alessandro Rinaldo"
+  ],
+  "year": 2024,
+  "venue": "The New England Journal of Statistics in Data Science",
+  "url": "https://doi.org/10.51387/23-nejsds51",
+  "original_language": "en",
+  "doi": "10.51387/23-nejsds51",
+  "supports": "e-detectors (Shiryaev-Roberts / CUSUM style sums of e-processes) with nonasymptotic ARL bounds",
+  "locations": "Abstract; Sec. 1",
+  "full_text": "sources/deepread/12c30253d9be073979068567615db0ec/result.md",
+  "verified_by": "Crossref API"
+ },
+ {
+  "bib_key": "tartakovsky2024quickest",
+  "title": "Quickest Changepoint Detection in General Multistream Stochastic Models: Recent Results, Applications and Future Challenges",
+  "authors": [
+   "Alexander G. Tartakovsky",
+   "Valentin Spivak"
+  ],
+  "year": 2024,
+  "venue": "MATRIX Book Series",
+  "url": "https://doi.org/10.1007/978-3-031-47417-0_29",
+  "original_language": "en",
+  "doi": "10.1007/978-3-031-47417-0_29",
+  "verified_by": "Crossref API",
+  "supports": "Background 2.5: quickest change detection theory for multistream models"
+ },
+ {
+  "bib_key": "unkel2012statistical",
+  "title": "Statistical Methods for the Prospective Detection of Infectious Disease Outbreaks: A Review",
+  "authors": [
+   "Steffen Unkel",
+   "C. Paddy Farrington",
+   "Paul H. Garthwaite",
+   "Chris Robertson",
+   "Nick Andrews"
+  ],
+  "year": 2012,
+  "venue": "Journal of the Royal Statistical Society Series A: Statistics in Society",
+  "url": "https://doi.org/10.1111/j.1467-985x.2011.00714.x",
+  "original_language": "en",
+  "doi": "10.1111/j.1467-985x.2011.00714.x",
+  "verified_by": "Crossref API",
+  "supports": "Background 2.3: review of statistical methods for prospective outbreak detection"
+ },
+ {
+  "bib_key": "verbelen2022modeling",
+  "title": "Modeling the Occurrence of Events Subject to a Reporting Delay via an EM Algorithm",
+  "authors": [
+   "Roel Verbelen",
+   "Katrien Antonio",
+   "Gerda Claeskens",
+   "Jonas Crevecoeur"
+  ],
+  "year": 2022,
+  "venue": "Statistical Science",
+  "url": "https://doi.org/10.1214/21-sts831",
+  "original_language": "en",
+  "doi": "10.1214/21-sts831",
+  "verified_by": "Crossref API",
+  "supports": "Background 2.4: EM estimation for events subject to reporting delay"
+ },
+ {
+  "bib_key": "vovk2021values",
+  "title": "E-values: Calibration, combination and applications",
+  "authors": [
+   "Vladimir Vovk",
+   "Ruodu Wang"
+  ],
+  "year": 2021,
+  "venue": "The Annals of Statistics",
+  "url": "https://doi.org/10.1214/20-aos2020",
+  "original_language": "en",
+  "doi": "10.1214/20-aos2020",
+  "verified_by": "Crossref API",
+  "supports": "Background 2.1: definition and calibration of e-values"
+ },
+ {
+  "bib_key": "wang2022false",
+  "title": "False Discovery Rate Control with E-values",
+  "authors": [
+   "Ruodu Wang",
+   "Aaditya Ramdas"
+  ],
+  "year": 2022,
+  "venue": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+  "url": "https://doi.org/10.1111/rssb.12489",
+  "original_language": "en",
+  "doi": "10.1111/rssb.12489",
+  "supports": "e-BH controls FDR at K0 alpha/K under arbitrary dependence; boosting via the truncation map; approximate e-values propagate linearly into the FDR bound",
+  "locations": "Sec. 4.2 Eq. (7)-(9); Theorem 2; Proposition 2 and the remark on approximate e-values",
+  "full_text": "sources/deepread/ed60d775123cc92891eb77cae5d2d67f/result.md",
+  "verified_by": "Crossref API"
+ },
+ {
+  "bib_key": "wolffram2023collaborative",
+  "title": "Collaborative nowcasting of COVID-19 hospitalization incidences in Germany",
+  "authors": [
+   "Daniel Wolffram",
+   "Sam Abbott",
+   "Matthias an der Heiden",
+   "Sebastian Funk",
+   "Felix Günther",
+   "Davide Hailer",
+   "Stefan Heyder",
+   "Thomas Hotz",
+   "Jan van de Kassteele",
+   "Helmut Küchenhoff",
+   "Sören Müller-Hansen",
+   "Diellë Syliqi",
+   "Alexander Ullrich",
+   "Maximilian Weigert",
+   "Melanie Schienle",
+   "Johannes Bracher"
+  ],
+  "year": 2023,
+  "venue": "PLOS Computational Biology",
+  "url": "https://doi.org/10.1371/journal.pcbi.1011394",
+  "original_language": "en",
+  "doi": "10.1371/journal.pcbi.1011394",
+  "verified_by": "Crossref API",
+  "supports": "Methods 3.1: source of the RKI hospitalisation triangle; Background 2.4: prospective nowcast comparison on this triangle"
+ },
+ {
+  "bib_key": "xu2024online",
+  "title": "Online multiple testing with e-values",
+  "authors": [
+   "Ziyu Xu",
+   "Aaditya Ramdas"
+  ],
+  "year": 2024,
+  "venue": "AISTATS 2024 (PMLR 238)",
+  "url": "https://proceedings.mlr.press/v238/xu24a.html",
+  "original_language": "en",
+  "arxiv_id": "2311.06412",
+  "supports": "e-LOND controls online FDR under arbitrary dependence",
+  "locations": "Abstract; Sec. 3.2",
+  "full_text": "sources/deepread/ae9213f6e25695b9d279bab7f89bc522/result.md",
+  "verified_by": "publisher/proceedings page fetched in session"
+ },
+ {
+  "bib_key": "zrnic2021asynchronous",
+  "title": "Asynchronous online testing of multiple hypotheses",
+  "authors": [
+   "Tijana Zrnic",
+   "Aaditya Ramdas",
+   "Michael I. Jordan"
+  ],
+  "year": 2021,
+  "venue": "Journal of Machine Learning Research",
+  "url": "https://www.jmlr.org/papers/v22/19-910.html",
+  "original_language": "en",
+  "arxiv_id": "1812.05068",
+  "supports": "online FDR control when tests start and stop asynchronously and overlap in time (conflict sets)",
+  "locations": "Abstract; Sec. 1",
+  "full_text": "sources/deepread/950d80b68e905af84e1b8847b93e3dd2/result.md",
+  "verified_by": "publisher/proceedings page fetched in session"
+ },
+ {
+  "bib_key": "wang2025stopped",
+  "title": "Anytime-valid FDR control with the stopped e-BH procedure",
+  "authors": [
+   "Hongjian Wang",
+   "Sanjit Dandapanthula",
+   "Aaditya Ramdas"
+  ],
+  "year": 2025,
+  "venue": "Statistics & Probability Letters",
+  "url": "https://api.crossref.org/works/10.1016/j.spl.2025.110512",
+  "original_language": "en",
+  "supports": "Background 2.2: e-BH at stopping times and filtration leakage across streams",
+  "locations": "Abstract",
+  "verified_by": "Crossref API (abstract from arXiv API 2502.08539)",
+  "verified_in": "revise-manuscript step (bibcheck/records.json)",
+  "doi": "10.1016/j.spl.2025.110512",
+  "arxiv": "2502.08539"
+ },
+ {
+  "bib_key": "fischer2024online",
+  "title": "An online generalization of the (e-)Benjamini-Hochberg procedure",
+  "authors": [
+   "Lasse Fischer",
+   "Ziyu Xu",
+   "Aaditya Ramdas"
+  ],
+  "year": 2024,
+  "venue": "arXiv preprint",
+  "url": "http://export.arxiv.org/api/query?id_list=2407.20683",
+  "original_language": "en",
+  "supports": "Background 2.2: online (e-)BH with later rejections, contrasted with repeated tests of the same K streams",
+  "locations": "Abstract",
+  "verified_by": "arXiv API",
+  "verified_in": "revise-manuscript step (bibcheck/records.json)",
+  "arxiv": "2407.20683"
+ },
+ {
+  "bib_key": "lu2025feedback",
+  "title": "Feedback-Enhanced Online Multiple Testing with Applications to Conformal Selection",
+  "authors": [
+   "Lin Lu",
+   "Yuyang Huo",
+   "Haojie Ren",
+   "Zhaojun Wang",
+   "Changliang Zou"
+  ],
+  "year": 2025,
+  "venue": "arXiv preprint",
+  "url": "http://export.arxiv.org/api/query?id_list=2509.03297",
+  "original_language": "en",
+  "supports": "Background 2.2: online multiple testing with delayed feedback",
+  "locations": "Abstract",
+  "verified_by": "arXiv API",
+  "verified_in": "revise-manuscript step (bibcheck/records.json)",
+  "arxiv": "2509.03297"
+ },
+ {
+  "bib_key": "struchen2017value",
+  "title": "Value of evidence from syndromic surveillance with cumulative evidence from multiple data streams with delayed reporting",
+  "authors": [
+   "R. Struchen",
+   "F. Vial",
+   "M. G. Andersson"
+  ],
+  "year": 2017,
+  "venue": "Scientific Reports",
+  "url": "https://api.crossref.org/works/10.1038/s41598-017-01259-5",
+  "original_language": "en",
+  "supports": "Background 2.3: likelihood-ratio evidence across delayed syndromic streams without multiplicity bounds",
+  "locations": "Abstract",
+  "verified_by": "Crossref API (author names cross-checked on nature.com article page)",
+  "verified_in": "revise-manuscript step (bibcheck/records.json)",
+  "doi": "10.1038/s41598-017-01259-5"
+ },
+ {
+  "bib_key": "wasserman2020universal",
+  "title": "Universal inference",
+  "authors": [
+   "Larry Wasserman",
+   "Aaditya Ramdas",
+   "Sivaraman Balakrishnan"
+  ],
+  "year": 2020,
+  "venue": "Proceedings of the National Academy of Sciences",
+  "url": "https://api.crossref.org/works/10.1073/pnas.1922664117",
+  "original_language": "en",
+  "supports": "Background 2.1 and Methods 3.2: universal-inference construction of the robust step e-value",
+  "locations": "Abstract",
+  "verified_by": "Crossref API",
+  "verified_in": "revise-manuscript step (bibcheck/records.json)",
+  "doi": "10.1073/pnas.1922664117"
+ },
+ {
+  "bib_key": "grunwald2024safe",
+  "title": "Safe testing",
+  "authors": [
+   "Peter Grünwald",
+   "Rianne de Heide",
+   "Wouter Koolen"
+  ],
+  "year": 2024,
+  "venue": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+  "url": "https://api.crossref.org/works/10.1093/jrsssb/qkae011",
+  "original_language": "en",
+  "supports": "Background 2.1 and Methods 3.2: safe-testing e-values for composite nulls",
+  "locations": "Abstract",
+  "verified_by": "Crossref API",
+  "verified_in": "revise-manuscript step (bibcheck/records.json)",
+  "doi": "10.1093/jrsssb/qkae011"
+ },
+ {
+  "bib_key": "ramdas2017decaying",
+  "title": "Online control of the false discovery rate with decaying memory",
+  "authors": [
+   "Aaditya Ramdas",
+   "Fanny Yang",
+   "Martin J. Wainwright",
+   "Michael I. Jordan"
+  ],
+  "year": 2017,
+  "venue": "Advances in Neural Information Processing Systems 30 (NIPS 2017)",
+  "url": "http://export.arxiv.org/api/query?id_list=1710.00499",
+  "original_language": "en",
+  "supports": "Background 2.2: decaying-memory FDR as the precedent of the discounted Arm C",
+  "locations": "Abstract (mem-FDR)",
+  "verified_by": "arXiv API (comment: 'Published in the proceedings of NIPS 2017')",
+  "verified_in": "revise-manuscript step (bibcheck/records.json)",
+  "arxiv": "1710.00499"
+ },
+ {
+  "bib_key": "stoner2023gdm",
+  "title": "Correcting Delayed Reporting of COVID-19 Using the Generalized-Dirichlet-Multinomial Method",
+  "authors": [
+   "Oliver Stoner",
+   "Alba Halliday",
+   "Theo Economou"
+  ],
+  "year": 2023,
+  "venue": "Biometrics",
+  "url": "https://api.crossref.org/works/10.1111/biom.13810",
+  "original_language": "en",
+  "supports": "Background 2.3: hierarchical nowcasting of delayed COVID-19 reports",
+  "locations": "Abstract; Sec. 2",
+  "verified_by": "Crossref API",
+  "verified_in": "revise-manuscript step (bibcheck/records.json)",
+  "doi": "10.1111/biom.13810"
+ },
+ {
+  "bib_key": "lee2025sensorfdr",
+  "title": "Sequential Change Point Detection with FDR Control in Reconfigurable Sensor Networks",
+  "authors": [
+   "Seungwon Lee",
+   "Yunxiao Chen",
+   "Xiaoou Li"
+  ],
+  "year": 2025,
+  "venue": "arXiv preprint",
+  "url": "http://export.arxiv.org/api/query?id_list=2504.06526",
+  "original_language": "en",
+  "supports": "Background 2.2: FDR control at all times for multi-sensor change detection",
+  "locations": "Abstract",
+  "verified_by": "arXiv API",
+  "verified_in": "revise-manuscript step (bibcheck/records.json)",
+  "arxiv": "2504.06526"
+ },
+ {
+  "bib_key": "halme2026mqcd",
+  "title": "Multi-Stream Quickest Change Detection: Foundations and Recent Advances",
+  "authors": [
+   "Topi Halme",
+   "Visa Koivunen"
+  ],
+  "year": 2026,
+  "venue": "Entropy",
+  "url": "https://api.crossref.org/works/10.3390/e28050566",
+  "original_language": "en",
+  "supports": "Background 2.2: review of multi-stream quickest change detection",
+  "locations": "Abstract",
+  "verified_by": "arXiv API (2604.18008, lists DOI) + Crossref API",
+  "verified_in": "revise-manuscript step (bibcheck/records.json)",
+  "doi": "10.3390/e28050566",
+  "arxiv": "2604.18008"
+ },
+ {
+  "bib_key": "spertus2026betting",
+  "title": "Model-assisted betting for multistream sequential change-point detection and localization",
+  "authors": [
+   "Jacob Spertus",
+   "Bruno Rémillard",
+   "Yunhong Lyu",
+   "Bouchra Nasri"
+  ],
+  "year": 2026,
+  "venue": "arXiv preprint",
+  "url": "http://export.arxiv.org/api/query?id_list=2612.02016",
+  "original_language": "en",
+  "supports": "Discussion 7.3: model-assisted betting as a robustness direction when working-model conditions fail",
+  "locations": "Abstract",
+  "verified_by": "arXiv API",
+  "verified_in": "revise-manuscript step (bibcheck/records.json)",
+  "arxiv": "2612.02016"
+ },
+ {
+  "bib_key": "bhattacharyya2026conformal",
+  "title": "Optimal distribution-free sequential change detection with conformal martingales",
+  "authors": [
+   "Swapnaneel Bhattacharyya",
+   "Aaditya Ramdas"
+  ],
+  "year": 2026,
+  "venue": "arXiv preprint",
+  "url": "http://export.arxiv.org/api/query?id_list=2609.27179",
+  "original_language": "en",
+  "supports": "Discussion 7.3: distribution-free conformal e-detectors as a robustness direction",
+  "locations": "Abstract",
+  "verified_by": "arXiv API",
+  "verified_in": "revise-manuscript step (bibcheck/records.json)",
+  "arxiv": "2609.27179"
+ },
+ {
+  "bib_key": "pollak2009optimality",
+  "title": "Optimality properties of the Shiryaev-Roberts procedure",
+  "authors": [
+   "Moshe Pollak",
+   "Alexander G. Tartakovsky"
+  ],
+  "year": 2009,
+  "venue": "Statistica Sinica",
+  "url": "https://www3.stat.sinica.edu.tw/statistica/j19n4/J19N421/J19N421.html",
+  "original_language": "en",
+  "supports": "Background 2.2 and Remark 4.3: renewal-theoretic analysis of the Shiryaev-Roberts procedure",
+  "locations": "Abstract",
+  "verified_by": "Statistica Sinica journal page (no DOI in Crossref); arXiv API 0710.5935 journal_ref cross-check",
+  "verified_in": "revise-manuscript step (bibcheck/records.json)",
+  "arxiv": "0710.5935"
+ }
+]

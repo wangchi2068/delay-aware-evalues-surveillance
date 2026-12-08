@@ -1,0 +1,23 @@
+\begin{table}[!tbp]
+\centering
+\caption{Numerical verification of the theoretical results. C10 checks the finite-memory bound $\mathbb{E}[A(s-1)]\le 1+\varepsilon(L)$; C11 compares the exact reference-date conditional law with the working negative binomial (total-variation tolerance 0.05) and fails for $r_1\in\{1,2\}$.}
+\label{tab:checks}
+\footnotesize
+\begin{tabular}{lp{12.2cm}c}
+\toprule
+Check & Result verified & Outcome \\
+\midrule
+C1 & Shared-frailty thinning closure of the arrival sum (Lemma~\ref{lem:refdate}(c)) & PASS \\
+C2 & Distance between beta-binomial and thinned negative-binomial laws (model choice) & PASS \\
+C3 & Conditional validity of robust and boosted e-values (Proposition~\ref{prop:finite}, $L=\infty$) & PASS \\
+C4 & e-BH false discovery rate under independence, dependence and sequential use (Proposition~\ref{prop:finite}) & PASS \\
+C5 & Misspecification inflation factor, exact summation against Monte Carlo (out-of-band check) & PASS \\
+C6 & False discovery rate under out-of-band misspecification (out-of-band check) & PASS \\
+C7 & Delay dominance of the Kullback--Leibler information (idealised check) & PASS \\
+C8 & Truncated sequential delay bound, idealised recursion (idealised check) & PASS \\
+C9 & Stopping-time consistency, idealised recursion (idealised check) & PASS \\
+C10 & Finite-memory bound $\mathbb{E}[A(s-1)]\le 1+\varepsilon(L)$ (Proposition~\ref{prop:finite}) & PASS \\
+C11 & Exact reference-date conditional law against working negative binomials (Lemma~\ref{lem:refdate}(a)) & FAIL \\
+\bottomrule
+\end{tabular}
+\end{table}

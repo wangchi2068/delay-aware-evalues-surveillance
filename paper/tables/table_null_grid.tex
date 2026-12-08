@@ -1,0 +1,25 @@
+\begin{table}[!tbp]
+\centering
+\caption{Wave-free null grid: per-day familywise error rate (\%, Monte Carlo SE in brackets) over 200 replicates per cell, by shape parameter $r$ of the reference-date frailty. Classical comparators use thresholds calibrated on S2 for outbreak power and are not designed for a 5\% global-null FWER. Rows below the rule are secondary comparators.}
+\label{tab:null_grid}
+\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+Method & $r=1$ & $r=2$ & $r=5$ & $r=10$ & $r=20$ \\
+\midrule
+SB-DEVA-R v2 & 7.92 (0.45) & 2.10 (0.19) & 1.35 (0.12) & 1.15 (0.10) & 1.15 (0.10) \\
+SB-DEVA-R v1 & 61.48 (0.51) & 30.10 (0.52) & 13.87 (0.35) & 7.57 (0.28) & 4.70 (0.19) \\
+e-LOND & 0.00 (0.00) & 0.00 (0.00) & 0.00 (0.00) & 0.00 (0.00) & 0.00 (0.00) \\
+SR e-detector & 4.15 (0.18) & 1.54 (0.09) & 0.84 (0.05) & 0.63 (0.04) & 0.66 (0.05) \\
+e-process e-BH & 2.40 (0.29) & 0.30 (0.08) & 0.14 (0.05) & 0.04 (0.02) & 0.03 (0.02) \\
+B7 provisional-ratio BH & 25.37 (0.19) & 12.88 (0.14) & 11.17 (0.15) & 10.80 (0.17) & 10.71 (0.16) \\
+B8 Bayesian nowcast + BH & 14.15 (0.32) & 8.49 (0.23) & 6.17 (0.20) & 4.88 (0.21) & 4.04 (0.18) \\
+B4 Farrington-type & 42.10 (0.25) & 30.23 (0.27) & 18.17 (0.23) & 12.07 (0.19) & 8.15 (0.14) \\
+B5 NB-exceedance (2$\times$ var) & 36.25 (0.22) & 14.65 (0.14) & 9.33 (0.12) & 9.70 (0.14) & 10.86 (0.13) \\
+\midrule
+B3 CUSUM & 28.37 (0.23) & 16.81 (0.18) & 14.88 (0.18) & 13.32 (0.19) & 11.74 (0.16) \\
+B4-Agg & 53.82 (0.40) & 44.36 (0.44) & 33.86 (0.45) & 27.14 (0.48) & 21.98 (0.47) \\
+B6 nowcast + CUSUM & 16.37 (0.16) & 7.27 (0.12) & 6.96 (0.11) & 8.18 (0.15) & 10.24 (0.16) \\
+\bottomrule
+\end{tabular}
+\end{table}

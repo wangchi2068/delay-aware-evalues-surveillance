@@ -1,0 +1,47 @@
+\section{Introduction}\label{sec:intro}
+
+Public-health surveillance systems must detect abnormal increases across $K$ jurisdictions using incomplete counts that
+arrive days or weeks after each reference date. In the German RKI COVID-19 hospitalisation triangle analysed here,
+only 28.2\% of final counts appear on the reference day and 81.4\% by day seven. From 2023 onwards, reporting
+practically stops on Sundays and Mondays (mean 0.02 and 0.17 arrivals per state-day vs.\ 32.0--45.8 on
+Tuesday--Saturday) and shifts into Tuesday backlogs. When publication calendars interact with reporting delays and
+epidemic waves correlate across jurisdictions, detectors face two entangled failure modes, namely calendar-induced
+miscalibration on backlog days and loss of panel-level error control under cross-jurisdiction dependence.
+
+Sequential e-value methodology \cite{vovk2021values,wang2022false,shin2024detectors,dandapanthula2025multiple}
+provides multiplicity control under arbitrary dependence, but three issues in delay-aware e-value designs remain
+unresolved. The first is attribution. An apparent empirical gain, or a weekday false-alarm spike, may stem from the
+reporting-calendar front-end rather than from the sequential back-end. The second is the back-end itself. Behind an
+identical calendar-aware front-end, it is not known whether a discounted, capped and conditionally boosted recursion
+(SB-DEVA-R) outperforms simpler undiscounted rules such as a thresholded Shiryaev--Roberts e-detector or restarted
+e-d-BH, nor which component would explain a difference. The third is the guarantee. The only back-end with a per-time
+false discovery rate (FDR) theorem relies on pointwise working-model conditions that fail on a non-trivial share of
+realised null stream-days. Restarted e-d-BH, which resets a stream after each rejection, has so far been treated as a
+heuristic whose level must be tuned on labelled simulations.
+
+We address these questions by factoring the problem into a single causal reporting-calendar front-end and pluggable
+decision back-ends, and by analysing the reset mechanism directly. The contributions are as follows.
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \emph{Calendar front-end and factorial attribution}. Lemma~\ref{lem:refdate} derives the exact conditional
+arrival law under reference-date Poisson--Gamma frailty, which motivates a single-day dispersion working law. The
+front-end combines this law with reporting-weekday stratified completeness and an $\mathcal{F}_{s-1}$-measurable
+closed-day skip-step. It is attached to five classical comparators and three e-value back-ends alike, so that a
+$2\times N$ factorial separates calendar effects from decision effects.
+\item \emph{A renewal ledger for reset-based e-value back-ends}. A pathwise ledger identity (Lemma~\ref{lem:ledger})
+yields a time-averaged per-day FDR bound for restarted e-d-BH under arbitrary cross-stream dependence
+(Proposition~\ref{prop:renewal}). A capped version makes the required drift condition finite and auditable
+(Proposition~\ref{prop:capped}). The same identity gives an alarm-count bound for thresholded detectors with reset
+(Proposition~\ref{prop:resetcount}) and a carryover bound that explains why resetting limits alarm runs
+(Lemma~\ref{lem:carryover}). The bound fixes the level of restarted e-d-BH a priori without labelled tuning; we refer
+to this configuration as renewal-certified e-d-BH (RC-e-d-BH).
+\item \emph{A pre-registered and decomposed comparison}. Back-ends are compared on shared simulated panels along
+matched-FDR frontiers, in a factorial ablation of resetting, boosting and discounting, and in a pre-registered
+evaluation with disjoint tuning, test and audit seed blocks and continuously cross-fitted comparators. The drift
+condition is audited with exact conditional expectations, and RKI COVID-19 and SurvStat influenza panels provide
+descriptive validation.
+\end{enumerate}
+
+Section~\ref{sec:background} reviews the design space, Section~\ref{sec:methods} specifies the front-end and the
+back-ends, Section~\ref{sec:theory} states the guarantees and their scope, Sections~\ref{sec:simulation}
+and~\ref{sec:application} report the simulation and validation studies, and Section~\ref{sec:discussion} summarises
+selection guidance and limitations.

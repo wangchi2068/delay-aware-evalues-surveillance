@@ -1,0 +1,32 @@
+\begin{table}[!tbp]
+\centering
+\caption{$2\times N$ reporting-calendar factorial on simulated $K=50$ mixed panels with Sunday/Monday closures and Tuesday backlog ($r=5$, $K_0/K=0.80$, 60 replicates; means with Monte Carlo SE in brackets). The all-day $\mathrm{FDR}_s$ averages the per-day false discovery proportion over every calendar day of the evaluation window, with closed days contributing 0. Open-day $\mathrm{FDR}_s$ and $\mathcal{H}_0$ FWER average over open reporting days only. EOP is the number of null-stream alarms per open reporting day. Within each block every procedure uses the same open-day denominator, namely the causal closed-day mask of the calendar front-end ($\omega_s<0.05$). On every replicate this mask coincides with the simulated Sunday/Monday closures, so the denominator does not depend on which closure mask is used. Settings: B4, B4-Agg, B5 and B8 use thresholds transported from the S2 calibration of the null-grid audit (S2); B7 uses its nominal level; the e-value arms use their default levels.}
+\label{tab:factorial_closure}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{llcccccc}
+\toprule
+Procedure & Setting & FDR$_s$ all (\%) & FDR$_s$ open (\%) & FWER all (\%) & FWER open (\%) & EOP & Alt det$_{14}$ \\
+\midrule
+\multicolumn{8}{l}{\emph{Calendar OFF (lag-only delay, no skip-step); target $\alpha K_0/K = 4.00\%$}} \\
+B4 Farrington-type & 0.025 (S2) & 39.70 (0.41) & 55.68 & 55.88 & 78.38 & 2.2254 & 0.87 (0.01) \\
+B4-Agg (7-day sum) & 0.003 (S2) & 38.08 (0.56) & 48.57 & 58.75 & 75.41 & 2.5011 & 0.88 (0.02) \\
+B5 NB-exceedance (2$\times$ var) & 0.01 (S2) & 37.17 (0.34) & 52.13 & 47.17 & 66.17 & 1.1411 & 0.79 (0.02) \\
+B7 provisional-ratio BH & 0.05 (nominal) & 29.78 (0.41) & 41.78 & 42.26 & 59.28 & 1.5786 & 0.84 (0.02) \\
+B8 Bayesian nowcast + BH & 0.025 (S2) & 11.47 (0.40) & 15.85 & 18.41 & 25.52 & 0.4041 & 0.70 (0.02) \\
+SR e-detector & $2K\cdot 20$ & 11.12 (0.38) & 15.60 & 14.58 & 20.45 & 0.4652 & 0.76 (0.02) \\
+Restarted e-d-BH & $\beta=0.01$ & 8.32 (0.27) & 11.67 & 11.73 & 16.46 & 0.6790 & 0.80 (0.02) \\
+SB-DEVA-R & $\alpha=0.05$ & 20.01 (0.74) & 28.07 & 29.80 & 41.79 & 3.3799 & 0.94 (0.01) \\
+\midrule
+\multicolumn{8}{l}{\emph{Calendar ON (weekday delay + closed-day skip); target $\alpha K_0/K = 4.00\%$}} \\
+B4 Farrington-type & 0.025 (S2) & 16.84 (0.32) & 23.62 & 21.70 & 30.44 & 0.4370 & 0.66 (0.02) \\
+B4-Agg (7-day sum) & 0.003 (S2) & 25.24 (0.56) & 35.41 & 39.01 & 54.72 & 1.1662 & 0.84 (0.02) \\
+B5 NB-exceedance (2$\times$ var) & 0.01 (S2) & 15.15 (0.28) & 21.24 & 16.93 & 23.75 & 0.2776 & 0.54 (0.02) \\
+B7 provisional-ratio BH & 0.05 (nominal) & 16.41 (0.29) & 23.02 & 21.42 & 30.05 & 0.4511 & 0.64 (0.02) \\
+B8 Bayesian nowcast + BH & 0.025 (S2) & 4.44 (0.23) & 6.23 & 6.92 & 9.71 & 0.1192 & 0.60 (0.02) \\
+SR e-detector & $2K\cdot 20$ & 0.75 (0.08) & 1.05 & 0.80 & 1.12 & 0.0114 & 0.38 (0.02) \\
+Restarted e-d-BH & $\beta=0.01$ & 0.47 (0.06) & 0.66 & 0.56 & 0.78 & 0.0082 & 0.37 (0.02) \\
+SB-DEVA-R & $\alpha=0.05$ & 0.54 (0.08) & 0.76 & 1.04 & 1.46 & 0.0158 & 0.34 (0.02) \\
+\bottomrule
+\end{tabular}
+\end{table}

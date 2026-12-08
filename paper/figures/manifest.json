@@ -1,0 +1,59 @@
+{
+  "figures": {
+    "fig_02_null_grid.pdf": {
+      "fonts": [
+        "LiberationSerif",
+        "STIXGeneral-Italic",
+        "STIXGeneral-Regular"
+      ],
+      "sha256": "5649a86ef86fa3efb5a183ce3754ec80769db9950a095d209f25519b7c5bb3da",
+      "sources": [
+        "experiment/results/null_grid_audit_v2.json"
+      ]
+    },
+    "fig_08_coverage.pdf": {
+      "fonts": [
+        "LiberationSerif"
+      ],
+      "sha256": "3767b42424fef76af027c8276f91da8eaea0885588996ac0834e7f79e189f798",
+      "sources": [
+        "experiment/results/empirical_rki_v3.json",
+        "experiment/results/empirical_rki_arrays_v3.npz"
+      ]
+    },
+    "fig_ablation_reset.pdf": {
+      "fonts": [
+        "LiberationSerif",
+        "STIXGeneral-Italic",
+        "STIXGeneral-Regular"
+      ],
+      "sha256": "54aff013f6fe43c48f0081b48ec4c1447888ddd3bdae1c681e3329ae59885703",
+      "sources": [
+        "experiment/results/ablation_reset_boost_v3_mixed.json",
+        "experiment/results/ablation_reset_boost_v3_rki.json"
+      ]
+    },
+    "fig_factorial_weekday.pdf": {
+      "fonts": [
+        "LiberationSerif"
+      ],
+      "sha256": "bc687d4cc51ab7bb39abcaaf7e519b891ba7b78ed29b1e177616a072145b6c32",
+      "sources": [
+        "experiment/results/diagnostics_optionA.json",
+        "experiment/results/factorial_frontier_v3.json"
+      ]
+    },
+    "fig_matched_frontier.pdf": {
+      "fonts": [
+        "LiberationSerif",
+        "STIXGeneral-Italic",
+        "STIXGeneral-Regular"
+      ],
+      "sha256": "1452379c54e10d10eb4562fb2cbeb13e0a35c4336d4e292b7287c3d7fd7828a9",
+      "sources": [
+        "experiment/results/factorial_frontier_v3.json"
+      ]
+    }
+  },
+  "generator": "experiment/code/make_figures_tables.py"
+}

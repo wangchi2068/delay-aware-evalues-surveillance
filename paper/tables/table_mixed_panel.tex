@@ -1,0 +1,126 @@
+{\footnotesize
+\begin{longtable}{lccccc}
+\caption{All nine simulated mixed null/non-null panels ($K=50$ streams, 60 replicates per cell, panel-level FDR target $\alpha=0.05$): $K_0$ streams are strictly wave-free under the data-generating process and $K-K_0$ streams contain four waves, testing Proposition~\ref{prop:finite}(c) with a non-random null set $\mathcal{H}_0$. Columns: $\mathrm{FDR}_s$ is the realized per-day false discovery proportion over rejected streams (\%), with Monte Carlo SE in brackets; $\mathcal{H}_0$ FWER is the per-day probability of at least one false alarm among the $K_0$ null streams (\%); EOP is the expected number of null false alarms per open reporting day; null FA/yr extrapolates EOP to a 365-day panel-year; Alt det$_{14}$ is the probability of flagging an outbreaking stream within 14 days of its onset. The per-block target $\alpha K_0/K$ follows from $\alpha=0.05$ and the block's null fraction. Monte Carlo SEs of FDR$_s$ and Alt det$_{14}$ are in brackets. The $K_0/K=0.80$ blocks use the same simulated panels (same seeds) as the matched-FDR frontier and the recalibration table, so the three tables report one set of draws. None of these columns is a live surveillance result; all are simulated.}\label{tab:mixed_panel}\\
+\toprule
+Method & FDR$_s$ (\%) & $\mathcal{H}_0$ FWER (\%) & EOP & Null FA/yr & Alt det$_{14}$ \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\emph{\tablename\ \thetable\ (continued)}} \\
+\toprule
+Method & FDR$_s$ (\%) & $\mathcal{H}_0$ FWER (\%) & EOP & Null FA/yr & Alt det$_{14}$ \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{\emph{continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{6}{l}{\emph{$r=2$, $K_0/K=0.50$ (target $\alpha K_0/K = 2.50\%$)}} \\
+SB-DEVA-R v2 & 0.78 (0.11) & 2.14 & 0.0248 & 9.1 & 0.28 (0.02) \\
+SB-DEVA-R v1 & 18.48 (0.57) & 38.58 & 0.6026 & 220.1 & 0.69 (0.02) \\
+e-d-BH ($\beta=0.005$) & 0.65 (0.07) & 0.92 & 0.0095 & 3.5 & 0.29 (0.02) \\
+e-d-BH ($\beta=0.01$) & 0.86 (0.09) & 1.26 & 0.0134 & 4.9 & 0.34 (0.02) \\
+SR e-detector & 1.42 (0.13) & 1.61 & 0.0164 & 6.0 & 0.34 (0.02) \\
+B7 provisional-ratio BH & 8.40 (0.18) & 13.64 & 0.1720 & 62.8 & 0.59 (0.02) \\
+B8 Bayesian nowcast + BH & 5.18 (0.29) & 10.77 & 0.1302 & 47.6 & 0.51 (0.02) \\
+B4 Farrington-type & 21.97 (0.33) & 36.85 & 0.5225 & 190.8 & 0.78 (0.01) \\
+B4-Agg (aggregated) & 27.75 (0.59) & 57.68 & 1.0559 & 385.7 & 0.78 (0.01) \\
+B5 NB-exceedance (2$\times$ var) & 16.28 (0.28) & 20.96 & 0.2375 & 86.8 & 0.60 (0.01) \\
+\midrule
+\multicolumn{6}{l}{\emph{$r=2$, $K_0/K=0.80$ (target $\alpha K_0/K = 4.00\%$)}} \\
+SB-DEVA-R v2 & 1.85 (0.22) & 2.68 & 0.0286 & 10.4 & 0.23 (0.02) \\
+SB-DEVA-R v1 & 31.18 (0.81) & 47.34 & 0.8513 & 310.9 & 0.64 (0.02) \\
+e-d-BH ($\beta=0.005$) & 1.42 (0.13) & 1.60 & 0.0171 & 6.2 & 0.29 (0.02) \\
+e-d-BH ($\beta=0.01$) & 1.83 (0.16) & 2.09 & 0.0225 & 8.2 & 0.31 (0.02) \\
+SR e-detector & 2.60 (0.22) & 2.72 & 0.0277 & 10.1 & 0.33 (0.02) \\
+B7 provisional-ratio BH & 14.10 (0.27) & 17.11 & 0.2358 & 86.1 & 0.55 (0.02) \\
+B8 Bayesian nowcast + BH & 9.70 (0.46) & 13.33 & 0.1612 & 58.9 & 0.44 (0.02) \\
+B4 Farrington-type & 38.11 (0.49) & 47.44 & 0.7902 & 288.6 & 0.76 (0.02) \\
+B4-Agg (aggregated) & 48.53 (0.64) & 69.79 & 1.6238 & 593.1 & 0.76 (0.02) \\
+B5 NB-exceedance (2$\times$ var) & 28.55 (0.36) & 31.99 & 0.3916 & 143.0 & 0.62 (0.02) \\
+\midrule
+\multicolumn{6}{l}{\emph{$r=2$, $K_0/K=0.95$ (target $\alpha K_0/K = 4.75\%$)}} \\
+SB-DEVA-R v2 & 2.10 (0.25) & 2.40 & 0.0254 & 9.3 & 0.25 (0.04) \\
+SB-DEVA-R v1 & 42.51 (0.86) & 48.13 & 0.9259 & 338.2 & 0.61 (0.04) \\
+e-d-BH ($\beta=0.005$) & 1.73 (0.16) & 1.79 & 0.0193 & 7.0 & 0.31 (0.04) \\
+e-d-BH ($\beta=0.01$) & 2.24 (0.20) & 2.33 & 0.0257 & 9.4 & 0.34 (0.04) \\
+SR e-detector & 3.24 (0.28) & 3.30 & 0.0343 & 12.5 & 0.38 (0.04) \\
+B7 provisional-ratio BH & 17.04 (0.31) & 17.75 & 0.2587 & 94.5 & 0.55 (0.04) \\
+B8 Bayesian nowcast + BH & 12.14 (0.54) & 13.02 & 0.1604 & 58.6 & 0.39 (0.04) \\
+B4 Farrington-type & 47.93 (0.50) & 50.23 & 0.9065 & 331.1 & 0.76 (0.04) \\
+B4-Agg (aggregated) & 65.18 (0.77) & 71.88 & 1.8520 & 676.5 & 0.75 (0.04) \\
+B5 NB-exceedance (2$\times$ var) & 35.62 (0.37) & 36.49 & 0.4613 & 168.5 & 0.61 (0.04) \\
+\midrule
+\multicolumn{6}{l}{\emph{$r=5$, $K_0/K=0.50$ (target $\alpha K_0/K = 2.50\%$)}} \\
+SB-DEVA-R v2 & 0.65 (0.11) & 2.16 & 0.0220 & 8.1 & 0.52 (0.02) \\
+SB-DEVA-R v1 & 8.37 (0.37) & 19.63 & 0.2529 & 92.4 & 0.80 (0.01) \\
+e-d-BH ($\beta=0.005$) & 0.37 (0.05) & 0.56 & 0.0057 & 2.1 & 0.49 (0.02) \\
+e-d-BH ($\beta=0.01$) & 0.51 (0.05) & 0.79 & 0.0083 & 3.0 & 0.53 (0.02) \\
+SR e-detector & 0.79 (0.07) & 0.98 & 0.0099 & 3.6 & 0.51 (0.02) \\
+B7 provisional-ratio BH & 7.10 (0.17) & 13.31 & 0.1755 & 64.1 & 0.72 (0.02) \\
+B8 Bayesian nowcast + BH & 3.75 (0.25) & 9.56 & 0.1146 & 41.9 & 0.72 (0.02) \\
+B4 Farrington-type & 13.06 (0.31) & 22.60 & 0.2884 & 105.3 & 0.77 (0.01) \\
+B4-Agg (aggregated) & 21.31 (0.57) & 46.63 & 0.8198 & 299.4 & 0.88 (0.01) \\
+B5 NB-exceedance (2$\times$ var) & 11.26 (0.20) & 14.34 & 0.1572 & 57.4 & 0.64 (0.01) \\
+\midrule
+\multicolumn{6}{l}{\emph{$r=5$, $K_0/K=0.80$ (target $\alpha K_0/K = 4.00\%$)}} \\
+SB-DEVA-R v2 & 1.30 (0.17) & 1.96 & 0.0208 & 7.6 & 0.42 (0.02) \\
+SB-DEVA-R v1 & 15.83 (0.61) & 24.88 & 0.3528 & 128.9 & 0.73 (0.02) \\
+e-d-BH ($\beta=0.005$) & 0.74 (0.09) & 0.86 & 0.0090 & 3.3 & 0.42 (0.02) \\
+e-d-BH ($\beta=0.01$) & 1.01 (0.10) & 1.17 & 0.0124 & 4.5 & 0.46 (0.02) \\
+SR e-detector & 1.47 (0.13) & 1.57 & 0.0160 & 5.8 & 0.46 (0.02) \\
+B7 provisional-ratio BH & 11.74 (0.24) & 15.42 & 0.2130 & 77.8 & 0.62 (0.02) \\
+B8 Bayesian nowcast + BH & 6.66 (0.30) & 10.58 & 0.1282 & 46.8 & 0.62 (0.02) \\
+B4 Farrington-type & 22.38 (0.38) & 28.65 & 0.4023 & 146.9 & 0.72 (0.02) \\
+B4-Agg (aggregated) & 36.63 (0.80) & 56.71 & 1.2341 & 450.8 & 0.86 (0.02) \\
+B5 NB-exceedance (2$\times$ var) & 19.82 (0.33) & 22.08 & 0.2525 & 92.2 & 0.63 (0.01) \\
+\midrule
+\multicolumn{6}{l}{\emph{$r=5$, $K_0/K=0.95$ (target $\alpha K_0/K = 4.75\%$)}} \\
+SB-DEVA-R v2 & 1.55 (0.23) & 1.68 & 0.0181 & 6.6 & 0.38 (0.05) \\
+SB-DEVA-R v1 & 20.89 (0.65) & 24.49 & 0.3556 & 129.9 & 0.77 (0.03) \\
+e-d-BH ($\beta=0.005$) & 0.89 (0.09) & 0.92 & 0.0101 & 3.7 & 0.42 (0.05) \\
+e-d-BH ($\beta=0.01$) & 1.18 (0.11) & 1.23 & 0.0131 & 4.8 & 0.45 (0.05) \\
+SR e-detector & 1.74 (0.17) & 1.77 & 0.0183 & 6.7 & 0.48 (0.05) \\
+B7 provisional-ratio BH & 14.68 (0.34) & 15.55 & 0.2227 & 81.4 & 0.58 (0.04) \\
+B8 Bayesian nowcast + BH & 7.88 (0.32) & 8.80 & 0.1083 & 39.6 & 0.57 (0.04) \\
+B4 Farrington-type & 28.83 (0.52) & 30.38 & 0.4531 & 165.5 & 0.66 (0.05) \\
+B4-Agg (aggregated) & 51.06 (0.91) & 58.40 & 1.3790 & 503.7 & 0.90 (0.02) \\
+B5 NB-exceedance (2$\times$ var) & 24.42 (0.39) & 25.05 & 0.2974 & 108.6 & 0.66 (0.04) \\
+\midrule
+\multicolumn{6}{l}{\emph{$r=20$, $K_0/K=0.50$ (target $\alpha K_0/K = 2.50\%$)}} \\
+SB-DEVA-R v2 & 0.45 (0.07) & 1.91 & 0.0198 & 7.2 & 0.80 (0.02) \\
+SB-DEVA-R v1 & 2.69 (0.22) & 8.00 & 0.0935 & 34.2 & 0.89 (0.01) \\
+e-d-BH ($\beta=0.005$) & 0.20 (0.04) & 0.33 & 0.0033 & 1.2 & 0.75 (0.02) \\
+e-d-BH ($\beta=0.01$) & 0.30 (0.05) & 0.50 & 0.0050 & 1.8 & 0.78 (0.02) \\
+SR e-detector & 0.47 (0.06) & 0.58 & 0.0058 & 2.1 & 0.76 (0.02) \\
+B7 provisional-ratio BH & 5.87 (0.20) & 14.61 & 0.2089 & 76.3 & 0.83 (0.01) \\
+B8 Bayesian nowcast + BH & 2.22 (0.16) & 8.10 & 0.1054 & 38.5 & 0.85 (0.01) \\
+B4 Farrington-type & 4.97 (0.18) & 10.53 & 0.1238 & 45.2 & 0.77 (0.01) \\
+B4-Agg (aggregated) & 12.06 (0.55) & 30.41 & 0.5276 & 192.7 & 0.93 (0.01) \\
+B5 NB-exceedance (2$\times$ var) & 11.60 (0.33) & 16.34 & 0.1816 & 66.3 & 0.80 (0.01) \\
+\midrule
+\multicolumn{6}{l}{\emph{$r=20$, $K_0/K=0.80$ (target $\alpha K_0/K = 4.00\%$)}} \\
+SB-DEVA-R v2 & 0.72 (0.09) & 1.77 & 0.0184 & 6.7 & 0.73 (0.02) \\
+SB-DEVA-R v1 & 3.79 (0.28) & 8.53 & 0.1021 & 37.3 & 0.85 (0.02) \\
+e-d-BH ($\beta=0.005$) & 0.26 (0.05) & 0.39 & 0.0040 & 1.5 & 0.70 (0.03) \\
+e-d-BH ($\beta=0.01$) & 0.45 (0.06) & 0.62 & 0.0062 & 2.3 & 0.73 (0.02) \\
+SR e-detector & 0.72 (0.08) & 0.84 & 0.0085 & 3.1 & 0.73 (0.02) \\
+B7 provisional-ratio BH & 9.98 (0.30) & 15.38 & 0.2384 & 87.1 & 0.77 (0.02) \\
+B8 Bayesian nowcast + BH & 3.50 (0.25) & 8.00 & 0.1031 & 37.6 & 0.79 (0.02) \\
+B4 Farrington-type & 8.54 (0.26) & 12.20 & 0.1495 & 54.6 & 0.71 (0.02) \\
+B4-Agg (aggregated) & 21.67 (0.75) & 37.51 & 0.7825 & 285.8 & 0.90 (0.01) \\
+B5 NB-exceedance (2$\times$ var) & 19.74 (0.34) & 23.66 & 0.2807 & 102.5 & 0.79 (0.01) \\
+\midrule
+\multicolumn{6}{l}{\emph{$r=20$, $K_0/K=0.95$ (target $\alpha K_0/K = 4.75\%$)}} \\
+SB-DEVA-R v2 & 1.10 (0.16) & 1.28 & 0.0135 & 4.9 & 0.71 (0.04) \\
+SB-DEVA-R v1 & 6.35 (0.38) & 7.78 & 0.0919 & 33.6 & 0.84 (0.03) \\
+e-d-BH ($\beta=0.005$) & 0.47 (0.07) & 0.51 & 0.0052 & 1.9 & 0.70 (0.04) \\
+e-d-BH ($\beta=0.01$) & 0.64 (0.08) & 0.69 & 0.0071 & 2.6 & 0.73 (0.04) \\
+SR e-detector & 1.02 (0.11) & 1.06 & 0.0108 & 3.9 & 0.75 (0.04) \\
+B7 provisional-ratio BH & 13.59 (0.33) & 14.95 & 0.2361 & 86.2 & 0.72 (0.04) \\
+B8 Bayesian nowcast + BH & 4.85 (0.31) & 5.88 & 0.0720 & 26.3 & 0.75 (0.04) \\
+B4 Farrington-type & 11.44 (0.33) & 12.36 & 0.1555 & 56.8 & 0.71 (0.04) \\
+B4-Agg (aggregated) & 31.01 (0.83) & 36.72 & 0.8135 & 297.1 & 0.91 (0.03) \\
+B5 NB-exceedance (2$\times$ var) & 26.77 (0.41) & 28.01 & 0.3438 & 125.6 & 0.80 (0.04) \\
+\end{longtable}
+}

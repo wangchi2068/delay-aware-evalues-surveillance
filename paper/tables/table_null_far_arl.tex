@@ -1,0 +1,26 @@
+\begin{table}[!tbp]
+\centering
+\caption{False alarms per year (whole panel) and renewal null ARL (days between alarms on the panel) under the wave-free null, $K=16$.}
+\label{tab:null_far_arl}
+\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{2}{c}{$r=2$} & \multicolumn{2}{c}{$r=5$} & \multicolumn{2}{c}{$r=20$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Method & FA/yr & ARL & FA/yr & ARL & FA/yr & ARL \\
+\midrule
+SB-DEVA-R v2 & 8.1 & 47.5 & 5.2 & 73.8 & 4.4 & 87.3 \\
+SB-DEVA-R v1 & 155.3 & 3.3 & 61.5 & 7.2 & 19.0 & 21.3 \\
+e-LOND & 0.0 & -- & 0.0 & -- & 0.0 & -- \\
+SR e-detector & 5.7 & 64.9 & 3.1 & 119.5 & 2.4 & 150.9 \\
+e-process e-BH & 1.1 & 337.0 & 0.5 & 738.1 & 0.1 & 3875.0 \\
+B7 provisional-ratio BH & 59.6 & 7.8 & 51.6 & 9.0 & 51.9 & 9.3 \\
+B8 Bayesian nowcast + BH & 35.9 & 11.8 & 25.9 & 16.2 & 16.9 & 24.7 \\
+B4 Farrington-type & 149.5 & 3.3 & 82.3 & 5.5 & 34.2 & 12.3 \\
+B5 NB-exceedance (2$\times$ var) & 58.0 & 6.8 & 35.9 & 10.7 & 42.6 & 9.2 \\
+B3 CUSUM & 68.0 & 5.9 & 60.1 & 6.7 & 47.1 & 8.5 \\
+B4-Agg & 253.8 & 2.3 & 186.9 & 3.0 & 117.9 & 4.5 \\
+B6 nowcast + CUSUM & 28.0 & 13.8 & 27.3 & 14.4 & 43.0 & 9.8 \\
+\bottomrule
+\end{tabular}
+\end{table}

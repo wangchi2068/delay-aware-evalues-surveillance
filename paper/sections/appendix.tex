@@ -1,0 +1,79 @@
+\appendix
+\section{Numerical verification of theoretical statements (C1--C11)}\label{app:checks}
+
+Eleven numerical checks verify the probability identities and boundary diagnostics (Table~\ref{tab:checks}). C1
+checks the exact convolution of Lemma~\ref{lem:refdate}(b) against 200,000 draws ($\mathrm{TV}=0.0065$). C2 confirms
+that mean/variance-matched beta-binomial laws differ materially from thinned negative binomials
+($\mathrm{TV}=0.094\text{--}0.234$). C3 verifies $\mathbb{E}[e^{\mathrm{rob}}]\le 0.9943$ and conditional boost
+expectations $\le 0.9999$ within a fixed working NB band, and C4 verifies static and sequential e-BH under exact NB
+validity. C5--C6 verify out-of-band inflation bounds, and C7--C9 cover idealised stopping-time benchmarks. C10 confirms
+that the worst-case $e\equiv 1$ sequence attains $\mathbb{E}[A(s-1)]=1+\varepsilon(L)$ of
+Proposition~\ref{prop:finite} ($0.078$ at $L=60$, $0.022$ at $L=70$, $0.0017$ at $L=90$ for $C_{\max}=500$).
+
+Check C11 evaluates the working NB laws against the exact reference-date conditional law of Lemma~\ref{lem:refdate}(b)
+mixed over a $r_1^{-1/2}$ shared baseline frailty on band $[0.9,1.1]$. The propagated-shape approximation fails the
+$0.05$ total-variation tolerance at $r_1\in\{1,2\}$ ($\mathrm{TV}=0.142$ and $0.052$), while the unconditional working
+law of the primary kernel has conditional $\mathbb{E}[e]>1$ in 40\%, 62.5\% and 89\% of draws at $r_1=20,10,5$ and
+100\% at $r_1\le 2$.
+
+\input{tables/table_checks}
+
+\section{Two-parameter baseline-error audit}\label{app:h1grid}
+
+To separate baseline estimation dispersion from mean shifts under the reference-date model,
+Table~\ref{tab:baseline_h1_grid} fixes estimator dispersion at $\sigma_{\mathrm{est}}$ (measured from 20 wave-free
+replicates of the 35-day causal estimator) and scans a prediction-time future-mean multiplier $\delta_{\mathrm{bias}}$.
+Because this scan integrates over a Gamma baseline-error law rather than conditioning on realised $\hat\mu$,
+Table~\ref{tab:realised_phi} in Section~\ref{sec:sim-bounds} provides the complementary realised-history check.
+
+\input{tables/table_baseline_h1_grid}
+
+\section{Public reporting-triangle landscape audit}\label{app:landscape}
+
+To test whether any public untouched multi-jurisdiction triangle satisfies prospective power and delay requirements
+simultaneously ($K\ge 20$ streams, lag-0 completeness $\le 35\%$, and $N_c\ge 20$ independent wave clusters), we audited
+all 19 readable RESPINOW-Data triangles alongside five external surveillance repositories and APIs
+(Table~\ref{tab:dataset_landscape}). Zero untouched public datasets satisfy all three criteria simultaneously.
+
+\input{tables/table_dataset_landscape}
+
+\section{Hyperparameter provenance}\label{app:hyper}
+
+\begin{table}[!tbp]
+\centering
+\caption{Hyperparameters of the unified front-end and three e-value arms, their origin, and sensitivity checks.}
+\label{tab:hyper}
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{4.1cm}}
+\toprule
+Hyperparameter & Value & Origin & Diagnostic / sensitivity \\
+\midrule
+Alternative grid $\rho$ & $\{1.5,2,2.5,3,4\}$, uniform & prior specification & $\min\rho$ sets monotonicity edge $1.5$ \\
+Arrival lags $d_{\max}$ & 7 days; 2 weeks & reporting window & lag-0 B4/B5/B7 in Table~\ref{tab:factorial_real} \\
+Weekday delay window & $[s-150,s-35)$, $\tau=15$ & revision plan (validation seen) & Calendar OFF vs ON factorial \\
+Closed-day rule & $\omega_s<0.05$ on 56 days & revision plan & 100 Sun + 86 Mon skipped on RKI \\
+Working shape & $\hat r_{i,1}\in[2,250]$ & selection rule on S2/S8/dev & clip $0.5$ ($r=1$ FWER 4.26\% vs 7.92\%); v1 shape ablation \\
+Ambiguity band quantiles & $(0.25,0.75)$, clip $[0.65,0.98]\times[1.02,1.45]$ & selection rule on dev split & $[0.650,1.037]$ RKI; $[0.65,1.02]$ flu \\
+Discounts $\Lambda$, cap $C_{\max}$ & $\{0,0.70,0.88\}$ daily, $C_{\max}=500$ & finite-memory Prop.~\ref{prop:finite} (validation seen) & Arm C vs undiscounted Arm A / Arm B \\
+Arm A threshold & $c=2K\cdot 20$ (52 weekly) & Prop.~\ref{prop:resetcount} & Matched frontier (Figure~\ref{fig:matched_frontier}) \\
+Arm B level $\beta$ & 0.01 (fixed-level tables); $\beta=\alpha=0.05$ (RC-e-d-BH) & Prop.~\ref{prop:renewal}, fixed before the test block & Frontier; pre-registered test (Table~\ref{tab:innov_main}) \\
+DC-e-d-BH floor & $c_B=K n_{\mathrm{yr}}/B$, $B=5$ per year & Prop.~\ref{prop:resetcount}; $n_{\mathrm{yr}}$ from development open steps & Table~\ref{tab:innov_main} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Additional simulation tables}\label{app:extra}
+
+This appendix collects tables referenced in Section~\ref{sec:simulation}. Table~\ref{tab:recal_mixed_fwer} repeats the
+per-cell recalibration of Table~\ref{tab:recal_mixed} at a null-FWER target of 5\%. Table~\ref{tab:mixed_panel} reports
+all nine fixed-level mixed-panel cells; its $K_0/K=0.80$ blocks use the same simulated panels as the frontier.
+Table~\ref{tab:null_diag} gives the null-grid calibration diagnostics, including the lower-clip share of $\hat r_1$ that
+explains the failure at $r=1$, and Table~\ref{tab:null_far_arl} converts the $K=16$ null grid into false alarms per
+panel-year and renewal ARL. Table~\ref{tab:innov_calibration} lists the settings of the cross-fitted comparators of the
+pre-registered evaluation.
+
+\input{tables/table_recal_mixed_fwer}
+\input{tables/table_mixed_panel}
+\input{tables/table_null_diagnostics}
+\input{tables/table_null_far_arl}
+\input{tables/innovation/table_innov_calibration}

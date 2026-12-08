@@ -1,0 +1,22 @@
+[run_tasks] 780 tasks, 0 already done, 780 to run, workers=8
+[run_tasks] 39/780 done
+[run_tasks] 78/780 done
+[run_tasks] 117/780 done
+[run_tasks] 156/780 done
+[run_tasks] 195/780 done
+[run_tasks] 234/780 done
+[run_tasks] 273/780 done
+[run_tasks] 312/780 done
+[run_tasks] 351/780 done
+[run_tasks] 390/780 done
+[run_tasks] 429/780 done
+[run_tasks] 468/780 done
+[run_tasks] 507/780 done
+[run_tasks] 546/780 done
+[run_tasks] 585/780 done
+[run_tasks] 624/780 done
+[run_tasks] 663/780 done
+[run_tasks] 702/780 done
+[run_tasks] 741/780 done
+[run_tasks] 780/780 done
+[E2] wrote <repo>/experiment/results/stress_simulations.json in 1043s

@@ -1,0 +1,128 @@
+# Calendar-aware sequential e-detectors with a renewal-certified time-averaged FDR for right-truncated panel surveillance
+
+Code, data, results and manuscript separating a causal reporting-calendar delay front-end from three sequential
+e-value back-ends (SR e-detector, calendar-aware restarted e-d-BH, and bounded-memory SB-DEVA-R) and five
+calendar-aware classical comparators. The manuscript is `paper/paper.pdf` (31 pages including appendices and
+references; source `paper/main.tex`; 28 tables, of which 24 are generated files under `paper/tables/` and 4 are
+written in `paper/sections/`; 8 figures, of which 7 are generated files and one is TikZ). The response to the third
+review round is `paper/response_to_review_r3.md`; earlier response letters are archived in
+`experiment/legacy/review_history/`, and the archived first-submission record is in `experiment/legacy/`.
+
+## Architecture & key results
+
+- **Unified calendar front-end.** Reporting-weekday stratified completeness on a common reference-date set
+  (exact completeness conservation), a causal closed-day skip-step (`omega_s < 0.05`), and composite-null step e-values
+  (`Lemma 4.1`, working NB over `[phi_L, phi_U]`) shared identically across classical and e-value comparators.
+- **Three e-value decision arms.**
+  - **Arm A (`SR e-detector`):** undiscounted, unboosted open-day recursion with threshold `2 K * ARL_0` and reset after
+    an alarm (expected null alarms per stream at most `(n + Delta_i(n)) / c`, Prop. 4.8; single-cycle ARL, Prop. 4.3).
+  - **Arm B (`restarted e-d-BH`):** open-day e-BH at level `beta` with reset after rejection. A renewal ledger
+    (Lemma 4.4, Prop. 4.5) bounds its time-averaged per-day FDR by `beta |H0| / K` under arbitrary cross-stream
+    dependence whenever a panel-averaged drift condition holds; capping e-values at `K / (beta (1 + S))` leaves every
+    decision unchanged and makes the condition auditable (Prop. 4.7). `RC-e-d-BH` = Arm B at the label-free level
+    `beta = alpha = 0.05`.
+  - **Arm C (`SB-DEVA-R`):** discounted (`Lambda`), capped (`C_max = 500`), conditionally boosted e-BH (Prop. 4.2
+    finite-memory per-time FDR under working-model `(H1)-(H2)`).
+
+## Key empirical & audit findings (`experiment/results/`, `experiment/analysis/results_summary.md`)
+
+1. **2xN reporting-calendar factorial (`factorial_frontier_v3.json`).** On simulated `K = 50` closure panels
+   (`S10`, `r = 5`, 60 reps, target 4.00%), Calendar ON lowers classical all-day `FDR_s` 1.51-2.58-fold, yet four of
+   five classical rules stay at `15.15-25.24%` (B8 `4.44%` all days, `6.23%` open days); the three e-value arms stay
+   at `0.47-0.75%` (`0.66-1.05%` open days). Every procedure in a block now uses the same open-day denominator.
+2. **Matched-FDR frontiers (`factorial_frontier_v3.json`).** In-sample oracle at `FDR_s <= 4%`: restarted e-d-BH
+   `0.41 / 0.61 / 0.82` det14 vs SB-DEVA-R `0.23 / 0.50 / 0.80` (`r = 2 / 5 / 20`); split-half cross-fit `0.43 / 0.61 /
+   0.82` vs `0.26 / 0.51 / 0.80`; paired oracle differences `+0.176 / +0.106 / +0.026` (95% CIs exclude 0).
+3. **Pre-registered evaluation of RC-e-d-BH (`innovation_rc_v1_summary.json`, 200 test replicates per cell, seed
+   blocks disjoint from all earlier runs).** Time-averaged `FDR_s` `3.29 / 2.01 / 1.11%` (one-sided 95% upper bounds
+   `3.51 / 2.14 / 1.21%`, bound 4%); det14 gain over SB-DEVA-R (`alpha = 0.05`) `+0.184 / +0.135 / +0.050`, over
+   e-d-BH (`beta = 0.01`) `+0.102 / +0.091 / +0.057` (Holm p = 0.0006). Continuously cross-fitted to 4% on a separate
+   tuning block, restarted e-d-BH beats SB-DEVA-R by `+0.175 / +0.138 / +0.048`. Failures: `r = 1` (`8.58%`) and AR(1)
+   baseline drift (`7.60% / 18.94%` at `K = 16 / 50`); at `r = 20` a tuned SB-DEVA-R exceeds untuned RC-e-d-BH by 0.027.
+4. **Drift-condition audit.** The pre-registered uncapped drift excess is not finite (infinite conditional means on
+   60-73% of null stream-days); the capped excess is negative in wave-free and shared-frailty panels and positive
+   (`+0.905`) under AR(1) drift, the one setting where the bound fails.
+5. **Reset x boost x accumulator ablation (`ablation_reset_boost_v3_{rki,mixed}.json`).** Adding reset alone to
+   SB-DEVA-R keeps RKI detection at 0.42 and cuts false alarms from 25.6 to 8.3 per year; boosting is neutral at matched
+   FDR; the discounted accumulator is conservative.
+6. **RKI alarm burden (`table_fa_ratio_rki`).** At comparable detection SB-DEVA-R raises 5.44, 4.25 and 3.65 times the
+   false alarms of restarted e-d-BH (exact conditional 95% intervals 2.65-12.61, 2.44-7.85, 2.20-6.32). On influenza,
+   SB-DEVA-R (`0.05`) detects one more onset (0.51 vs 0.49) at 1.6 times the false alarms (3.2 vs 2.0 FA/yr).
+7. **Theorem boundaries (`null_grid_audit_v2.json`, `conditional_audit_v2.json`).** SB-DEVA-R holds `1.02-2.10%`
+   FWER for `r >= 2` and fails at `r = 1`; on realised null stream-days `(H1)` fails on 7.2 / 8.0 / 14.5% and `(H2)` on
+   2.9 / 5.8 / 14.8%.
+8. **Public reporting-triangle audit (`dataset_landscape_v2.json`).** 0 of 19 RESPINOW-Data triangles and 5 external
+   platforms satisfy `K >= 20`, `lag-0 <= 35%` and `N_c >= 20` together.
+
+## Reproducing the results
+
+Python 3.11 with pinned dependencies in `requirements.txt` (`requirements-dev.txt` adds pytest). Figures are rendered
+with Liberation Serif (Debian/Ubuntu package `fonts-liberation`); without it matplotlib falls back to another font, the
+figure contents are unchanged but their bytes (and SHA-256) differ — `--check-manifest` reports this per figure.
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+python experiment/code/run_all.py                     # full pipeline (experiments, then tables/figures)
+python experiment/code/run_all.py --only extra,e4,r3,figures   # only the stages re-run in revision r3
+python experiment/code/analyze_innovation_rc.py      # pre-registered RC-e-d-BH analysis -> paper/tables/innovation, paper/figures/innovation
+python experiment/code/make_figures_tables.py --check-manifest
+python experiment/code/check_paper_refs.py            # orphan tables, unreferenced labels, unescaped % in sections
+cd paper && bash compile.sh                           # XeLaTeX + BibTeX -> paper/paper.pdf
+```
+
+The revision-r3 drivers (`run_factorial_frontier.py`, `run_mixed_panel_edbh.py`, `run_empirical.py`,
+`run_ablation_reset_boost.py`) refuse to run from an uncommitted code tree (pass `--allow-dirty` for exploratory runs)
+and write `*_v3` files next to the earlier `*_v2` files. Every result file has a `meta` block with the full commit
+SHA, `git describe --dirty`, whether the code tree was dirty, a SHA-256 manifest of `experiment/code` and
+`experiment/config`, the exact command line, and the seed formula; the code identity is captured when the process
+starts. Per-replicate rows are appended to `experiment/results/raw/*.jsonl` as each replicate finishes, so interrupted
+runs resume where they stopped.
+
+| Stage | Script | Output in `experiment/results/` |
+|---|---|---|
+| E0 theory checks | `theory_checks.py` | `theory_checks.json` |
+| E1 null grid | `null_grid_audit.py` | `null_grid_audit_v2.json`, `null_grid_r1clip_v2.json` |
+| E2/E3 stress & sims | `stress_simulations.py`, `run_simulation.py` | `stress_simulations.json`, `simulation_s1_s9_v2.json` |
+| E4 RKI & influenza | `run_empirical.py`, `audit_diagnostics.py` | `empirical_*_v3.json` (r3), `diagnostics_optionA.json` |
+| 2xN factorial & frontiers | `run_factorial_frontier.py`, `run_mixed_panel_edbh.py` | `factorial_frontier_v3.json`, `mixed_panel_edbh_v3.json` (r3) |
+| Reset x boost/discount ablation | `run_ablation_reset_boost.py --part rki` / `--part mixed` | `ablation_reset_boost_v3_rki.json`, `ablation_reset_boost_v3_mixed.json` (r3) |
+| Conditional & drift audits | `run_conditional_audit.py`, `run_baseline_error_h1.py` | `conditional_audit_v2.json`, `baseline_error_h1_v2.json` |
+| Dataset landscape | `run_dataset_landscape.py` | `dataset_landscape_v2.json` |
+| Pre-registered RC-e-d-BH evaluation | `run_innovation_rc.py --stage {real,tune,audit,test,secondary}` | `innovation_rc_v1_{real,tune,audit,test,secondary}.json` |
+| Innovation analysis (6 tables, 3 figures) | `analyze_innovation_rc.py` | `innovation_rc_v1_summary.json`, `paper/tables/innovation/`, `paper/figures/innovation/` |
+| Figures & tables (18 generated table files, 5 figures) | `make_figures_tables.py` | `paper/figures/`, `paper/tables/` (SHA-256 manifests) |
+
+`paper/tables/` holds 18 table files generated by `make_figures_tables.py` and 6 in `paper/tables/innovation/`
+generated by `analyze_innovation_rc.py`; `paper/tables/manifest.json` lists all 24 with SHA-256 hashes, and all 24 are
+`\input` by the manuscript. The manuscript additionally contains 4 hand-written tables in `paper/sections/` (method,
+discussion and appendix), 28 tables in total. `check_paper_refs.py --strict` reports 0 orphan tables, 0 unreferenced
+labels, 0 unescaped `%` and 0 Markdown backticks for the current manuscript.
+
+**Seeds.** The K = 50 mixed-panel experiments share one main-comparison block (`experiment/code/deva/experiments/seeds.py`):
+K0/K = 0.80 cells use `62000 + 1000*ci + rep` (ci = 0 S10 closure, 1 r = 2, 2 r = 5, 3 r = 20), the K0/K = 0.50/0.95 cells
+of the nine-cell table use `66000 + 500*j + rep`, and wave-carrying streams use `seed + 500000`. The matched-FDR frontier,
+the recalibration tables, the nine-cell table and the ablation are therefore computed on identical panels.
+
+**Run time** (wall clock of the revision-r3 re-runs on an 8-core Linux container):
+
+| Run | Processes | Wall clock |
+|---|---|---|
+| `run_factorial_frontier.py --reps 60 --workers 6` (RKI + influenza panels, four K = 50 cells x 60 replicates) | 6 | 43.0 min |
+| `run_empirical.py` (RKI + influenza) | 1 | 6.0 min |
+| `run_ablation_reset_boost.py --part rki` | 1 | 2.7 min |
+| `run_mixed_panel_edbh.py --reps 60` (nine cells x 60 replicates + real panels) | 2, then 8 | 137 replicates with 2 workers while the factorial run was finishing, the remaining 403 in 18.4 min with 8 |
+| `run_ablation_reset_boost.py --part mixed --reps 60 --workers 8` (three cells x 60 replicates, 8 back-ends x 6 levels) | 8 | 59.5 min |
+| `make_figures_tables.py` | 1 | 8 s |
+| `python -m pytest -q` (80 tests) | 1 | 33 s |
+
+**Provenance of the `_v2` files.** The repository history was squashed into a single commit (`deaf428`); the `_v2` result
+files record the commits of the pre-squash development history (`50b3632`, `97af583`, `d0ec809`, `8277c44`, `db89ba5`),
+which are not part of this repository. Their real-panel parts were re-run at `deaf428` and reproduced value for value
+(factorial frontier: 12,008 numeric leaves; mixed-panel real panels; empirical RKI/influenza except run time). The r3 files
+replace them for every quantity whose computation changed (open-day denominators, shared seeds, quiet windows on weekly
+data, e-LOND on open days, uncertainty intervals) and were produced from a clean, committed tree.
+
+The package layout is described in `experiment/README_code.md`. Data provenance and SHA-256 checksums are in
+`experiment/data/data_provenance.md`. Result files without the `_v2`/`_v3` suffix and the scripts in `experiment/legacy/`
+are the archived record of the first submission; `experiment/legacy/review_history/` keeps the earlier response letters.

@@ -1,0 +1,22 @@
+[run_tasks] 600 tasks, 0 already done, 600 to run, workers=8
+[run_tasks] 30/600 done
+[run_tasks] 60/600 done
+[run_tasks] 90/600 done
+[run_tasks] 120/600 done
+[run_tasks] 150/600 done
+[run_tasks] 180/600 done
+[run_tasks] 210/600 done
+[run_tasks] 240/600 done
+[run_tasks] 270/600 done
+[run_tasks] 300/600 done
+[run_tasks] 330/600 done
+[run_tasks] 360/600 done
+[run_tasks] 390/600 done
+[run_tasks] 420/600 done
+[run_tasks] 450/600 done
+[run_tasks] 480/600 done
+[run_tasks] 510/600 done
+[run_tasks] 540/600 done
+[run_tasks] 570/600 done
+[run_tasks] 600/600 done
+[E3] wrote <repo>/experiment/results/simulation_s1_s9_v2.json in 1098s

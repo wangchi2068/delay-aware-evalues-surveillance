@@ -1,0 +1,216 @@
+\section{Unified Front-End and Three Decision Back-Ends}\label{sec:methods}
+
+\subsection{Data, panels and validation splits}\label{sec:data}
+
+The framework is evaluated on two public epidemiological reporting triangles. The primary daily panel records
+COVID-19 hospitalisations across the 16 German federal states compiled by the Robert Koch Institute (RKI) nowcast hub
+\cite{wolffram2023collaborative} from 2021-04-06 to 2024-12-20 ($T=1{,}355$ days, lags $d=s-t\in\{0,\dots,80\}$).
+Across matured reference dates, 28.2\% of the final count appears at lag zero and 81.4\% by lag seven (faster in
+2023--2024: 35.3\% at lag zero and 89.9\% by lag seven). We split the series into a development period
+(2021-08-14 to 2022-12-31, 65 onsets) and a validation period (2023-01-01 to 2024-11-30). Its 50 onsets are those
+dated before 2024-10-15, that is, through 2024-10-14 (the analysis code stores the half-open bound 2024-10-15). We call this period validation rather than held-out because exploratory prototypes of the cap,
+delay window and closed-day rule saw 2023--2024 data before the configuration was locked. From 2023 onwards, the distributed RKI file contains almost no
+new notifications on Sundays and Mondays (mean 0.02 and 0.17 arrivals per state-day vs.\ 32.0--45.8 on
+Tuesday--Saturday; 96\% of Sundays have zero arrivals), shifting reports into Tuesday backlogs. Downward revisions
+affect 0.166\% of validation lag increments.
+
+The second panel is the weekly SurvStat influenza triangle distributed by RESPINOW \cite{respinow2024hub} across 12
+regional units from 2021-11-07 to 2026-01-18 (220 weeks, 51.0\% reported at lag zero and 99.1\% by lag two; development
+2022-03-06 to 2023-07-02, validation 2023-07-02 to 2025-12-14 with 41 onsets). Events are identified retrospectively
+on matured counts (7-day centred mean $\ge 1.5\times$ preceding 28-day minimum for $\ge 14$ days on RKI; 3-week centred
+mean $\ge \max(5, 1.5\times\text{12-week min})$ for $\ge 2$ weeks on influenza), with primary horizons of 14 days and
+2 weeks respectively. An onset at $t_0$ counts as detected within horizon $h$ when the stream alarms in $[t_0,t_0+h]$;
+alarms before $t_0$ do not count as detections.
+
+\subsection{Calendar-aware delay front-end}\label{sec:model}
+
+At reporting time $s$, newly arrived notifications over the last $d_{\max}+1$ reference dates ($d_{\max}=7$ daily,
+$d_{\max}=2$ weekly) form the arrival sum
+\begin{equation}
+\Delta X_i(s)=\sum_{d=0}^{d_{\max}}\Delta Y_{i,s-d}(s),\qquad
+\Delta Y_{i,s-d}(s)=\max\{0,\;Y_{i,s-d}(s)-Y_{i,s-d}(s-1)\},
+\label{eq:arrival}
+\end{equation}
+using only the pre-decision filtration $\mathcal{F}_{s-1}=\{Y_{iu}(v):v\le s-1\}$. All causal nuisance estimators
+below use only $\mathcal{F}_{s-1}$.
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \emph{Weekday-stratified completeness}. Because fixing lag $d$ pairs reporting weekday $s\bmod 7$ with reference
+weekday $v=(s-d)\bmod 7$, cumulative completeness $\hat\pi^{(v)}_{i,s,d}$ is estimated per stratum on one common set
+of mature reference dates $\mathcal{U}_v(s)=\{u\in[s-150,s-35):u\equiv v\bmod 7\}$, shrunk towards the panel-pooled
+ratio with prior weight $\tau=15$:
+\begin{equation}
+\hat p_{i,s,d}=\hat\pi^{(v)}_{i,s,d}-\hat\pi^{(v)}_{i,s,d-1},\qquad v=(s-d)\bmod 7,\qquad \hat\pi^{(v)}_{i,s,-1}=0 .
+\label{eq:weekday-delay}
+\end{equation}
+Using one reference set per stratum makes the increments in Equation~\eqref{eq:weekday-delay} telescope identically to cumulative completeness without
+double-counting reference-weekday volume. Weekly panels use lag-only completeness.
+\item \emph{Closed-day skip-step}. From panel arrivals $A(s')=\sum_i\Delta X_i(s')$, the causal activity ratio
+\begin{equation}
+\omega_s=\frac{\operatorname{mean}\{A(s'):s'\in[s-56,s),\ s'\equiv s \bmod 7\}}{\operatorname{mean}\{A(s'):s'\in[s-56,s)\}}
+\label{eq:omega}
+\end{equation}
+flags day $s$ as closed whenever the ratio~\eqref{eq:omega} satisfies $\omega_s<0.05$ (detecting 100 Sundays and 86 Mondays on RKI validation, zero other
+weekdays). On closed days no test is run, all states carry forward unchanged, and no alarm fires. An unannounced
+single-day outage is not periodic, and its delayed backlog arrives on the next open day.
+\item \emph{Baseline, dispersion, and working step e-value}. Causal reference baselines $\hat\mu_{0,i,t}$ and
+single-day dispersion $\hat r_{i,1}(s)\in[2,250]$ follow standard two-half detrended Poisson--Gamma moment estimation.
+The estimation window is $[t-49,t-15)$ for daily data and $[t-12,t-4)$ for weekly data, with causal day-of-week
+factors on $[s-180,s-15)$. The working predictive
+law for the arrival sum~\eqref{eq:arrival} is $\mathrm{NB}(\mu_{\Delta X,i}(s),\hat r_{i,1}(s))$ with mass function $p(y;\mu,r)$ for
+$\mathrm{NB}(\mu,r)$ and mean
+\[
+\mu_{\Delta X,i}(s)=\sum_{d=0}^{d_{\max}}\hat p_{i,s,d}\,\hat\mu_{0,i,s-d}.
+\] Against a uniform five-point alternative mixture $g_i(y)=(1/5)\sum_{\rho\in\{1.5,2,2.5,3,4\}} p(y;\rho\mu_{\Delta X,i}(s),\hat r_{i,1}(s))$, the robust step e-value \cite{wasserman2020universal,grunwald2024safe} is
+\begin{equation}
+e_i(s)=\frac{g_i\bigl(\Delta X_i(s)\bigr)}{D_i\bigl(\Delta X_i(s)\bigr)},\qquad
+D_i(y)=\sup_{\phi\in[\phi_L,\phi_U]}p\bigl(y;\phi\,\mu_{\Delta X,i}(s),\hat r_{i,1}(s)\bigr)=p\bigl(y;\mathrm{clip}(y,\phi_L\mu_{\Delta X,i},\phi_U\mu_{\Delta X,i}),\hat r_{i,1}\bigr),
+\label{eq:erob}
+\end{equation}
+evaluated on log scale clipped to $[-50,500]$ (which perturbs null expectations by at most $e^{-50}<10^{-21}$).
+The ratio band $[\phi_L,\phi_U]$ is calibrated on open non-elevated development days using quartiles $(q_{0.25},q_{0.75})$
+of the pooled one-step log ratio $u_s=\log\{(\sum_{i\in\mathcal{N}(s)}\Delta X_i(s)+0.5)/(\sum_{i\in\mathcal{N}(s)}\mu_{\Delta X,i}(s)+0.5)\}$
+clipped to $[0.65,0.98]\times[1.02,1.45]$, giving $[0.650,1.037]$ on RKI and $[0.65,1.02]$ on influenza.
+\end{enumerate}
+
+In the $2\times N$ factorial experiments, the same weekday-stratified completeness $\hat\pi^{(v)}_{i,s,d}$ and
+closed-day suppression, plus reporting-weekday baseline matching for B7, are attached to every classical comparator
+(\emph{Calendar ON}). The contrast with standard lag-only estimation (\emph{Calendar OFF}) isolates calendar effects
+from the decision layer.
+
+\subsection{Three e-value decision back-ends}\label{sec:decision}
+
+Given the same step e-values $\{e_i(s)\}_{i=1}^K$ on open reporting days ($C_s=0$; skipped when $C_s=1$), we compare
+three sequential decision architectures, summarised in Figure~\ref{fig:framework} and Table~\ref{tab:notation}.
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \emph{Arm A, thresholded Shiryaev--Roberts e-detector (SR e-det.)}. Without discounting or boosting, accumulate
+$M_i(s)=(1+M_i(s-1))e_i(s)$ on open days ($M_i(0)=0$) and alarm when $M_i(s)\ge c$, resetting $M_i(s)\gets 0$ after an
+alarm \cite{shin2024detectors}. The threshold is $c=2K\cdot\mathrm{ARL}_0$ with $\mathrm{ARL}_0=20$ days (daily) or
+52 weeks (weekly). By optional stopping and Markov's inequality, a single stream started at zero satisfies
+$\Pr(\tau_i\le n)\le n/c$ under (H1) of Section~\ref{sec:theory}. With resetting, Proposition~\ref{prop:resetcount}
+bounds the expected number of null alarms per stream by $(n+\Delta_i(n))/c$. When the drift condition holds, the
+panel therefore raises at most $|\mathcal{H}_0|/c\le 1/(2\,\mathrm{ARL}_0)$ null alarms per open step in
+expectation.
+\item \emph{Arm B, calendar-aware restarted e-d-BH}. Accumulate the same undiscounted, unboosted $M_i(s)$ on open days,
+apply e-BH \cite{wang2022false} at level $\beta$ across $\{M_i(s)\}_{i=1}^K$ on each open day ($k^*=\max\{k:M_{(k)}(s)\ge K/(\beta k)\}$),
+and reset $M_i(s)\gets 0$ for every rejected stream $i\in R_s$ \cite{dandapanthula2025multiple}. Arm B has no
+boosting, discounting or cap. Proposition~\ref{prop:renewal} bounds its time-averaged per-day FDR by
+$\beta|\mathcal{H}_0|/K$ under a panel-averaged drift condition. The first version of this study used the
+conservative level $\beta=0.01$, which is retained as the default in the factorial and fixed-level tables. Setting
+$\beta=\alpha$ makes the bound equal to the target $\alpha K_0/K$ of Arm C without any labelled tuning. We call
+Arm B at $\beta=\alpha=0.05$ renewal-certified e-d-BH (RC-e-d-BH). A doubly certified variant (DC-e-d-BH) rejects
+only streams that are e-BH rejections and also satisfy $M_i(s)\ge c_B$. The floor is $c_B=K\,n_{\mathrm{yr}}/B$, where
+$n_{\mathrm{yr}}$ is the number of open steps per year estimated on development data and $B=5$ null alarms per year.
+DC-e-d-BH inherits the bounds of Propositions~\ref{prop:renewal} and~\ref{prop:resetcount}.
+\item \emph{Arm C, bounded-memory boosted recursion (SB-DEVA-R)}. Average three discounted recursions with cap $C_{\max}=500$
+($\Lambda=\{0,0.70,0.88\}$ daily; $\{0,0.50,0.75\}$ weekly):
+\begin{equation}
+E_i^{(\lambda)}(s)=e_i(s)\Bigl[(1-\lambda)+\lambda\bigl(E_i^{(\lambda)}(s-1)\wedge C_{\max}\bigr)\Bigr],\qquad
+A_i(s-1)=\frac{1}{|\Lambda|}\sum_{\lambda\in\Lambda}\Bigl[(1-\lambda)+\lambda\bigl(E_i^{(\lambda)}(s-1)\wedge C_{\max}\bigr)\Bigr].
+\label{eq:sr-factor}
+\end{equation}
+The recursions~\eqref{eq:sr-factor} are carried unchanged on closed days. The conditional boost $b_i(s)\in[1,80]$ is
+obtained from the condition
+\begin{equation}
+\sup_{\phi\in[\phi_L,\phi_U]}\ \mathbb{E}_{\mathrm{NB}(\phi\mu_{\Delta X,i}(s),\,\hat r_{i,1}(s))}
+\Bigl[T_{K,\alpha}\bigl(b\,A_i(s-1)\,e_i(s)\bigr)\Bigr]\le A_i(s-1),\qquad
+T_{K,\alpha}(x)=\frac{K}{\alpha\,\lceil K/(\alpha x)\rceil}\,\mathbf{1}\{x\ge1/\alpha\}.
+\label{eq:boost-cond}
+\end{equation}
+Eighteen bisection steps on Equation~\eqref{eq:boost-cond} resolve $b_i(s)$ to a step width of about $3\times 10^{-4}$
+against the target $A_i(s-1)(1-10^{-8})$. The expectation is computed on a finite-sum grid plus the conservative tail
+mass bound $(1-\sum p)K/\alpha$. Finally, e-BH at level $\alpha$ is applied to $\{b_i(s)A_i(s-1)e_i(s)\}_{i=1}^K$.
+\end{enumerate}
+
+\begin{figure}[!tbp]
+\centering
+\begin{tikzpicture}[x=0.80cm,y=0.80cm,font=\small, >={Stealth[length=3mm]}]
+\draw[rounded corners=2pt, fill=boxblue] (-6.5,-1.6) rectangle (-2.1,1.7);
+\node at (-4.3,1.35) {Calendar Front-End};
+\node[font=\scriptsize, align=center] at (-4.3,0.15) {Weekday delay $\hat p_{i,s,d}$\\Skip-step $\omega_s<0.05$\\Step $e_i(s)$ via Eq.~\ref{eq:erob}};
+\node[font=\scriptsize, align=center] at (-4.3,-1.25) {(shared across all arms)};
+
+\draw[->, line width=0.8pt] (-2.0,0.05) -- (-1.2,0.05);
+\draw[rounded corners=2pt, fill=boxorange] (-1.1,-1.6) rectangle (3.5,1.7);
+\node at (1.2,1.35) {Decision Back-Ends};
+\node[font=\scriptsize, align=left] at (1.2,0.05) {A: SR e-det.\ ($M_i\ge 2K\cdot\mathrm{ARL}_0$), reset\\
+B: Restarted e-d-BH (level $\beta$), reset\\
+C: SB-DEVA-R ($\Lambda, C_{\max}, b_i$)};
+\node[font=\scriptsize, align=center] at (1.2,-1.25) {Classical: B4, B4-Agg, B5, B7, B8};
+
+\draw[->, line width=0.8pt] (3.6,0.05) -- (4.4,0.05);
+\draw[rounded corners=2pt, fill=boxteal] (4.5,-1.6) rectangle (8.1,1.7);
+\node at (6.3,1.35) {Panel Alarm $R_s$};
+\node[font=\scriptsize, align=center] at (6.3,0.15) {Renewal ledger (A, B)\\Finite-memory FDR (C)\\Burden (FA/yr)};
+\node[font=\scriptsize, align=center] at (6.3,-1.25) {2$\times N$ \& Matched Frontiers};
+\end{tikzpicture}
+\caption{Unified architecture separating the causal reporting-calendar front-end (weekday completeness, closed-day
+skip-step, composite-null step e-value) from pluggable decision back-ends (e-value Arms A--C and calendar-aware
+classical comparators). The reset back-ends A and B are covered by the renewal ledger of Section~\ref{sec:renewal};
+Arm C by the finite-memory bound of Section~\ref{sec:finite-memory}.}
+\label{fig:framework}
+\end{figure}
+
+\subsection{Comparators and evaluation metrics}\label{sec:metrics}
+
+All procedures in Table~\ref{tab:notation} are causal Python implementations sharing the same baseline and dispersion
+estimates. Classical comparators include quasi-Poisson Farrington exceedance on lag-0 counts (B4) and
+7-period cumulative sums (B4-Agg) \cite{farrington1996statistical,noufaily2013improved} with cross-state
+Benjamini--Hochberg (BH) \cite{benjamini1995controlling}, twofold variance-inflated lag-0 NB exceedance (B5),
+provisional same-lag ratio BH (B7), and two-stage Bayesian nowcast + NB exceedance BH (B8) \cite{hohle2014bayesian}.
+Their development thresholds are tuned identically under an alarm-level $\mathrm{FDP}\le 7\%$ cap and transported to
+the simulation study through the S2 null-grid calibration; B7 uses its nominal level 0.05. Every classical comparator
+is evaluated with Calendar OFF and Calendar ON and, in simulation, after per-cell recalibration. The origin of every
+hyperparameter is listed in Table~\ref{tab:hyper} (Appendix~\ref{app:hyper}).
+
+Table~\ref{tab:metrics} defines every error and detection metric and clarifies which quantities are bounded by Section~\ref{sec:theory}.
+Two averaging conventions matter under reporting closures. The all-day version of $\mathrm{FDR}_s$, used in the
+first version of this study, divides the summed daily false discovery proportions by the number of calendar days, so
+closed days enter as zeros. $\mathrm{FDR}_s$ (open) averages over open reporting days only and is
+the left-hand side of Proposition~\ref{prop:renewal}. Both are reported, and within each comparison every procedure
+uses the same open-day mask. Per-open-day EOP is an empirical null alarm rate per open reporting day. False alarms per
+year on the validation panels carry exact Poisson intervals, and ratios of false-alarm rates carry exact conditional
+(binomial) intervals and paired 28-day moving-block bootstrap intervals \cite{kunsch1989jackknife}; detection
+differences use a wave-cluster bootstrap and are descriptive.
+
+\begin{table}[!tbp]
+\centering
+\caption{Unified front-end, e-value decision back-ends, and classical comparators.}
+\label{tab:notation}
+\footnotesize
+\begin{tabular}{l>{\raggedright\arraybackslash}p{10.6cm}}
+\toprule
+Procedure & Definition \\
+\midrule
+SR e-detector [SR e-det.] & Arm A: undiscounted, unboosted open-day recursion $M_i(s)=(1+M_i(s-1))e_i(s)$; alarms at $M_i\ge 2K\cdot\mathrm{ARL}_0$ with reset \\
+Restarted e-d-BH [e-d-BH] & Arm B: open-day e-BH at level $\beta$ on undiscounted $M_i(s)$, resetting rejected streams \\
+SB-DEVA-R [v2] & Arm C: bounded-memory discounted SR ($\Lambda$, $C_{\max}=500$), conditional boost $b_i(s)$, open-day e-BH at level $\alpha$ \\
+B4, B4-Agg & Quasi-Poisson Farrington exceedance with cross-state BH on lag-0 and 7-period sums (tested with Calendar OFF and ON) \\
+B5 & Lag-zero negative-binomial exceedance with twofold overdispersion inflation (Calendar OFF and ON) \\
+B7 & Same-lag count vs.\ past baseline NB $p$-value with cross-state BH (Calendar ON matches reporting weekdays and skips closures) \\
+B8 & Two-stage Bayesian nowcast \cite{hohle2014bayesian} with posterior variance propagated to NB exceedance + BH (Calendar OFF and ON) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!tbp]
+\centering
+\caption{Error and detection measures. $\mathcal{H}^{(L)}_{0,s}$ denotes jurisdictions non-elevated over the last $L$ open reporting steps.}
+\label{tab:metrics}
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.8cm}}
+\toprule
+Measure & Definition & Unit & Theory status \\
+\midrule
+$\mathrm{FDR}^{(L)}_s$ & $\mathbb{E}[|R_s\cap\mathcal{H}^{(L)}_{0,s}|/(|R_s|\vee1)]$ & fixed open step $s$ & Prop.~\ref{prop:finite} (Arm C under (H1)--(H2)) \\
+Time-averaged $\mathrm{FDR}_s$ (open) & $n^{-1}\sum_{s\le n}\mathbb{E}[|R_s\cap\mathcal{H}_0|/(|R_s|\vee 1)]$ over open steps & open steps & Prop.~\ref{prop:renewal} (Arm B under the drift condition) \\
+Per-day panel FWER & $\Pr(R_s\cap\mathcal{H}_{0,s}\neq\emptyset)$ averaged over days & simulation, per day & equals $\mathrm{FDR}_s$ under global null \\
+Per-day mixed $\mathrm{FDR}_s$ (all days) & mean of $|R_s\cap\mathcal{H}_0|/(|R_s|\vee 1)$ over all calendar days, DGP-fixed null streams & mixed panel, per day & empirical test of Prop.~\ref{prop:finite}(c) \\
+Alarm-level FDP / FAR & false alarms / all alarms; false alarms / non-elevated cell-days & pooled validation & empirical only \\
+FA/yr; Tot/yr; Ep/yr & false alarms, total alarms, and merged false episodes per 365.25 days & calendar time & empirical burden (label-free Tot/yr) \\
+Per-open-day EOP & null false alarms summed over the evaluation window divided by open days & open reporting days & empirical rate; count bound for Arm A (Prop.~\ref{prop:resetcount}) \\
+det$_h$; Ep P/R ($\pm 7$d) & onset detection in $[t_0,t_0+h]$; episode precision/recall with $\pm 7$d tolerance & events / episodes & empirical only \\
+\bottomrule
+\end{tabular}
+\end{table}

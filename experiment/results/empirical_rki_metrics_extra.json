@@ -1,0 +1,810 @@
+{
+  "dataset": "RKI COVID-19",
+  "generated_by": "experiment/code/run_empirical.py --extra-from-arrays",
+  "source_arrays": "experiment/results/empirical_rki_arrays.npz",
+  "heldout_window": {
+    "start_idx": 635,
+    "end_idx": 1335,
+    "onset_end_idx": 1288,
+    "start_date": "2023-01-01",
+    "end_date": "2024-11-30",
+    "onset_end_date": "2024-10-14"
+  },
+  "n_states": 16,
+  "n_events": 50,
+  "methods_covered": [
+    "SB-DEVA-R",
+    "SB-DEVA-P",
+    "DEVA-1d-R",
+    "B4_strict",
+    "B4_relaxed",
+    "B5_bodaDelay"
+  ],
+  "methods_not_covered": [
+    "Seq-DEVA-R",
+    "MS-DEVA-R",
+    "MS-DEVA-P",
+    "DEVA-1d-P",
+    "B1_naive",
+    "B2_wait28",
+    "B3_cusum",
+    "B4_001",
+    "B4_Agg_strict",
+    "B4_Agg_relaxed",
+    "B6_nowcast_cusum",
+    "B7_prov_bh"
+  ],
+  "episode_definitions": {
+    "episode": "maximal contiguous run of alarm cells within the held-out window, per state",
+    "episode_fdp": "false episodes / all episodes; false means no overlap with any true event interval",
+    "alarm_persistence": "total alarm cells / number of episodes",
+    "tolerance_fdp": "truth intervals padded by 7 or 14 days before onset and after end; cell- and episode-level",
+    "cluster": "onset wave cluster with 21-day gap"
+  },
+  "method_metrics": {
+    "SB-DEVA-R": {
+      "det_7": 0.44,
+      "det_14": 0.66,
+      "det_21": 0.76,
+      "n_events": 50,
+      "cell_fdp": 0.031292984869325996,
+      "cell_fdp_ci": [
+        0.01728269817643586,
+        0.046950440053437376
+      ],
+      "false_alarms": 91,
+      "total_alarms": 2908,
+      "km_median_delay": 9.0,
+      "episode_metrics": {
+        "n_episodes": 665,
+        "false_episodes": 31,
+        "episode_fdp": 0.04661654135338346,
+        "total_alarm_cells": 2908,
+        "false_alarm_cells": 91,
+        "cell_fdp": 0.031292984869325996,
+        "alarm_persistence": 4.372932330827068,
+        "episode_length_mean": 4.372932330827068,
+        "episode_length_median": 4.0,
+        "tolerance": {
+          "7": {
+            "pad_days": 7,
+            "cell_fdp": 0.01891334250343879,
+            "false_alarm_cells": 55,
+            "episode_fdp": 0.03458646616541353,
+            "false_episodes": 23
+          },
+          "14": {
+            "pad_days": 14,
+            "cell_fdp": 0.014099037138927097,
+            "false_alarm_cells": 41,
+            "episode_fdp": 0.02706766917293233,
+            "false_episodes": 18
+          }
+        },
+        "fdp_tol7": 0.01891334250343879,
+        "episode_fdp_tol7": 0.03458646616541353,
+        "fdp_tol14": 0.014099037138927097,
+        "episode_fdp_tol14": 0.02706766917293233
+      }
+    },
+    "SB-DEVA-P": {
+      "det_7": 0.5,
+      "det_14": 0.68,
+      "det_21": 0.8,
+      "n_events": 50,
+      "cell_fdp": 0.03683640303358613,
+      "cell_fdp_ci": [
+        0.02067654206495081,
+        0.056956190457799365
+      ],
+      "false_alarms": 136,
+      "total_alarms": 3692,
+      "km_median_delay": 7.0,
+      "episode_metrics": {
+        "n_episodes": 710,
+        "false_episodes": 41,
+        "episode_fdp": 0.057746478873239436,
+        "total_alarm_cells": 3692,
+        "false_alarm_cells": 136,
+        "cell_fdp": 0.03683640303358613,
+        "alarm_persistence": 5.2,
+        "episode_length_mean": 5.2,
+        "episode_length_median": 5.0,
+        "tolerance": {
+          "7": {
+            "pad_days": 7,
+            "cell_fdp": 0.023293607800650054,
+            "false_alarm_cells": 86,
+            "episode_fdp": 0.04084507042253521,
+            "false_episodes": 29
+          },
+          "14": {
+            "pad_days": 14,
+            "cell_fdp": 0.016793066088840736,
+            "false_alarm_cells": 62,
+            "episode_fdp": 0.0323943661971831,
+            "false_episodes": 23
+          }
+        },
+        "fdp_tol7": 0.023293607800650054,
+        "episode_fdp_tol7": 0.04084507042253521,
+        "fdp_tol14": 0.016793066088840736,
+        "episode_fdp_tol14": 0.0323943661971831
+      }
+    },
+    "DEVA-1d-R": {
+      "det_7": 0.06,
+      "det_14": 0.1,
+      "det_21": 0.2,
+      "n_events": 50,
+      "cell_fdp": 0.03385049365303244,
+      "cell_fdp_ci": [
+        0.008196162951713049,
+        0.06525368248772503
+      ],
+      "false_alarms": 24,
+      "total_alarms": 709,
+      "km_median_delay": 41.0,
+      "episode_metrics": {
+        "n_episodes": 124,
+        "false_episodes": 8,
+        "episode_fdp": 0.06451612903225806,
+        "total_alarm_cells": 709,
+        "false_alarm_cells": 24,
+        "cell_fdp": 0.03385049365303244,
+        "alarm_persistence": 5.717741935483871,
+        "episode_length_mean": 5.717741935483871,
+        "episode_length_median": 4.0,
+        "tolerance": {
+          "7": {
+            "pad_days": 7,
+            "cell_fdp": 0.02538787023977433,
+            "false_alarm_cells": 18,
+            "episode_fdp": 0.04838709677419355,
+            "false_episodes": 6
+          },
+          "14": {
+            "pad_days": 14,
+            "cell_fdp": 0.02538787023977433,
+            "false_alarm_cells": 18,
+            "episode_fdp": 0.04838709677419355,
+            "false_episodes": 6
+          }
+        },
+        "fdp_tol7": 0.02538787023977433,
+        "episode_fdp_tol7": 0.04838709677419355,
+        "fdp_tol14": 0.02538787023977433,
+        "episode_fdp_tol14": 0.04838709677419355
+      }
+    },
+    "B4_strict": {
+      "det_7": 0.32,
+      "det_14": 0.52,
+      "det_21": 0.64,
+      "n_events": 50,
+      "cell_fdp": 0.027777777777777776,
+      "cell_fdp_ci": [
+        0.017628205128205128,
+        0.0381117505260979
+      ],
+      "false_alarms": 19,
+      "total_alarms": 684,
+      "km_median_delay": 13.0,
+      "episode_metrics": {
+        "n_episodes": 518,
+        "false_episodes": 18,
+        "episode_fdp": 0.03474903474903475,
+        "total_alarm_cells": 684,
+        "false_alarm_cells": 19,
+        "cell_fdp": 0.027777777777777776,
+        "alarm_persistence": 1.3204633204633205,
+        "episode_length_mean": 1.3204633204633205,
+        "episode_length_median": 1.0,
+        "tolerance": {
+          "7": {
+            "pad_days": 7,
+            "cell_fdp": 0.017543859649122806,
+            "false_alarm_cells": 12,
+            "episode_fdp": 0.021235521235521235,
+            "false_episodes": 11
+          },
+          "14": {
+            "pad_days": 14,
+            "cell_fdp": 0.017543859649122806,
+            "false_alarm_cells": 12,
+            "episode_fdp": 0.021235521235521235,
+            "false_episodes": 11
+          }
+        },
+        "fdp_tol7": 0.017543859649122806,
+        "episode_fdp_tol7": 0.021235521235521235,
+        "fdp_tol14": 0.017543859649122806,
+        "episode_fdp_tol14": 0.021235521235521235
+      }
+    },
+    "B4_relaxed": {
+      "det_7": 0.6,
+      "det_14": 0.76,
+      "det_21": 0.86,
+      "n_events": 50,
+      "cell_fdp": 0.04820051413881748,
+      "cell_fdp_ci": [
+        0.031248161764705882,
+        0.06683025563152553
+      ],
+      "false_alarms": 75,
+      "total_alarms": 1556,
+      "km_median_delay": 4.0,
+      "episode_metrics": {
+        "n_episodes": 974,
+        "false_episodes": 59,
+        "episode_fdp": 0.060574948665297744,
+        "total_alarm_cells": 1556,
+        "false_alarm_cells": 75,
+        "cell_fdp": 0.04820051413881748,
+        "alarm_persistence": 1.5975359342915811,
+        "episode_length_mean": 1.5975359342915811,
+        "episode_length_median": 1.0,
+        "tolerance": {
+          "7": {
+            "pad_days": 7,
+            "cell_fdp": 0.03406169665809768,
+            "false_alarm_cells": 53,
+            "episode_fdp": 0.043121149897330596,
+            "false_episodes": 42
+          },
+          "14": {
+            "pad_days": 14,
+            "cell_fdp": 0.02570694087403599,
+            "false_alarm_cells": 40,
+            "episode_fdp": 0.03285420944558522,
+            "false_episodes": 32
+          }
+        },
+        "fdp_tol7": 0.03406169665809768,
+        "episode_fdp_tol7": 0.043121149897330596,
+        "fdp_tol14": 0.02570694087403599,
+        "episode_fdp_tol14": 0.03285420944558522
+      }
+    },
+    "B5_bodaDelay": {
+      "det_7": 0.6,
+      "det_14": 0.8,
+      "det_21": 0.88,
+      "n_events": 50,
+      "cell_fdp": 0.048286604361370715,
+      "cell_fdp_ci": [
+        0.029432358906658376,
+        0.06905886876281613
+      ],
+      "false_alarms": 62,
+      "total_alarms": 1284,
+      "km_median_delay": 6.0,
+      "episode_metrics": {
+        "n_episodes": 866,
+        "false_episodes": 52,
+        "episode_fdp": 0.06004618937644342,
+        "total_alarm_cells": 1284,
+        "false_alarm_cells": 62,
+        "cell_fdp": 0.048286604361370715,
+        "alarm_persistence": 1.4826789838337182,
+        "episode_length_mean": 1.4826789838337182,
+        "episode_length_median": 1.0,
+        "tolerance": {
+          "7": {
+            "pad_days": 7,
+            "cell_fdp": 0.03271028037383177,
+            "false_alarm_cells": 42,
+            "episode_fdp": 0.04041570438799076,
+            "false_episodes": 35
+          },
+          "14": {
+            "pad_days": 14,
+            "cell_fdp": 0.024143302180685357,
+            "false_alarm_cells": 31,
+            "episode_fdp": 0.028868360277136258,
+            "false_episodes": 25
+          }
+        },
+        "fdp_tol7": 0.03271028037383177,
+        "episode_fdp_tol7": 0.04041570438799076,
+        "fdp_tol14": 0.024143302180685357,
+        "episode_fdp_tol14": 0.028868360277136258
+      }
+    }
+  },
+  "clusters": {
+    "gap_days": 21,
+    "sizes": [
+      16,
+      13,
+      13,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "n_clusters": 9,
+    "kish_effective_clusters": 4.1118421052631575
+  },
+  "paired_vs_sb_deva_r": {
+    "SB-DEVA-P": {
+      "det_a": 0.66,
+      "det_b": 0.68,
+      "a": 33,
+      "b": 0,
+      "c": 1,
+      "d": 16,
+      "diff": -0.020000000000000018,
+      "newcombe_ci": [
+        -0.07885622137404816,
+        0.037991109427042175
+      ],
+      "cluster_boot_ci": [
+        -0.05882352941176472,
+        0.0
+      ],
+      "n_wave_clusters": 9,
+      "cluster_sizes": [
+        16,
+        13,
+        13,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "kish_effective_clusters": 4.1118421052631575,
+      "wave_boot_ci": [
+        -0.12,
+        0.0
+      ],
+      "p_wave_cluster": 0.41506696290116213,
+      "p_cluster_sign": 1.0,
+      "p_cluster_signflip": 1.0,
+      "p_cluster_perm": 1.0,
+      "signflip_method": "exact",
+      "signflip_n_assignments": 512,
+      "loo_diff": [
+        -0.02702702702702703,
+        -0.02127659574468085,
+        -0.02040816326530612,
+        -0.029411764705882353,
+        -0.02702702702702703,
+        0.0,
+        -0.02040816326530612,
+        -0.02040816326530612,
+        -0.02040816326530612
+      ],
+      "loo_diff_min": -0.029411764705882353,
+      "loo_diff_max": 0.0,
+      "loo_signflip_p": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "loo_signflip_p_min": 1.0,
+      "loo_signflip_p_max": 1.0,
+      "p_mcnemar": 1.0,
+      "p_logrank_delay": 0.4096706174067246,
+      "p_paired_delay": 0.000244140625
+    },
+    "DEVA-1d-R": {
+      "det_a": 0.66,
+      "det_b": 0.1,
+      "a": 5,
+      "b": 28,
+      "c": 0,
+      "d": 17,
+      "diff": 0.56,
+      "newcombe_ci": [
+        0.39640197422471724,
+        0.6798241519119975
+      ],
+      "cluster_boot_ci": [
+        0.4313025210084033,
+        0.7
+      ],
+      "n_wave_clusters": 9,
+      "cluster_sizes": [
+        16,
+        13,
+        13,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "kish_effective_clusters": 4.1118421052631575,
+      "wave_boot_ci": [
+        0.2916666666666667,
+        0.9142857142857143
+      ],
+      "p_wave_cluster": 0.008469538316521167,
+      "p_cluster_sign": 0.03125,
+      "p_cluster_signflip": 0.03125,
+      "p_cluster_perm": 0.03125,
+      "signflip_method": "exact",
+      "signflip_n_assignments": 512,
+      "loo_diff": [
+        0.40540540540540543,
+        0.5319148936170213,
+        0.5714285714285714,
+        0.6176470588235294,
+        0.6756756756756757,
+        0.5714285714285714,
+        0.5714285714285714,
+        0.5510204081632653,
+        0.5510204081632653
+      ],
+      "loo_diff_min": 0.40540540540540543,
+      "loo_diff_max": 0.6756756756756757,
+      "loo_signflip_p": [
+        0.0625,
+        0.0625,
+        0.03125,
+        0.0625,
+        0.0625,
+        0.03125,
+        0.03125,
+        0.0625,
+        0.0625
+      ],
+      "loo_signflip_p_min": 0.03125,
+      "loo_signflip_p_max": 0.0625,
+      "p_mcnemar": 7.450580596923828e-09,
+      "p_logrank_delay": 9.415768076703688e-11,
+      "p_paired_delay": 1.4210854715202004e-14
+    },
+    "B4_strict": {
+      "det_a": 0.66,
+      "det_b": 0.52,
+      "a": 26,
+      "b": 7,
+      "c": 0,
+      "d": 17,
+      "diff": 0.14,
+      "newcombe_ci": [
+        0.03591037923554723,
+        0.2378724560087619
+      ],
+      "cluster_boot_ci": [
+        0.05766509433962266,
+        0.23529411764705882
+      ],
+      "n_wave_clusters": 9,
+      "cluster_sizes": [
+        16,
+        13,
+        13,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "kish_effective_clusters": 4.1118421052631575,
+      "wave_boot_ci": [
+        0.047619047619047616,
+        0.24390243902439024
+      ],
+      "p_wave_cluster": 0.022136070281102302,
+      "p_cluster_sign": 0.125,
+      "p_cluster_signflip": 0.125,
+      "p_cluster_perm": 0.125,
+      "signflip_method": "exact",
+      "signflip_n_assignments": 512,
+      "loo_diff": [
+        0.16216216216216217,
+        0.14893617021276595,
+        0.14285714285714285,
+        0.08823529411764706,
+        0.16216216216216217,
+        0.14285714285714285,
+        0.12244897959183673,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "loo_diff_min": 0.08823529411764706,
+      "loo_diff_max": 0.16216216216216217,
+      "loo_signflip_p": [
+        0.25,
+        0.125,
+        0.125,
+        0.25,
+        0.25,
+        0.125,
+        0.25,
+        0.125,
+        0.125
+      ],
+      "loo_signflip_p_min": 0.125,
+      "loo_signflip_p_max": 0.25,
+      "p_mcnemar": 0.015625,
+      "p_logrank_delay": 0.04437862520014518,
+      "p_paired_delay": 2.744048833847046e-05
+    },
+    "B4_relaxed": {
+      "det_a": 0.66,
+      "det_b": 0.76,
+      "a": 32,
+      "b": 1,
+      "c": 6,
+      "d": 11,
+      "diff": -0.09999999999999998,
+      "newcombe_ci": [
+        -0.20739254704483906,
+        0.008047863010564635
+      ],
+      "cluster_boot_ci": [
+        -0.1836734693877552,
+        -0.019607843137254832
+      ],
+      "n_wave_clusters": 9,
+      "cluster_sizes": [
+        16,
+        13,
+        13,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "kish_effective_clusters": 4.1118421052631575,
+      "wave_boot_ci": [
+        -0.20515873015873012,
+        0.047619047619047616
+      ],
+      "p_wave_cluster": 0.11002062168414539,
+      "p_cluster_sign": 0.625,
+      "p_cluster_signflip": 0.375,
+      "p_cluster_perm": 0.375,
+      "signflip_method": "exact",
+      "signflip_n_assignments": 512,
+      "loo_diff": [
+        -0.13513513513513514,
+        -0.10638297872340426,
+        -0.10204081632653061,
+        -0.08823529411764706,
+        -0.05405405405405406,
+        -0.08163265306122448,
+        -0.12244897959183673,
+        -0.10204081632653061,
+        -0.10204081632653061
+      ],
+      "loo_diff_min": -0.13513513513513514,
+      "loo_diff_max": -0.05405405405405406,
+      "loo_signflip_p": [
+        0.375,
+        0.375,
+        0.375,
+        0.75,
+        0.75,
+        0.5,
+        0.25,
+        0.375,
+        0.375
+      ],
+      "loo_signflip_p_min": 0.25,
+      "loo_signflip_p_max": 0.75,
+      "p_mcnemar": 0.125,
+      "p_logrank_delay": 0.46315792583182813,
+      "p_paired_delay": 0.002493917942047119
+    },
+    "B5_bodaDelay": {
+      "det_a": 0.66,
+      "det_b": 0.8,
+      "a": 32,
+      "b": 1,
+      "c": 8,
+      "d": 9,
+      "diff": -0.14,
+      "newcombe_ci": [
+        -0.2574136043059538,
+        -0.021099802355544386
+      ],
+      "cluster_boot_ci": [
+        -0.25,
+        -0.039999999999999925
+      ],
+      "n_wave_clusters": 9,
+      "cluster_sizes": [
+        16,
+        13,
+        13,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "kish_effective_clusters": 4.1118421052631575,
+      "wave_boot_ci": [
+        -0.2631578947368421,
+        0.043478260869565216
+      ],
+      "p_wave_cluster": 0.08083596950299227,
+      "p_cluster_sign": 0.625,
+      "p_cluster_signflip": 0.375,
+      "p_cluster_perm": 0.375,
+      "signflip_method": "exact",
+      "signflip_n_assignments": 512,
+      "loo_diff": [
+        -0.1891891891891892,
+        -0.14893617021276595,
+        -0.14285714285714285,
+        -0.11764705882352941,
+        -0.08108108108108109,
+        -0.12244897959183673,
+        -0.16326530612244897,
+        -0.14285714285714285,
+        -0.14285714285714285
+      ],
+      "loo_diff_min": -0.1891891891891892,
+      "loo_diff_max": -0.08108108108108109,
+      "loo_signflip_p": [
+        0.375,
+        0.375,
+        0.375,
+        0.75,
+        0.75,
+        0.5,
+        0.25,
+        0.375,
+        0.375
+      ],
+      "loo_signflip_p_min": 0.25,
+      "loo_signflip_p_max": 0.75,
+      "p_mcnemar": 0.0390625,
+      "p_logrank_delay": 0.3805196151991136,
+      "p_paired_delay": 0.12207812070846558
+    }
+  },
+  "low_count_year": {
+    "label": "Onsets 2024",
+    "events": 17,
+    "methods": {
+      "SB-DEVA-R": {
+        "det_14": 0.4117647058823529,
+        "fdp": 0.027477102414654453,
+        "far": 0.018456375838926176
+      },
+      "SB-DEVA-P": {
+        "det_14": 0.47058823529411764,
+        "fdp": 0.04017857142857143,
+        "far": 0.03523489932885906
+      },
+      "B4_strict": {
+        "det_14": 0.29411764705882354,
+        "fdp": 0.013824884792626729,
+        "far": 0.0016778523489932886
+      },
+      "B4_relaxed": {
+        "det_14": 0.5882352941176471,
+        "fdp": 0.02448210922787194,
+        "far": 0.00727069351230425
+      },
+      "B4_Agg_relaxed": {
+        "det_14": 0.5294117647058824,
+        "fdp": 0.03734238603297769,
+        "far": 0.043064876957494405
+      },
+      "B5_bodaDelay": {
+        "det_14": 0.6470588235294118,
+        "fdp": 0.033126293995859216,
+        "far": 0.008948545861297539
+      }
+    },
+    "source": "experiment/results/empirical_rki.json:sensitivity[Onsets 2024]",
+    "note": "Low-count year: 14-day detection uses full event follow-up; FDP is computed strictly within 2024."
+  },
+  "reviewer_check": {
+    "source": "Review R1/R2 expected Table 3 episode counts and cluster diagnostics",
+    "rows": [
+      {
+        "method": "SB-DEVA-R",
+        "expected_episodes": 665,
+        "recomputed_episodes": 665,
+        "expected_false_episodes": 31,
+        "recomputed_false_episodes": 31,
+        "expected_episode_fdp": 0.0466,
+        "recomputed_episode_fdp": 0.04661654135338346,
+        "match": 1
+      },
+      {
+        "method": "SB-DEVA-P",
+        "expected_episodes": 710,
+        "recomputed_episodes": 710,
+        "expected_false_episodes": 41,
+        "recomputed_false_episodes": 41,
+        "expected_episode_fdp": 0.0577,
+        "recomputed_episode_fdp": 0.057746478873239436,
+        "match": 1
+      },
+      {
+        "method": "DEVA-1d-R",
+        "expected_episodes": 124,
+        "recomputed_episodes": 124,
+        "expected_false_episodes": 8,
+        "recomputed_false_episodes": 8,
+        "expected_episode_fdp": 0.0645,
+        "recomputed_episode_fdp": 0.06451612903225806,
+        "match": 1
+      },
+      {
+        "method": "B4_strict",
+        "expected_episodes": 518,
+        "recomputed_episodes": 518,
+        "expected_false_episodes": 18,
+        "recomputed_false_episodes": 18,
+        "expected_episode_fdp": 0.0347,
+        "recomputed_episode_fdp": 0.03474903474903475,
+        "match": 1
+      },
+      {
+        "method": "B4_relaxed",
+        "expected_episodes": 974,
+        "recomputed_episodes": 974,
+        "expected_false_episodes": 59,
+        "recomputed_false_episodes": 59,
+        "expected_episode_fdp": 0.0606,
+        "recomputed_episode_fdp": 0.060574948665297744,
+        "match": 1
+      },
+      {
+        "method": "B5_bodaDelay",
+        "expected_episodes": 866,
+        "recomputed_episodes": 866,
+        "expected_false_episodes": 52,
+        "recomputed_false_episodes": 52,
+        "expected_episode_fdp": 0.06,
+        "recomputed_episode_fdp": 0.06004618937644342,
+        "match": 1
+      }
+    ],
+    "all_episode_rows_match": 1,
+    "expected_cluster_sizes": [
+      16,
+      13,
+      13,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "recomputed_cluster_sizes": [
+      16,
+      13,
+      13,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "cluster_sizes_match": 1,
+    "expected_kish_effective_clusters": 4.1,
+    "recomputed_kish_effective_clusters": 4.1118421052631575,
+    "kish_match_1dp": 1
+  },
+  "reproduction": "cd experiment/code && python run_empirical.py --extra-from-arrays"
+}

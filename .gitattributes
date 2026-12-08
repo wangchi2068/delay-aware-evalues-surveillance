@@ -1,0 +1,5 @@
+# Enforce LF line endings on LaTeX tables & manifest so SHA-256 hashes match identically across Windows and Linux
+paper/tables/*.tex text eol=lf
+paper/tables/**/*.tex text eol=lf
+paper/tables/manifest.json text eol=lf
+paper/tables/**/manifest.json text eol=lf

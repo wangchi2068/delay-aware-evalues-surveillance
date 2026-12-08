@@ -1,0 +1,17 @@
+\begin{table}[!tbp]
+\centering
+\caption{Per-day panel FWER (\%) under semi-synthetic non-stationary and dependent null stress ($r=5$, 30 replicates): common cross-state frailty $G_{\mathrm{shared}}\sim\mathrm{Gamma}(5,1/5)$ and per-stream AR(1) stochastic log-baseline drift ($\rho=0.95$, innovation SD $0.08$). All classical comparators use Calendar ON.}
+\label{tab:semisynthetic}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lcccccc}
+\toprule
+Null stress scenario & SB-DEVA-R & e-d-BH (0.01) & SR e-det. & B4 (Cal ON) & B7 (Cal ON) & B8 (Cal ON) \\
+\midrule
+Shared cross-state frailty ($K=16$) & 1.18 & 0.61 & 0.98 & 21.55 & 19.49 & 6.83 \\
+Shared cross-state frailty ($K=50$) & 1.13 & 0.91 & 1.42 & 28.30 & 25.00 & 8.42 \\
+AR(1) stochastic log-drift ($K=16$) & 18.09 & 4.83 & 6.44 & 29.87 & 29.28 & 30.41 \\
+AR(1) stochastic log-drift ($K=50$) & 33.59 & 15.23 & 19.83 & 50.81 & 46.54 & 50.33 \\
+\bottomrule
+\end{tabular}
+\end{table}

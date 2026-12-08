@@ -1,0 +1,3041 @@
+{
+ "meta": {
+  "alpha": 0.05,
+  "eval_start": 110,
+  "null_rs": [
+   20.0,
+   5.0,
+   2.0
+  ],
+  "null_reps": 20,
+  "power_reps": 16,
+  "shrink": 0.5,
+  "long_win": 70,
+  "floor_z": 0.5,
+  "wall_seconds": 229.64656860000105
+ },
+ "strategies": {
+  "M0_raw": {
+   "desc": "shipped mu0",
+   "null": {
+    "20.0": {
+     "mean": 0.05483870967741936,
+     "se": 0.007352246884937876
+    },
+    "5.0": {
+     "mean": 0.13274193548387098,
+     "se": 0.010276518088924099
+    },
+    "2.0": {
+     "mean": 0.3167741935483871,
+     "se": 0.01475951406316983
+    }
+   },
+   "power": {
+    "S2": {
+     "det_14": {
+      "mean": 0.8682803370426355,
+      "se": 0.03057612576970902
+     },
+     "fdp": {
+      "mean": 0.015446905828127348,
+      "se": 0.003685758463740224
+     },
+     "far": {
+      "mean": 0.01548093448370435,
+      "se": 0.0033625514380326758
+     }
+    },
+    "S8": {
+     "det_14": {
+      "mean": 0.7931985559752022,
+      "se": 0.03983520527137403
+     },
+     "fdp": {
+      "mean": 0.008569734414982964,
+      "se": 0.0018781886733163426
+     },
+     "far": {
+      "mean": 0.007661870449800883,
+      "se": 0.002264124927901909
+     }
+    }
+   }
+  },
+  "M1_longwin": {
+   "desc": "shrink mu0 toward a 70-day causal level (w=0.5)",
+   "null": {
+    "20.0": {
+     "mean": 0.07064516129032258,
+     "se": 0.008457002649035554
+    },
+    "5.0": {
+     "mean": 0.12161290322580647,
+     "se": 0.010203848141548235
+    },
+    "2.0": {
+     "mean": 0.2553225806451613,
+     "se": 0.01857553192000054
+    }
+   },
+   "power": {
+    "S2": {
+     "det_14": {
+      "mean": 0.842934165964982,
+      "se": 0.035827504157321194
+     },
+     "fdp": {
+      "mean": 0.0173009250676601,
+      "se": 0.004513333014518708
+     },
+     "far": {
+      "mean": 0.017606808553359665,
+      "se": 0.0040485558413637275
+     }
+    },
+    "S8": {
+     "det_14": {
+      "mean": 0.7944131333456079,
+      "se": 0.03672625647516142
+     },
+     "fdp": {
+      "mean": 0.0077591486444087004,
+      "se": 0.0020414371374741927
+     },
+     "far": {
+      "mean": 0.009004133769597418,
+      "se": 0.0029570542550385287
+     }
+    }
+   }
+  },
+  "M2_floor": {
+   "desc": "mu0 x (1 + 0.5/sqrt(35 mu))",
+   "null": {
+    "20.0": {
+     "mean": 0.04161290322580646,
+     "se": 0.005784243513805447
+    },
+    "5.0": {
+     "mean": 0.10999999999999999,
+     "se": 0.009586157115186136
+    },
+    "2.0": {
+     "mean": 0.28338709677419355,
+     "se": 0.01456655080012449
+    }
+   },
+   "power": {
+    "S2": {
+     "det_14": {
+      "mean": 0.8394090636401121,
+      "se": 0.03286330154754048
+     },
+     "fdp": {
+      "mean": 0.013048873844728633,
+      "se": 0.0036212854828629737
+     },
+     "far": {
+      "mean": 0.012036556306508427,
+      "se": 0.0028933442761948694
+     }
+    },
+    "S8": {
+     "det_14": {
+      "mean": 0.7660454459273554,
+      "se": 0.03936550436959173
+     },
+     "fdp": {
+      "mean": 0.006943656528716927,
+      "se": 0.0016172733560672848
+     },
+     "far": {
+      "mean": 0.005579647567688141,
+      "se": 0.0016987323231285266
+     }
+    }
+   }
+  },
+  "M3_both": {
+   "desc": "M1 then M2",
+   "null": {
+    "20.0": {
+     "mean": 0.0567741935483871,
+     "se": 0.006776214428939311
+    },
+    "5.0": {
+     "mean": 0.10258064516129033,
+     "se": 0.009766427122844052
+    },
+    "2.0": {
+     "mean": 0.22483870967741937,
+     "se": 0.017406302095735588
+    }
+   },
+   "power": {
+    "S2": {
+     "det_14": {
+      "mean": 0.8311807792654746,
+      "se": 0.035779963033254585
+     },
+     "fdp": {
+      "mean": 0.015234158783098872,
+      "se": 0.004151901205302856
+     },
+     "far": {
+      "mean": 0.015115316154284276,
+      "se": 0.0035293922820331643
+     }
+    },
+    "S8": {
+     "det_14": {
+      "mean": 0.7569364208944172,
+      "se": 0.03807729557435035
+     },
+     "fdp": {
+      "mean": 0.005429315742108427,
+      "se": 0.0016238791083460235
+     },
+     "far": {
+      "mean": 0.006109311656513754,
+      "se": 0.0021963100522169004
+     }
+    }
+   }
+  }
+ },
+ "raw": [
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 20.0,
+   "seed": 60000,
+   "fwer": 0.00967741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 20.0,
+   "seed": 60001,
+   "fwer": 0.041935483870967745
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 20.0,
+   "seed": 60002,
+   "fwer": 0.035483870967741936
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 20.0,
+   "seed": 60003,
+   "fwer": 0.1
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 20.0,
+   "seed": 60004,
+   "fwer": 0.025806451612903226
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 20.0,
+   "seed": 60005,
+   "fwer": 0.05161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 20.0,
+   "seed": 60007,
+   "fwer": 0.041935483870967745
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 20.0,
+   "seed": 60006,
+   "fwer": 0.0967741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 20.0,
+   "seed": 60008,
+   "fwer": 0.03225806451612903
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 20.0,
+   "seed": 60009,
+   "fwer": 0.012903225806451613
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 20.0,
+   "seed": 60010,
+   "fwer": 0.041935483870967745
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 20.0,
+   "seed": 60011,
+   "fwer": 0.06451612903225806
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 20.0,
+   "seed": 60012,
+   "fwer": 0.035483870967741936
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 20.0,
+   "seed": 60013,
+   "fwer": 0.13548387096774195
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 20.0,
+   "seed": 60014,
+   "fwer": 0.0935483870967742
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 20.0,
+   "seed": 60015,
+   "fwer": 0.07741935483870968
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 20.0,
+   "seed": 60016,
+   "fwer": 0.03225806451612903
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 20.0,
+   "seed": 60017,
+   "fwer": 0.07741935483870968
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 20.0,
+   "seed": 60018,
+   "fwer": 0.02903225806451613
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 20.0,
+   "seed": 60019,
+   "fwer": 0.06129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 20.0,
+   "seed": 60000,
+   "fwer": 0.012903225806451613
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 20.0,
+   "seed": 60002,
+   "fwer": 0.07419354838709677
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 20.0,
+   "seed": 60001,
+   "fwer": 0.05806451612903226
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 20.0,
+   "seed": 60003,
+   "fwer": 0.1032258064516129
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 20.0,
+   "seed": 60004,
+   "fwer": 0.016129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 20.0,
+   "seed": 60005,
+   "fwer": 0.06774193548387097
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 20.0,
+   "seed": 60006,
+   "fwer": 0.1032258064516129
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 20.0,
+   "seed": 60007,
+   "fwer": 0.05161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 20.0,
+   "seed": 60008,
+   "fwer": 0.02903225806451613
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 20.0,
+   "seed": 60009,
+   "fwer": 0.02258064516129032
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 20.0,
+   "seed": 60010,
+   "fwer": 0.054838709677419356
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 20.0,
+   "seed": 60011,
+   "fwer": 0.09032258064516129
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 20.0,
+   "seed": 60012,
+   "fwer": 0.06451612903225806
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 20.0,
+   "seed": 60013,
+   "fwer": 0.15161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 20.0,
+   "seed": 60014,
+   "fwer": 0.0967741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 20.0,
+   "seed": 60015,
+   "fwer": 0.12903225806451613
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 20.0,
+   "seed": 60016,
+   "fwer": 0.04516129032258064
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 20.0,
+   "seed": 60018,
+   "fwer": 0.04838709677419355
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 20.0,
+   "seed": 60017,
+   "fwer": 0.10967741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 20.0,
+   "seed": 60019,
+   "fwer": 0.08387096774193549
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 20.0,
+   "seed": 60000,
+   "fwer": 0.0064516129032258064
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 20.0,
+   "seed": 60001,
+   "fwer": 0.02903225806451613
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 20.0,
+   "seed": 60002,
+   "fwer": 0.02258064516129032
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 20.0,
+   "seed": 60003,
+   "fwer": 0.07419354838709677
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 20.0,
+   "seed": 60004,
+   "fwer": 0.02258064516129032
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 20.0,
+   "seed": 60005,
+   "fwer": 0.03870967741935484
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 20.0,
+   "seed": 60006,
+   "fwer": 0.08709677419354839
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 20.0,
+   "seed": 60007,
+   "fwer": 0.02903225806451613
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 20.0,
+   "seed": 60008,
+   "fwer": 0.025806451612903226
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 20.0,
+   "seed": 60009,
+   "fwer": 0.0064516129032258064
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 20.0,
+   "seed": 60010,
+   "fwer": 0.035483870967741936
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 20.0,
+   "seed": 60011,
+   "fwer": 0.05161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 20.0,
+   "seed": 60012,
+   "fwer": 0.02903225806451613
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 20.0,
+   "seed": 60013,
+   "fwer": 0.1
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 20.0,
+   "seed": 60014,
+   "fwer": 0.06451612903225806
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 20.0,
+   "seed": 60015,
+   "fwer": 0.06451612903225806
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 20.0,
+   "seed": 60016,
+   "fwer": 0.01935483870967742
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 20.0,
+   "seed": 60017,
+   "fwer": 0.05161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 20.0,
+   "seed": 60018,
+   "fwer": 0.02258064516129032
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 20.0,
+   "seed": 60019,
+   "fwer": 0.05161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 20.0,
+   "seed": 60000,
+   "fwer": 0.0064516129032258064
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 20.0,
+   "seed": 60001,
+   "fwer": 0.04838709677419355
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 20.0,
+   "seed": 60002,
+   "fwer": 0.054838709677419356
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 20.0,
+   "seed": 60003,
+   "fwer": 0.08064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 20.0,
+   "seed": 60004,
+   "fwer": 0.016129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 20.0,
+   "seed": 60005,
+   "fwer": 0.05161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 20.0,
+   "seed": 60006,
+   "fwer": 0.07419354838709677
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 20.0,
+   "seed": 60007,
+   "fwer": 0.02903225806451613
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 20.0,
+   "seed": 60008,
+   "fwer": 0.02258064516129032
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 20.0,
+   "seed": 60009,
+   "fwer": 0.02258064516129032
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 20.0,
+   "seed": 60010,
+   "fwer": 0.05161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 20.0,
+   "seed": 60011,
+   "fwer": 0.07419354838709677
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 20.0,
+   "seed": 60012,
+   "fwer": 0.06129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 20.0,
+   "seed": 60013,
+   "fwer": 0.11290322580645161
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 20.0,
+   "seed": 60014,
+   "fwer": 0.08387096774193549
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 20.0,
+   "seed": 60015,
+   "fwer": 0.10967741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 20.0,
+   "seed": 60016,
+   "fwer": 0.03225806451612903
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 20.0,
+   "seed": 60017,
+   "fwer": 0.09032258064516129
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 20.0,
+   "seed": 60018,
+   "fwer": 0.041935483870967745
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 20.0,
+   "seed": 60019,
+   "fwer": 0.07096774193548387
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 5.0,
+   "seed": 61000,
+   "fwer": 0.16451612903225807
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 5.0,
+   "seed": 61001,
+   "fwer": 0.13548387096774195
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 5.0,
+   "seed": 61002,
+   "fwer": 0.1064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 5.0,
+   "seed": 61003,
+   "fwer": 0.12258064516129032
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 5.0,
+   "seed": 61004,
+   "fwer": 0.10967741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 5.0,
+   "seed": 61005,
+   "fwer": 0.07419354838709677
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 5.0,
+   "seed": 61006,
+   "fwer": 0.11290322580645161
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 5.0,
+   "seed": 61007,
+   "fwer": 0.2161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 5.0,
+   "seed": 61008,
+   "fwer": 0.16129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 5.0,
+   "seed": 61009,
+   "fwer": 0.14838709677419354
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 5.0,
+   "seed": 61010,
+   "fwer": 0.08387096774193549
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 5.0,
+   "seed": 61011,
+   "fwer": 0.08709677419354839
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 5.0,
+   "seed": 61012,
+   "fwer": 0.21935483870967742
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 5.0,
+   "seed": 61013,
+   "fwer": 0.1032258064516129
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 5.0,
+   "seed": 61014,
+   "fwer": 0.1064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 5.0,
+   "seed": 61015,
+   "fwer": 0.17419354838709677
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 5.0,
+   "seed": 61016,
+   "fwer": 0.10967741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 5.0,
+   "seed": 61017,
+   "fwer": 0.21935483870967742
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 5.0,
+   "seed": 61018,
+   "fwer": 0.08387096774193549
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 5.0,
+   "seed": 61019,
+   "fwer": 0.11612903225806452
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 5.0,
+   "seed": 61000,
+   "fwer": 0.12903225806451613
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 5.0,
+   "seed": 61001,
+   "fwer": 0.13548387096774195
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 5.0,
+   "seed": 61002,
+   "fwer": 0.03870967741935484
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 5.0,
+   "seed": 61003,
+   "fwer": 0.11935483870967742
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 5.0,
+   "seed": 61004,
+   "fwer": 0.0935483870967742
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 5.0,
+   "seed": 61005,
+   "fwer": 0.02903225806451613
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 5.0,
+   "seed": 61006,
+   "fwer": 0.13225806451612904
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 5.0,
+   "seed": 61007,
+   "fwer": 0.18387096774193548
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 5.0,
+   "seed": 61008,
+   "fwer": 0.1774193548387097
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 5.0,
+   "seed": 61009,
+   "fwer": 0.13225806451612904
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 5.0,
+   "seed": 61010,
+   "fwer": 0.1
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 5.0,
+   "seed": 61011,
+   "fwer": 0.08387096774193549
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 5.0,
+   "seed": 61012,
+   "fwer": 0.2129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 5.0,
+   "seed": 61013,
+   "fwer": 0.10967741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 5.0,
+   "seed": 61014,
+   "fwer": 0.13225806451612904
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 5.0,
+   "seed": 61015,
+   "fwer": 0.18064516129032257
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 5.0,
+   "seed": 61016,
+   "fwer": 0.0935483870967742
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 5.0,
+   "seed": 61017,
+   "fwer": 0.13870967741935483
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 5.0,
+   "seed": 61018,
+   "fwer": 0.0935483870967742
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 5.0,
+   "seed": 61019,
+   "fwer": 0.11612903225806452
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 5.0,
+   "seed": 61000,
+   "fwer": 0.12903225806451613
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 5.0,
+   "seed": 61001,
+   "fwer": 0.0967741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 5.0,
+   "seed": 61002,
+   "fwer": 0.05806451612903226
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 5.0,
+   "seed": 61003,
+   "fwer": 0.11290322580645161
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 5.0,
+   "seed": 61004,
+   "fwer": 0.0967741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 5.0,
+   "seed": 61005,
+   "fwer": 0.06451612903225806
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 5.0,
+   "seed": 61006,
+   "fwer": 0.1032258064516129
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 5.0,
+   "seed": 61007,
+   "fwer": 0.1774193548387097
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 5.0,
+   "seed": 61008,
+   "fwer": 0.12580645161290321
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 5.0,
+   "seed": 61009,
+   "fwer": 0.12580645161290321
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 5.0,
+   "seed": 61010,
+   "fwer": 0.07096774193548387
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 5.0,
+   "seed": 61011,
+   "fwer": 0.06451612903225806
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 5.0,
+   "seed": 61012,
+   "fwer": 0.1967741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 5.0,
+   "seed": 61013,
+   "fwer": 0.08709677419354839
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 5.0,
+   "seed": 61014,
+   "fwer": 0.08709677419354839
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 5.0,
+   "seed": 61015,
+   "fwer": 0.14838709677419354
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 5.0,
+   "seed": 61016,
+   "fwer": 0.07741935483870968
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 5.0,
+   "seed": 61017,
+   "fwer": 0.2
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 5.0,
+   "seed": 61018,
+   "fwer": 0.07096774193548387
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 5.0,
+   "seed": 61019,
+   "fwer": 0.1064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 5.0,
+   "seed": 61000,
+   "fwer": 0.1064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 5.0,
+   "seed": 61001,
+   "fwer": 0.11935483870967742
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 5.0,
+   "seed": 61002,
+   "fwer": 0.03225806451612903
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 5.0,
+   "seed": 61003,
+   "fwer": 0.0935483870967742
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 5.0,
+   "seed": 61004,
+   "fwer": 0.054838709677419356
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 5.0,
+   "seed": 61005,
+   "fwer": 0.016129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 5.0,
+   "seed": 61006,
+   "fwer": 0.12580645161290321
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 5.0,
+   "seed": 61007,
+   "fwer": 0.15483870967741936
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 5.0,
+   "seed": 61008,
+   "fwer": 0.12903225806451613
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 5.0,
+   "seed": 61009,
+   "fwer": 0.11935483870967742
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 5.0,
+   "seed": 61010,
+   "fwer": 0.07741935483870968
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 5.0,
+   "seed": 61011,
+   "fwer": 0.06129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 5.0,
+   "seed": 61012,
+   "fwer": 0.19032258064516128
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 5.0,
+   "seed": 61013,
+   "fwer": 0.1
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 5.0,
+   "seed": 61014,
+   "fwer": 0.11935483870967742
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 5.0,
+   "seed": 61015,
+   "fwer": 0.16774193548387098
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 5.0,
+   "seed": 61016,
+   "fwer": 0.07096774193548387
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 5.0,
+   "seed": 61017,
+   "fwer": 0.12903225806451613
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 5.0,
+   "seed": 61018,
+   "fwer": 0.07741935483870968
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 5.0,
+   "seed": 61019,
+   "fwer": 0.1064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 2.0,
+   "seed": 62000,
+   "fwer": 0.2967741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 2.0,
+   "seed": 62001,
+   "fwer": 0.47096774193548385
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 2.0,
+   "seed": 62002,
+   "fwer": 0.22903225806451613
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 2.0,
+   "seed": 62003,
+   "fwer": 0.14516129032258066
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 2.0,
+   "seed": 62004,
+   "fwer": 0.36774193548387096
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 2.0,
+   "seed": 62005,
+   "fwer": 0.3709677419354839
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 2.0,
+   "seed": 62006,
+   "fwer": 0.3064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 2.0,
+   "seed": 62007,
+   "fwer": 0.35161290322580646
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 2.0,
+   "seed": 62008,
+   "fwer": 0.3064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 2.0,
+   "seed": 62009,
+   "fwer": 0.23870967741935484
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 2.0,
+   "seed": 62010,
+   "fwer": 0.3064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 2.0,
+   "seed": 62011,
+   "fwer": 0.2967741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 2.0,
+   "seed": 62012,
+   "fwer": 0.3387096774193548
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 2.0,
+   "seed": 62013,
+   "fwer": 0.27419354838709675
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 2.0,
+   "seed": 62014,
+   "fwer": 0.3161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 2.0,
+   "seed": 62015,
+   "fwer": 0.3741935483870968
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 2.0,
+   "seed": 62016,
+   "fwer": 0.33548387096774196
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 2.0,
+   "seed": 62017,
+   "fwer": 0.3580645161290323
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 2.0,
+   "seed": 62018,
+   "fwer": 0.33225806451612905
+  },
+  {
+   "kind": "null",
+   "strategy": "M0_raw",
+   "r_true": 2.0,
+   "seed": 62019,
+   "fwer": 0.3193548387096774
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 2.0,
+   "seed": 62000,
+   "fwer": 0.2032258064516129
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 2.0,
+   "seed": 62001,
+   "fwer": 0.4064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 2.0,
+   "seed": 62002,
+   "fwer": 0.15161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 2.0,
+   "seed": 62003,
+   "fwer": 0.04516129032258064
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 2.0,
+   "seed": 62004,
+   "fwer": 0.36774193548387096
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 2.0,
+   "seed": 62005,
+   "fwer": 0.26129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 2.0,
+   "seed": 62006,
+   "fwer": 0.32903225806451614
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 2.0,
+   "seed": 62007,
+   "fwer": 0.32903225806451614
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 2.0,
+   "seed": 62008,
+   "fwer": 0.23225806451612904
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 2.0,
+   "seed": 62009,
+   "fwer": 0.20967741935483872
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 2.0,
+   "seed": 62010,
+   "fwer": 0.19032258064516128
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 2.0,
+   "seed": 62011,
+   "fwer": 0.27741935483870966
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 2.0,
+   "seed": 62012,
+   "fwer": 0.25161290322580643
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 2.0,
+   "seed": 62013,
+   "fwer": 0.17096774193548386
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 2.0,
+   "seed": 62014,
+   "fwer": 0.22258064516129034
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 2.0,
+   "seed": 62016,
+   "fwer": 0.27419354838709675
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 2.0,
+   "seed": 62015,
+   "fwer": 0.2806451612903226
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 2.0,
+   "seed": 62017,
+   "fwer": 0.24838709677419354
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 2.0,
+   "seed": 62018,
+   "fwer": 0.3193548387096774
+  },
+  {
+   "kind": "null",
+   "strategy": "M1_longwin",
+   "r_true": 2.0,
+   "seed": 62019,
+   "fwer": 0.33548387096774196
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 2.0,
+   "seed": 62000,
+   "fwer": 0.26129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 2.0,
+   "seed": 62001,
+   "fwer": 0.4483870967741935
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 2.0,
+   "seed": 62002,
+   "fwer": 0.2161290322580645
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 2.0,
+   "seed": 62003,
+   "fwer": 0.12580645161290321
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 2.0,
+   "seed": 62004,
+   "fwer": 0.3193548387096774
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 2.0,
+   "seed": 62005,
+   "fwer": 0.3387096774193548
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 2.0,
+   "seed": 62006,
+   "fwer": 0.2838709677419355
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 2.0,
+   "seed": 62007,
+   "fwer": 0.31290322580645163
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 2.0,
+   "seed": 62008,
+   "fwer": 0.25483870967741934
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 2.0,
+   "seed": 62009,
+   "fwer": 0.2064516129032258
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 2.0,
+   "seed": 62010,
+   "fwer": 0.2709677419354839
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 2.0,
+   "seed": 62011,
+   "fwer": 0.267741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 2.0,
+   "seed": 62012,
+   "fwer": 0.2967741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 2.0,
+   "seed": 62013,
+   "fwer": 0.22258064516129034
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 2.0,
+   "seed": 62014,
+   "fwer": 0.3
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 2.0,
+   "seed": 62015,
+   "fwer": 0.34838709677419355
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 2.0,
+   "seed": 62016,
+   "fwer": 0.29354838709677417
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 2.0,
+   "seed": 62017,
+   "fwer": 0.32903225806451614
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 2.0,
+   "seed": 62019,
+   "fwer": 0.3032258064516129
+  },
+  {
+   "kind": "null",
+   "strategy": "M2_floor",
+   "r_true": 2.0,
+   "seed": 62018,
+   "fwer": 0.267741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 2.0,
+   "seed": 62000,
+   "fwer": 0.18387096774193548
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 2.0,
+   "seed": 62001,
+   "fwer": 0.34516129032258064
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 2.0,
+   "seed": 62002,
+   "fwer": 0.13225806451612904
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 2.0,
+   "seed": 62003,
+   "fwer": 0.025806451612903226
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 2.0,
+   "seed": 62004,
+   "fwer": 0.3419354838709677
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 2.0,
+   "seed": 62005,
+   "fwer": 0.21935483870967742
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 2.0,
+   "seed": 62006,
+   "fwer": 0.3032258064516129
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 2.0,
+   "seed": 62008,
+   "fwer": 0.2
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 2.0,
+   "seed": 62007,
+   "fwer": 0.2838709677419355
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 2.0,
+   "seed": 62010,
+   "fwer": 0.16129032258064516
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 2.0,
+   "seed": 62009,
+   "fwer": 0.18064516129032257
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 2.0,
+   "seed": 62012,
+   "fwer": 0.21935483870967742
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 2.0,
+   "seed": 62011,
+   "fwer": 0.25806451612903225
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 2.0,
+   "seed": 62013,
+   "fwer": 0.13870967741935483
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 2.0,
+   "seed": 62014,
+   "fwer": 0.1967741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 2.0,
+   "seed": 62016,
+   "fwer": 0.23870967741935484
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 2.0,
+   "seed": 62015,
+   "fwer": 0.25483870967741934
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 2.0,
+   "seed": 62018,
+   "fwer": 0.2967741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 2.0,
+   "seed": 62019,
+   "fwer": 0.2967741935483871
+  },
+  {
+   "kind": "null",
+   "strategy": "M3_both",
+   "r_true": 2.0,
+   "seed": 62017,
+   "fwer": 0.21935483870967742
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S2",
+   "seed": 70001,
+   "det_14": 0.7714285714285715,
+   "fdp": 0.002173913043478261,
+   "far": 0.0019206145966709346
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S2",
+   "seed": 70000,
+   "det_14": 0.8461538461538461,
+   "fdp": 0.05144995322731525,
+   "far": 0.039257673090649536
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S2",
+   "seed": 70003,
+   "det_14": 1.0,
+   "fdp": 0.039603960396039604,
+   "far": 0.02319451765946231
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S2",
+   "seed": 70002,
+   "det_14": 0.6875,
+   "fdp": 0.0037313432835820895,
+   "far": 0.008968609865470852
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S2",
+   "seed": 70005,
+   "det_14": 0.7142857142857143,
+   "fdp": 0.01045016077170418,
+   "far": 0.018361581920903956
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S2",
+   "seed": 70004,
+   "det_14": 1.0,
+   "fdp": 0.016786570743405275,
+   "far": 0.022388059701492536
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S2",
+   "seed": 70006,
+   "det_14": 1.0,
+   "fdp": 0.013023255813953489,
+   "far": 0.009265387160820648
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S2",
+   "seed": 70007,
+   "det_14": 0.9166666666666666,
+   "fdp": 0.018205461638491547,
+   "far": 0.04552845528455285
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S2",
+   "seed": 70008,
+   "det_14": 0.9629629629629629,
+   "fdp": 0.01926040061633282,
+   "far": 0.016600265604249667
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S2",
+   "seed": 70009,
+   "det_14": 0.875,
+   "fdp": 0.02700348432055749,
+   "far": 0.028466483011937556
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S2",
+   "seed": 70010,
+   "det_14": 0.84375,
+   "fdp": 0.003278688524590164,
+   "far": 0.003770028275212064
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S2",
+   "seed": 70011,
+   "det_14": 0.6551724137931034,
+   "fdp": 0.003270645952575634,
+   "far": 0.007619047619047619
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S2",
+   "seed": 70012,
+   "det_14": 1.0,
+   "fdp": 0.011846001974333662,
+   "far": 0.012539184952978056
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S2",
+   "seed": 70015,
+   "det_14": 0.8695652173913043,
+   "fdp": 0.026252983293556086,
+   "far": 0.008390541571319604
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S2",
+   "seed": 70014,
+   "det_14": 0.75,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S2",
+   "seed": 70013,
+   "det_14": 1.0,
+   "fdp": 0.0008136696501220504,
+   "far": 0.0014245014245014246
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S2",
+   "seed": 70000,
+   "det_14": 0.7692307692307693,
+   "fdp": 0.05279265493496557,
+   "far": 0.04925053533190578
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S2",
+   "seed": 70001,
+   "det_14": 0.5714285714285714,
+   "fdp": 0.001303780964797914,
+   "far": 0.0012804097311139564
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S2",
+   "seed": 70003,
+   "det_14": 1.0,
+   "fdp": 0.05263157894736842,
+   "far": 0.03742751713231418
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S2",
+   "seed": 70002,
+   "det_14": 0.6875,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S2",
+   "seed": 70005,
+   "det_14": 0.7619047619047619,
+   "fdp": 0.013878180416345412,
+   "far": 0.025423728813559324
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S2",
+   "seed": 70004,
+   "det_14": 1.0,
+   "fdp": 0.019075568598679385,
+   "far": 0.02771855010660981
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S2",
+   "seed": 70006,
+   "det_14": 0.9473684210526315,
+   "fdp": 0.02193419740777667,
+   "far": 0.01455989410986102
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S2",
+   "seed": 70007,
+   "det_14": 0.9583333333333334,
+   "fdp": 0.006686930091185411,
+   "far": 0.01788617886178862
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S2",
+   "seed": 70008,
+   "det_14": 0.9259259259259259,
+   "fdp": 0.03125,
+   "far": 0.029216467463479414
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S2",
+   "seed": 70009,
+   "det_14": 0.875,
+   "fdp": 0.035153328347045626,
+   "far": 0.04315886134067952
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S2",
+   "seed": 70010,
+   "det_14": 0.75,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S2",
+   "seed": 70011,
+   "det_14": 0.6206896551724138,
+   "fdp": 0.005582137161084529,
+   "far": 0.013333333333333334
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S2",
+   "seed": 70012,
+   "det_14": 1.0,
+   "fdp": 0.009075907590759076,
+   "far": 0.011494252873563218
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S2",
+   "seed": 70013,
+   "det_14": 1.0,
+   "fdp": 0.0007980845969672786,
+   "far": 0.0014245014245014246
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S2",
+   "seed": 70015,
+   "det_14": 0.8695652173913043,
+   "fdp": 0.026652452025586353,
+   "far": 0.009534706331045004
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S2",
+   "seed": 70014,
+   "det_14": 0.75,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S2",
+   "seed": 70000,
+   "det_14": 0.8076923076923077,
+   "fdp": 0.05033881897386254,
+   "far": 0.037116345467523196
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S2",
+   "seed": 70001,
+   "det_14": 0.6571428571428571,
+   "fdp": 0.0014925373134328358,
+   "far": 0.0012804097311139564
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S2",
+   "seed": 70002,
+   "det_14": 0.625,
+   "fdp": 0.00303951367781155,
+   "far": 0.006726457399103139
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S2",
+   "seed": 70003,
+   "det_14": 1.0,
+   "fdp": 0.03644859813084112,
+   "far": 0.02055877701634159
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S2",
+   "seed": 70005,
+   "det_14": 0.6666666666666666,
+   "fdp": 0.004163197335553705,
+   "far": 0.007062146892655367
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S2",
+   "seed": 70004,
+   "det_14": 1.0,
+   "fdp": 0.015912897822445562,
+   "far": 0.02025586353944563
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S2",
+   "seed": 70006,
+   "det_14": 1.0,
+   "fdp": 0.007736943907156673,
+   "far": 0.005294506949040371
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S2",
+   "seed": 70007,
+   "det_14": 0.9166666666666666,
+   "fdp": 0.012675116744496331,
+   "far": 0.030894308943089432
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S2",
+   "seed": 70008,
+   "det_14": 0.8888888888888888,
+   "fdp": 0.016561514195583597,
+   "far": 0.013944223107569721
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S2",
+   "seed": 70009,
+   "det_14": 0.875,
+   "fdp": 0.026802218114602587,
+   "far": 0.02662993572084481
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S2",
+   "seed": 70010,
+   "det_14": 0.84375,
+   "fdp": 0.0016891891891891893,
+   "far": 0.001885014137606032
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S2",
+   "seed": 70011,
+   "det_14": 0.6551724137931034,
+   "fdp": 0.0025188916876574307,
+   "far": 0.005714285714285714
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S2",
+   "seed": 70012,
+   "det_14": 0.9375,
+   "fdp": 0.007322175732217573,
+   "far": 0.0073145245559038665
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S2",
+   "seed": 70013,
+   "det_14": 0.9375,
+   "fdp": 0.000856898029134533,
+   "far": 0.0014245014245014246
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S2",
+   "seed": 70014,
+   "det_14": 0.75,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S2",
+   "seed": 70015,
+   "det_14": 0.8695652173913043,
+   "fdp": 0.02122347066167291,
+   "far": 0.0064836003051106025
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S2",
+   "seed": 70000,
+   "det_14": 0.7692307692307693,
+   "fdp": 0.050683829444891394,
+   "far": 0.044967880085653104
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S2",
+   "seed": 70001,
+   "det_14": 0.5428571428571428,
+   "fdp": 0.001336898395721925,
+   "far": 0.0012804097311139564
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S2",
+   "seed": 70002,
+   "det_14": 0.6875,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S2",
+   "seed": 70003,
+   "det_14": 1.0,
+   "fdp": 0.050190114068441066,
+   "far": 0.03479177648919346
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S2",
+   "seed": 70005,
+   "det_14": 0.7619047619047619,
+   "fdp": 0.012155591572123177,
+   "far": 0.0211864406779661
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S2",
+   "seed": 70004,
+   "det_14": 1.0,
+   "fdp": 0.017371601208459216,
+   "far": 0.024520255863539446
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S2",
+   "seed": 70006,
+   "det_14": 0.9473684210526315,
+   "fdp": 0.02171664943123061,
+   "far": 0.013898080741230973
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S2",
+   "seed": 70007,
+   "det_14": 0.9583333333333334,
+   "fdp": 0.006321112515802781,
+   "far": 0.016260162601626018
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S2",
+   "seed": 70008,
+   "det_14": 0.9259259259259259,
+   "fdp": 0.02556610664718773,
+   "far": 0.023240371845949535
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S2",
+   "seed": 70009,
+   "det_14": 0.875,
+   "fdp": 0.028279654359780047,
+   "far": 0.03305785123966942
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S2",
+   "seed": 70010,
+   "det_14": 0.75,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S2",
+   "seed": 70011,
+   "det_14": 0.5862068965517241,
+   "fdp": 0.0049301561216105174,
+   "far": 0.011428571428571429
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S2",
+   "seed": 70012,
+   "det_14": 0.9375,
+   "fdp": 0.008658008658008658,
+   "far": 0.01044932079414838
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S2",
+   "seed": 70013,
+   "det_14": 0.9375,
+   "fdp": 0.0008417508417508417,
+   "far": 0.0014245014245014246
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S2",
+   "seed": 70014,
+   "det_14": 0.75,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S2",
+   "seed": 70015,
+   "det_14": 0.8695652173913043,
+   "fdp": 0.01569506726457399,
+   "far": 0.005339435545385202
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S8",
+   "seed": 71000,
+   "det_14": 0.68,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S8",
+   "seed": 71001,
+   "det_14": 1.0,
+   "fdp": 0.022123893805309734,
+   "far": 0.029013539651837523
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S8",
+   "seed": 71002,
+   "det_14": 0.95,
+   "fdp": 0.011641443538998836,
+   "far": 0.005402485143165856
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S8",
+   "seed": 71003,
+   "det_14": 0.64,
+   "fdp": 0.008324661810613945,
+   "far": 0.0128
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S8",
+   "seed": 71004,
+   "det_14": 0.8695652173913043,
+   "fdp": 0.024777006937561942,
+   "far": 0.027085590465872156
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S8",
+   "seed": 71005,
+   "det_14": 0.8,
+   "fdp": 0.013140604467805518,
+   "far": 0.003927729772191673
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S8",
+   "seed": 71007,
+   "det_14": 0.8888888888888888,
+   "fdp": 0.0030211480362537764,
+   "far": 0.002586206896551724
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S8",
+   "seed": 71006,
+   "det_14": 0.5454545454545454,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S8",
+   "seed": 71008,
+   "det_14": 0.8181818181818182,
+   "fdp": 0.004206098843322818,
+   "far": 0.002039775624681285
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S8",
+   "seed": 71010,
+   "det_14": 0.41379310344827586,
+   "fdp": 0.009625668449197862,
+   "far": 0.005214368482039398
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S8",
+   "seed": 71011,
+   "det_14": 0.9090909090909091,
+   "fdp": 0.0026455026455026454,
+   "far": 0.003896103896103896
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S8",
+   "seed": 71009,
+   "det_14": 0.8181818181818182,
+   "fdp": 0.0033821871476888386,
+   "far": 0.0012804097311139564
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S8",
+   "seed": 71012,
+   "det_14": 0.84,
+   "fdp": 0.00853658536585366,
+   "far": 0.004377736085053158
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S8",
+   "seed": 71013,
+   "det_14": 0.9473684210526315,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S8",
+   "seed": 71015,
+   "det_14": 0.875,
+   "fdp": 0.012903225806451613,
+   "far": 0.012605042016806723
+  },
+  {
+   "kind": "power",
+   "strategy": "M0_raw",
+   "scenario": "S8",
+   "seed": 71014,
+   "det_14": 0.6956521739130435,
+   "fdp": 0.01278772378516624,
+   "far": 0.012360939431396786
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S8",
+   "seed": 71000,
+   "det_14": 0.72,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S8",
+   "seed": 71001,
+   "det_14": 1.0,
+   "fdp": 0.021714285714285714,
+   "far": 0.0367504835589942
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S8",
+   "seed": 71002,
+   "det_14": 1.0,
+   "fdp": 0.011288805268109126,
+   "far": 0.006482982171799027
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S8",
+   "seed": 71003,
+   "det_14": 0.64,
+   "fdp": 0.010923535253227408,
+   "far": 0.0176
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S8",
+   "seed": 71004,
+   "det_14": 0.782608695652174,
+   "fdp": 0.020390824129141887,
+   "far": 0.02600216684723727
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S8",
+   "seed": 71005,
+   "det_14": 0.84,
+   "fdp": 0.0041279669762641896,
+   "far": 0.0015710919088766694
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S8",
+   "seed": 71006,
+   "det_14": 0.5909090909090909,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S8",
+   "seed": 71007,
+   "det_14": 0.8888888888888888,
+   "fdp": 0.003451251078515962,
+   "far": 0.0034482758620689655
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S8",
+   "seed": 71008,
+   "det_14": 0.7727272727272727,
+   "fdp": 0.0009082652134423251,
+   "far": 0.0005099439061703213
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S8",
+   "seed": 71009,
+   "det_14": 0.7272727272727273,
+   "fdp": 0.0027573529411764708,
+   "far": 0.0012804097311139564
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S8",
+   "seed": 71010,
+   "det_14": 0.4827586206896552,
+   "fdp": 0.00539568345323741,
+   "far": 0.0034762456546929316
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S8",
+   "seed": 71011,
+   "det_14": 0.9090909090909091,
+   "fdp": 0.002477291494632535,
+   "far": 0.003896103896103896
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S8",
+   "seed": 71012,
+   "det_14": 0.88,
+   "fdp": 0.011882998171846435,
+   "far": 0.008130081300813009
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S8",
+   "seed": 71013,
+   "det_14": 0.9473684210526315,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S8",
+   "seed": 71015,
+   "det_14": 0.8333333333333334,
+   "fdp": 0.00441306266548985,
+   "far": 0.005252100840336135
+  },
+  {
+   "kind": "power",
+   "strategy": "M1_longwin",
+   "scenario": "S8",
+   "seed": 71014,
+   "det_14": 0.6956521739130435,
+   "fdp": 0.024415055951169887,
+   "far": 0.029666254635352288
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S8",
+   "seed": 71000,
+   "det_14": 0.64,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S8",
+   "seed": 71001,
+   "det_14": 1.0,
+   "fdp": 0.019543973941368076,
+   "far": 0.02321083172147002
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S8",
+   "seed": 71003,
+   "det_14": 0.64,
+   "fdp": 0.0068415051311288486,
+   "far": 0.0096
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S8",
+   "seed": 71002,
+   "det_14": 0.95,
+   "fdp": 0.011194029850746268,
+   "far": 0.004862236628849271
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S8",
+   "seed": 71004,
+   "det_14": 0.8695652173913043,
+   "fdp": 0.018162393162393164,
+   "far": 0.018418201516793065
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S8",
+   "seed": 71005,
+   "det_14": 0.68,
+   "fdp": 0.014367816091954023,
+   "far": 0.003927729772191673
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S8",
+   "seed": 71007,
+   "det_14": 0.8888888888888888,
+   "fdp": 0.0031914893617021275,
+   "far": 0.002586206896551724
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S8",
+   "seed": 71006,
+   "det_14": 0.5454545454545454,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S8",
+   "seed": 71008,
+   "det_14": 0.7272727272727273,
+   "fdp": 0.0011135857461024498,
+   "far": 0.0005099439061703213
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S8",
+   "seed": 71009,
+   "det_14": 0.7727272727272727,
+   "fdp": 0.0025673940949935813,
+   "far": 0.0008536064874093043
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S8",
+   "seed": 71010,
+   "det_14": 0.41379310344827586,
+   "fdp": 0.009070294784580499,
+   "far": 0.004634994206257242
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S8",
+   "seed": 71011,
+   "det_14": 0.8636363636363636,
+   "fdp": 0.0009389671361502347,
+   "far": 0.0012987012987012987
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S8",
+   "seed": 71012,
+   "det_14": 0.8,
+   "fdp": 0.005249343832020997,
+   "far": 0.0025015634771732333
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S8",
+   "seed": 71013,
+   "det_14": 0.8947368421052632,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S8",
+   "seed": 71014,
+   "det_14": 0.6956521739130435,
+   "fdp": 0.008368200836820083,
+   "far": 0.007416563658838072
+  },
+  {
+   "kind": "power",
+   "strategy": "M2_floor",
+   "scenario": "S8",
+   "seed": 71015,
+   "det_14": 0.875,
+   "fdp": 0.01048951048951049,
+   "far": 0.009453781512605041
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S8",
+   "seed": 71000,
+   "det_14": 0.64,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S8",
+   "seed": 71002,
+   "det_14": 0.9,
+   "fdp": 0.005905511811023622,
+   "far": 0.0032414910858995136
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S8",
+   "seed": 71001,
+   "det_14": 1.0,
+   "fdp": 0.018050541516245487,
+   "far": 0.029013539651837523
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S8",
+   "seed": 71003,
+   "det_14": 0.64,
+   "fdp": 0.008394543546694649,
+   "far": 0.0128
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S8",
+   "seed": 71004,
+   "det_14": 0.782608695652174,
+   "fdp": 0.011009174311926606,
+   "far": 0.013001083423618635
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S8",
+   "seed": 71005,
+   "det_14": 0.76,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S8",
+   "seed": 71006,
+   "det_14": 0.5454545454545454,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S8",
+   "seed": 71007,
+   "det_14": 0.8888888888888888,
+   "fdp": 0.002705139765554554,
+   "far": 0.002586206896551724
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S8",
+   "seed": 71008,
+   "det_14": 0.6818181818181818,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S8",
+   "seed": 71009,
+   "det_14": 0.7272727272727273,
+   "fdp": 0.0019782393669634025,
+   "far": 0.0008536064874093043
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S8",
+   "seed": 71010,
+   "det_14": 0.41379310344827586,
+   "fdp": 0.005703422053231939,
+   "far": 0.0034762456546929316
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S8",
+   "seed": 71011,
+   "det_14": 0.9090909090909091,
+   "fdp": 0.0017497812773403325,
+   "far": 0.0025974025974025974
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S8",
+   "seed": 71012,
+   "det_14": 0.84,
+   "fdp": 0.010679611650485437,
+   "far": 0.0068792995622263915
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S8",
+   "seed": 71013,
+   "det_14": 0.8947368421052632,
+   "fdp": 0.0,
+   "far": 0.0
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S8",
+   "seed": 71014,
+   "det_14": 0.6956521739130435,
+   "fdp": 0.019758507135016465,
+   "far": 0.022249690976514216
+  },
+  {
+   "kind": "power",
+   "strategy": "M3_both",
+   "scenario": "S8",
+   "seed": 71015,
+   "det_14": 0.7916666666666666,
+   "fdp": 0.0009345794392523365,
+   "far": 0.0010504201680672268
+  }
+ ]
+}

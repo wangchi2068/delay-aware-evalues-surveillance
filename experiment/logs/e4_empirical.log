@@ -1,0 +1,32 @@
+[rki] SB-DEVA-R v2: 8.5s
+[rki] SB-DEVA-R legacy: 8.5s
+[rki] SB-DEVA-P v2: 7.7s
+[rki] Seq-DEVA-R v2: 0.2s
+[rki] v2 (pi=1): 8.0s
+[rki] v2 (same-lag): 7.9s
+[rki] v2 (unclipped increments): 7.8s
+[rki] v2 (C_max=5000): 7.0s
+[rki] v2 (legacy band): 8.0s
+[rki] v2 (no closed-day skip): 9.3s
+[rki] v2 (lag-only delay): 8.0s
+[rki] v2 (14-day closure window): 7.7s
+[rki] band frontier q_U=0.75: done
+[rki] band frontier q_U=0.8: done
+[rki] band frontier q_U=0.85: done
+[rki] band frontier q_U=0.9: done
+[rki] band frontier q_U=0.95: done
+[influenza] SB-DEVA-R v2: 3.0s
+[influenza] SB-DEVA-R legacy: 2.4s
+[influenza] SB-DEVA-P v2: 2.9s
+[influenza] Seq-DEVA-R v2: 0.0s
+[influenza] v2 (pi=1): 3.0s
+[influenza] v2 (same-lag): 2.9s
+[influenza] v2 (unclipped increments): 3.0s
+[influenza] v2 (C_max=5000): 2.6s
+[influenza] v2 (legacy band): 3.0s
+[influenza] band frontier q_U=0.75: done
+[influenza] band frontier q_U=0.8: done
+[influenza] band frontier q_U=0.85: done
+[influenza] band frontier q_U=0.9: done
+[influenza] band frontier q_U=0.95: done
+E4_DONE

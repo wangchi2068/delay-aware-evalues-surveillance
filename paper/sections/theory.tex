@@ -1,0 +1,247 @@
+\section{Theory and Scope of the Guarantees}\label{sec:theory}
+
+\subsection{Conditional arrival law under reference-date frailty}\label{sec:thinning}
+
+Consider one jurisdiction $i$ and drop index $i$ for readability. Let $N_u$ be the mature count for reference date $u$,
+generated hierarchically by a latent reference-date frailty $G_u\sim\mathrm{Gamma}(r_1,r_1)$ and
+$N_u\mid G_u\sim\mathrm{Poisson}(\mu_{0,u}G_u)$, so marginally $N_u\sim\mathrm{NB}(\mu_{0,u},r_1)$. Suppose each case
+is reported independently with multinomial lag probabilities $(p_0,p_1,\dots)$ ($\pi_d=\sum_{j=0}^d p_j$).
+
+\begin{lemma}[Conditional arrival law]\label{lem:refdate}
+Let $Y_u(s-1)$ be the count for reference date $u$ observed by reporting time $s-1$, and let $\Delta Y_u(s)$ be the
+newly arrived notifications at reporting time $s$ ($d=s-u$, prior completeness $\pi_{d-1}$, increment $p_d$).
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=2pt]
+\item Under independent reference-date frailties $G_u$, conditional on $\mathcal{F}_{s-1}$ the remaining count
+$U_u(s-1)=N_u-Y_u(s-1)$ satisfies $\Delta Y_u(s)\mid\mathcal{F}_{s-1}\sim\mathrm{NB}(m_d,r_d)$ independently across
+lags $d=0,\dots,d_{\max}$. The parameters are
+$r_d=r_1+Y_{s-d}(s-1)$ and $m_d=\frac{r_1+Y_{s-d}(s-1)}{r_1+\mu_{0,s-d}\pi_{d-1}}\,\mu_{0,s-d}p_d$, with $r_0=r_1$ and
+$m_0=\mu_{0,s}p_0$.
+\item Consequently $\Delta X(s)\mid\mathcal{F}_{s-1}$ is the convolution $\bigstar_{d=0}^{d_{\max}}\mathrm{NB}(m_d,r_d)$,
+with conditional expectation $\mu_{\mathrm{cond}}(s)=\sum_{d=0}^{d_{\max}}m_d$ and variance $\sum_{d=0}^{d_{\max}}(m_d+m_d^2/r_d)$.
+\item If instead a single shared reporting-time frailty $G_s\sim\mathrm{Gamma}(r_1,r_1)$ acts multiplicatively on
+$\Delta X(s)$, then $\Delta X(s)\mid\mathcal{F}_{s-1}\sim\mathrm{NB}(\sum_{d=0}^{d_{\max}}p_d\mu_{0,s-d},r_1)$ exactly.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Gamma--Poisson conjugacy yields $G_u\mid Y_u(s-1)\sim\mathrm{Gamma}(r_1+Y_u(s-1),\,r_1+\mu_{0,u}\pi_{d-1})$. Because
+independent multinomial thinning splits $N_u$ into independent Poisson pieces conditional on $G_u$, integrating $G_u$
+gives $\Delta Y_u(s)\mid Y_u(s-1)\sim\mathrm{NB}(m_d,r_d)$ independently over $u=s-d$. Part (b) sums independent lags,
+and (c) integrates $G_s$ in the reporting-time Poisson mixture.
+\end{proof}
+
+\begin{remark}[Baseline-error buffer of the working shape]\label{rem:buffer}
+For an estimator $\hat\mu_0$ with relative dispersion $\sigma^2=\operatorname{Var}(\mu_0/\hat\mu_0)$ around mean 1,
+mixing $\mathrm{NB}(m,\tilde r)$ over $\mu_0/\hat\mu_0$ yields marginal overdispersion $1/\tilde r+\sigma^2(1+1/\tilde r)$.
+Using the smaller single-day shape $\hat r_1$ (rather than variance-matched lag convolutions $\tilde r=\hat r_{\mathrm{eff}}$)
+covers dispersion up to $\sigma^2\le(1-\kappa)/(\hat r_1+\kappa)$ where $\kappa=\hat r_1/\hat r_{\mathrm{eff}}$. However,
+this is a second-moment identity and does not guarantee pointwise conditional expectation $\mathbb{E}[e\mid\mathcal{F}_{s-1}]\le1$.
+\end{remark}
+
+\subsection{Finite-memory per-time FDR under working-model validity (Arm C)}\label{sec:finite-memory}
+
+Define the local quiet-jurisdiction null set at open reporting step $s$ over memory $L\ge 1$: jurisdiction $i\in\mathcal{H}^{(L)}_{0,s}$
+if at each of the last $L$ open steps $u\in\{u_1,\dots,u_L=s\}$ (skipping closed days):
+\begin{enumerate}[label=(H\arabic*),leftmargin=2.4em,itemsep=2pt]
+\item $\mathbb{E}[e_i(u)\mid\mathcal{F}_{u-1}]\le 1$; and
+\item $\mathbb{E}\bigl[T_{K,\alpha}\bigl(b_i(u)A_i(u-1)e_i(u)\bigr)\mid\mathcal{F}_{u-1}\bigr]\le A_i(u-1)$.
+\end{enumerate}
+
+\begin{proposition}[Finite-memory per-time FDR for bounded-memory SB-DEVA-R]\label{prop:finite}
+Fix an open reporting time $s$ and window $L\ge 1$, with $\Lambda\subset[0,1)$ and cap $C_{\max}\ge 1$. Under
+(H1)--(H2) at every open step $u_1,\dots,u_L$, let $\varepsilon(L)=(C_{\max}-1)\,\frac{1}{|\Lambda|}\sum_{\lambda\in\Lambda}\lambda^L$.
+Then, for every $j\in\mathcal{H}^{(L)}_{0,s}$:
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=2pt]
+\item $\mathbb{E}[A_j(s-1)]\le 1+\varepsilon(L)$;
+\item $\mathbb{E}[T_{K,\alpha}(\tilde E_j(s))]\le 1+\varepsilon(L)$ for $\tilde E_j(s)=b_j(s)A_j(s-1)e_j(s)$;
+\item Applying e-BH at level $\alpha$ to $\{\tilde E_i(s)\}_{i=1}^K$ yields under arbitrary cross-jurisdiction dependence
+\begin{equation}
+\mathrm{FDR}^{(L)}_s:=\mathbb{E}\!\left[\frac{|R_s\cap\mathcal{H}^{(L)}_{0,s}|}{|R_s|\vee 1}\right]\le\alpha\bigl(1+\varepsilon(L)\bigr)\frac{|\mathcal{H}^{(L)}_{0,s}|}{K}.
+\label{eq:finite-fdr}
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+At $u_1$, $E_j^{(\lambda)}(u_1-1)\wedge C_{\max}\le C_{\max}$, so (H1) and the tower property give
+$\mathbb{E}[E_j^{(\lambda)}(u_1)]\le (1-\lambda)+\lambda C_{\max}=1+\lambda(C_{\max}-1)$. By induction over
+open steps $u_1,\dots,u_{L-1}$ (closed steps leave states invariant),
+$\mathbb{E}[E_j^{(\lambda)}(u_{L-1})]\le 1+\lambda^{L-1}(C_{\max}-1)$; taking $\lambda$ averages in $A_j(s-1)$ gives (a).
+Part (b) follows by (H2) conditioning on $\mathcal{F}_{s-1}$ and taking expectations. Part (c) follows from the
+e-BH self-consistency inequality $|R_s\cap\mathcal{H}^{(L)}_{0,s}|/(|R_s|\vee 1)\le\frac{\alpha}{K}\sum_{j\in\mathcal{H}^{(L)}_{0,s}}T_{K,\alpha}(\tilde E_j(s))$ \cite[Proposition~2]{wang2022false} combined with (b).
+\end{proof}
+
+\begin{remark}[Scope and working-model gap]\label{rem:scope}
+Proposition~\ref{prop:finite} guarantees the per-time marginal FDR bound~\eqref{eq:finite-fdr} only under (H1)--(H2); it provides no Ville-type,
+average-run-length, or optional-stopping guarantee \cite{dandapanthula2025multiple}. Crucially, (H1)--(H2) hold exactly
+only under known reporting-time frailty (Lemma~\ref{lem:refdate}(c)). Under the paper's own reference-date generative
+model with estimated nuisances, check C11 (Appendix~\ref{app:checks}) shows that the primary kernel violates (H1) on
+40\%--89\% of worst-case $r^{-1/2}$ frailty draws. On realised null stream-days
+(Table~\ref{tab:realised_phi}), (H1) fails on 7.2\%, 8.0\% and 14.5\% of stream-days and (H2) on 2.9\%, 5.8\% and
+14.8\% at $r=2$, 5 and 20. Nominal level control of SB-DEVA-R in practice is therefore established empirically by the
+simulation grid (Section~\ref{sec:sim-bounds}), not implied by Proposition~\ref{prop:finite} alone.
+\end{remark}
+
+\subsection{Single-cycle bounds without reset}\label{sec:eop}
+
+Let $N_{\mathrm{open}}(s)=\sum_{u=1}^s(1-C_u)$ count open reporting days, and consider the undiscounted, unboosted
+recursion $M_i(s)=M_i(s-1)$ on closed days and $M_i(s)=(1+M_i(s-1))e_i(s)$ on open days without any reset. This
+covers one cycle of Arm A up to its first alarm and the e-d-BH procedure of \cite{dandapanthula2025multiple}; the
+deployed Arms A and B reset after an alarm and are treated in Section~\ref{sec:renewal}.
+
+\begin{proposition}[Open-step counting, ARL, and single-stopping FDP]\label{prop:eop}
+Suppose (H1) holds on every open day up to stopping time $\tau$ with $\mathbb{E}[N_{\mathrm{open}}(\tau)]<\infty$.
+Then $Z_i(s):=M_i(s)-N_{\mathrm{open}}(s)$ is a supermartingale with $Z_i(0)=0$, and
+$\mathbb{E}_{P_0}[M_i(\tau)]\le\mathbb{E}_{P_0}[N_{\mathrm{open}}(\tau)]$. Two consequences hold under arbitrary
+cross-jurisdiction dependence.
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=2pt]
+\item \emph{(Arm A, threshold rule)} Flagging when $M_i(s)\ge K/\beta$ guarantees expected null alarms at $\tau$
+satisfying\par\noindent
+$\mathbb{E}[\sum_{i\in\mathcal{H}_0}\mathbb{1}\{M_i(\tau)\ge K/\beta\}]\le \beta|\mathcal{H}_0|K^{-1}\mathbb{E}[N_{\mathrm{open}}(\tau)]$.
+The single-stream open-step null ARL is at least $K/\beta$ and the panel open-step null ARL at least
+$K/(\beta|\mathcal{H}_0|)\ge 1/\beta$; division by $1-p_C$ converts open steps to calendar time (roughly $1.36\times$
+on RKI).
+\item \emph{(Single-stopping e-d-BH)} Running e-BH once at stopping time $\tau$ at level $\beta$ on $\{M_i(\tau)\}_{i=1}^K$
+gives\par\noindent
+$\mathbb{E}[\mathrm{FDP}_\tau]\le\beta|\mathcal{H}_0|K^{-1}\mathbb{E}[N_{\mathrm{open}}(\tau)]$, which
+is vacuous whenever $\mathbb{E}[N_{\mathrm{open}}(\tau)]\ge K/(\beta|\mathcal{H}_0|)$ (e.g.\ exceeding 1 at $K=50,|\mathcal{H}_0|=40,\mathbb{E}[N_{\mathrm{open}}]=310$ for $\beta\ge 0.005$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Closed days leave $Z_i$ unchanged; on open days (H1) gives
+$\mathbb{E}[Z_i(u)\mid\mathcal{F}_{u-1}]=(1+M_i(u-1))\mathbb{E}[e_i(u)\mid\mathcal{F}_{u-1}]-N_{\mathrm{open}}(u-1)-1\le Z_i(u-1)$.
+Optional stopping at $\tau\wedge n$ and Fatou's lemma ($M_i\ge 0$) yield $\mathbb{E}[M_i(\tau)]\le\mathbb{E}[N_{\mathrm{open}}(\tau)]$.
+Markov's inequality proves (a), and e-BH self-consistency $\mathrm{FDP}_\tau\le\frac{\beta}{K}\sum_{i\in\mathcal{H}_0}M_i(\tau)$
+proves (b). No alarm-count bound with the $1/K$ factor transfers to e-BH (which can reject at threshold $K/(\beta k)$),
+and the single-stopping bound does not transfer to repeated per-day decisions with resetting; the renewal argument
+below does.
+\end{proof}
+
+\subsection{A renewal ledger for back-ends with reset}\label{sec:renewal}
+
+The following results cover the deployed Arms A and B, which reset a stream to $M_i=0$ after each alarm or
+rejection. Index the open reporting steps by $s=1,\dots,n$; closed steps leave every state unchanged, and because the
+closed-day indicator is $\mathcal{F}_{s-1}$-measurable this indexing loses nothing. Let $\mathcal{G}=(\mathcal{G}_s)$
+be any filtration with $\mathcal{F}_s\subseteq\mathcal{G}_s$ to which the step e-values $e_i(s)\ge 0$ are adapted, and
+write $c_i(s)=\mathbb{E}[e_i(s)\mid\mathcal{G}_{s-1}]$. Let $\mathcal{H}_0\subseteq\{1,\dots,K\}$ be the streams that
+are null over the whole evaluation window. Restarted e-d-BH at level $\beta$ evolves as
+\begin{gather}
+M_i(s)=\bigl(1+S_i(s-1)\bigr)e_i(s),\qquad R_s=\mathrm{eBH}_\beta\bigl(\{M_j(s)\}_{j=1}^K\bigr),\nonumber\\
+D_i(s)=M_i(s)\mathbf{1}\{i\in R_s\},\qquad S_i(s)=M_i(s)\mathbf{1}\{i\notin R_s\},
+\label{eq:rc-recursion}
+\end{gather}
+with $S_i(0)=0$, so that $D_i(s)$ is the evidence removed by a reset and $S_i(s)$ the state carried forward. The
+drift excess of stream $i$ over $n$ open steps, written $\Delta_i(n)$ and unrelated to the arrival increment
+$\Delta X_i(s)$, is
+\begin{equation}
+\Delta_i(n)=\sum_{s=1}^{n}\mathbb{E}\Bigl[\bigl(1+S_i(s-1)\bigr)\bigl(c_i(s)-1\bigr)\Bigr].
+\label{eq:drift-excess}
+\end{equation}
+Condition (H1) at every step gives $\Delta_i(n)\le 0$ in Equation~\eqref{eq:drift-excess}. The weaker
+panel-averaged drift condition $(\overline{\mathrm{H}1})$ requires only that the excess summed over null streams be
+non-positive:
+\[
+\sum_{i\in\mathcal{H}_0}\Delta_i(n)\le 0 .
+\]
+Individual stream-days may then have $c_i(s)>1$ provided the excess, weighted by the carried state, is offset
+elsewhere.
+
+\begin{lemma}[Ledger identity]\label{lem:ledger}
+For every stream $i$ and every $n$, the recursion~\eqref{eq:rc-recursion} satisfies, pathwise,
+$S_i(n)+\sum_{s\le n}D_i(s)-n=\sum_{s\le n}\bigl(1+S_i(s-1)\bigr)\bigl(e_i(s)-1\bigr)$, and in expectation
+$\mathbb{E}[S_i(n)]+\sum_{s\le n}\mathbb{E}[D_i(s)]=n+\Delta_i(n)$.
+\end{lemma}
+
+\begin{proof}
+By construction $S_i(s)+D_i(s)=M_i(s)=(1+S_i(s-1))e_i(s)$. Subtracting $1+S_i(s-1)$ and summing over $s$
+telescopes the left-hand side because $S_i(0)=0$. The state $S_i(s-1)$ is a function of $\mathcal{G}_{s-1}$, so
+conditioning each summand on $\mathcal{G}_{s-1}$ replaces $e_i(s)$ by $c_i(s)$; taking expectations gives the second
+identity, which holds in $[0,\infty]$ because every term on the left is nonnegative.
+\end{proof}
+
+\begin{proposition}[Time-averaged FDR of restarted e-d-BH]\label{prop:renewal}
+For every $n$ and under arbitrary dependence across streams, the time-averaged open-day FDR satisfies
+\begin{equation}
+\frac1n\sum_{s=1}^{n}\mathbb{E}\!\left[\frac{|R_s\cap\mathcal{H}_0|}{|R_s|\vee1}\right]
+\le\frac{\beta}{K}\sum_{i\in\mathcal{H}_0}\Bigl(1+\frac{\Delta_i(n)}{n}\Bigr)
+-\frac{\beta}{Kn}\sum_{i\in\mathcal{H}_0}\mathbb{E}\bigl[S_i(n)\bigr].
+\label{eq:renewal-fdr}
+\end{equation}
+In particular, under $(\overline{\mathrm{H}1})$ the time-averaged open-day $\mathrm{FDR}_s$ is at most
+$\beta|\mathcal{H}_0|/K$, and the choice $\beta=\alpha$ makes this bound equal to the target $\alpha K_0/K$.
+\end{proposition}
+
+\begin{proof}
+If $i\in R_s$, e-BH self-consistency gives $M_i(s)\ge K/(\beta|R_s|)$, hence
+$\mathbf{1}\{i\in R_s\}/(|R_s|\vee1)\le(\beta/K)D_i(s)$. Summing over $i\in\mathcal{H}_0$ and $s\le n$, taking
+expectations and applying Lemma~\ref{lem:ledger} gives Equation~\eqref{eq:renewal-fdr}.
+\end{proof}
+
+\begin{lemma}[Bounded carryover]\label{lem:carryover}
+Every state carried forward by restarted e-d-BH satisfies $S_i(s)<K/\beta$. Consequently, if stream $i$ is null on
+the open steps $(a,b]$, the evidence it carries into that period contributes less than one unit to
+$\sum_{s\in(a,b]}\mathbb{E}[\mathbf{1}\{i\in R_s\}/(|R_s|\vee1)]$, irrespective of the length $b-a$.
+\end{lemma}
+
+\begin{proof}
+If $M_i(s)\ge K/\beta$ and $j$ is its rank, then $M_{(j)}(s)\ge K/\beta\ge K/(\beta j)$, so e-BH rejects $i$ and
+$S_i(s)=0$. Applying Lemma~\ref{lem:ledger} on $(a,b]$ gives
+$\sum_{s\in(a,b]}\mathbb{E}[D_i(s)]\le\mathbb{E}[S_i(a)]+(b-a)+\Delta_i(a,b)$, where $\Delta_i(a,b)$ is the
+drift excess accumulated over $(a,b]$ and $(\beta/K)\mathbb{E}[S_i(a)]<1$, and the self-consistency step of Proposition~\ref{prop:renewal} converts removed
+evidence into false-discovery units.
+\end{proof}
+
+Without reset, a discounted and capped state can enter a quiet period at the cap $C_{\max}$; the term
+$\varepsilon(L)=(C_{\max}-1)|\Lambda|^{-1}\sum_\lambda\lambda^L$ of Proposition~\ref{prop:finite} is the corresponding
+carryover, which decays with the number of quiet steps. Lemma~\ref{lem:carryover} bounds the same term uniformly in
+$L$ for the reset rule.
+
+The expectations $c_i(s)$ can be infinite. For the robust e-value~\eqref{eq:erob}, the likelihood ratio grows
+geometrically in the count when the working shape exceeds the true shape, faster than the true negative-binomial tail
+decays, so $\Delta_i(n)$ need not be finite and $(\overline{\mathrm{H}1})$ cannot be checked numerically. Capping
+removes this obstacle without changing the procedure.
+
+\begin{proposition}[Capped ledger]\label{prop:capped}
+Let $\kappa_i(s)=K/\{\beta(1+S_i(s-1))\}$, which is $\mathcal{G}_{s-1}$-measurable, and
+$\tilde e_i(s)=\min\{e_i(s),\kappa_i(s)\}$. (a) Running restarted e-d-BH on $\tilde e$ instead of $e$ produces the
+same rejection sets and states on every path. (b) Equation~\eqref{eq:renewal-fdr} holds with $\Delta_i(n)$ replaced by
+the finite capped excess $\tilde\Delta_i(n)=\sum_{s\le n}\mathbb{E}[(1+S_i(s-1))(\tilde c_i(s)-1)]\le\Delta_i(n)$,
+where $\tilde c_i(s)=\mathbb{E}[\tilde e_i(s)\mid\mathcal{G}_{s-1}]\le\kappa_i(s)$.
+\end{proposition}
+
+\begin{proof}
+(a) The capped statistic is $(1+S_i(s-1))\tilde e_i(s)=\min\{M_i(s),K/\beta\}$. Every value at or above $K/\beta$
+is rejected by e-BH (proof of Lemma~\ref{lem:carryover}). Truncating such values to $K/\beta$ keeps them above every
+threshold $K/(\beta k)$, and values below $K/\beta$ are unchanged. Hence $R_s$ is unchanged, rejected states are reset
+in both runs, and the carried states coincide. (b) Apply Lemma~\ref{lem:ledger} and Proposition~\ref{prop:renewal} to
+the capped run, in which a rejected stream still satisfies $\min\{M_i(s),K/\beta\}\ge K/(\beta|R_s|)$.
+\end{proof}
+
+\begin{proposition}[Alarm counts with reset]\label{prop:resetcount}
+Let a stream alarm when $M_i(s)\ge c$ and reset after each alarm (Arm A). The number $N_i(n)$ of alarms of stream $i$ in
+$n$ open steps satisfies $\mathbb{E}[N_i(n)]\le(n+\Delta_i(n))/c$. With $c=K n_{\mathrm{yr}}/B$ and
+$(\overline{\mathrm{H}1})$, the expected number of null alarms on the panel per $n_{\mathrm{yr}}$ open steps is at most
+$B|\mathcal{H}_0|/K\le B$. A rule that rejects only when both $i\in R_s$ and $M_i(s)\ge c$ (DC-e-d-BH) satisfies this
+bound and Proposition~\ref{prop:renewal} simultaneously.
+\end{proposition}
+
+\begin{proof}
+Each alarm removes evidence $D_i(s)\ge c$, so $c\,\mathbb{E}[N_i(n)]\le\sum_s\mathbb{E}[D_i(s)]\le n+\Delta_i(n)$ by
+Lemma~\ref{lem:ledger}, which holds for any reset rule whose decisions are $\mathcal{G}_s$-measurable. For the
+intersection rule, a rejected stream satisfies both $M_i(s)\ge c$ and $M_i(s)\ge K/(\beta|R_s|)$.
+\end{proof}
+
+\begin{remark}[Scope of the renewal bounds]\label{rem:renewal-scope}
+Proposition~\ref{prop:renewal} controls an expectation averaged over open steps, which is the quantity estimated by
+the time-averaged $\mathrm{FDR}_s$ of the simulation tables; it does not bound the FDR of an individual day. The
+condition $(\overline{\mathrm{H}1})$ is a property of the front-end and the data-generating process and is audited
+empirically in Section~\ref{sec:sim-bounds}; the capped form of Proposition~\ref{prop:capped} is the version that can
+be computed. The bound is typically conservative, because a rejection removes the whole statistic $M_i(s)$, which often
+exceeds $K/(\beta|R_s|)$ by a wide margin, while contributing only $1/|R_s|$ to the false discovery proportion. The
+alarm-count bound replaces the no-reset statement of Proposition~\ref{prop:eop}(a) for the implemented Arm A, in the
+spirit of the renewal arguments used for Shiryaev--Roberts procedures \cite{pollak2009optimality}. The single-stopping
+bound of \cite{dandapanthula2025multiple} divides by the expected patience and loosens with the horizon, whereas the
+ledger bound is an average per step that does not grow with $n$. To our knowledge, time-averaged FDR and alarm-count
+bounds for e-d-BH or Shiryaev--Roberts e-detectors that reset after each rejection have not been stated before.
+\end{remark}

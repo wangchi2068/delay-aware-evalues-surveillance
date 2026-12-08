@@ -1,0 +1,33 @@
+\begin{table}[!tbp]
+\centering
+\caption{Audit of 19 public RESPINOW-Data reporting triangles and 5 external surveillance platforms against prospective evaluation criteria ($K\ge 20$, lag-0 completeness $\le 35\%$, and $N_c\ge 20$ temporal wave clusters). The 13 RESPINOW rows below are the representative subset carried in this table; the RKI reference panel is listed for comparison. The per-triangle audit record for every listed row is in \texttt{dataset\_landscape\_v2.json}; the aggregate count covers all audited triangles. $N_{\mathrm{eff}}$ is the Kish effective number of \emph{temporal clusters}, not of streams, so it can exceed $K$ when clusters are balanced. No listed triangle satisfies all three criteria.}
+\label{tab:dataset_landscape}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lccccccc>{\raggedright\arraybackslash}p{3.6cm}}
+\toprule
+Source & Freq. & $K$ & $T$ & lag-0 & Events & $N_c$ & $N_{\mathrm{eff}}$ & Audit / limitation \\
+\midrule
+RESPINOW AGI-ARE & weekly & 5 & 84 & 93.9\% & 14 & 3 & 3.0 & K$<$20, lag0$>$0.35, Nc$<$20 \\
+RESPINOW AGI-abs-ARE & weekly & 5 & 169 & 95.5\% & 27 & 7 & 6.0 & K$<$20, lag0$>$0.35, Nc$<$20 \\
+RESPINOW CVN-Influenza & weekly & 1 & 185 & 1.3\% & 4 & 4 & 4.0 & K=1 (national only) \\
+RESPINOW CVN-Pneumococcal & weekly & 1 & 185 & 33.0\% & 5 & 5 & 5.0 & K=1 (national only) \\
+RESPINOW CVN-RSV & weekly & 1 & 185 & 5.2\% & 4 & 4 & 4.0 & K=1 (national only) \\
+RESPINOW NRZ-Influenza (tests) & weekly & 11 & 177 & 15.9\% & 63 & 8 & 5.8 & K$<$20, Nc$<$20 \\
+RESPINOW NRZ-RSV (tests) & weekly & 10 & 177 & 37.2\% & 61 & 9 & 6.0 & K$<$20, lag0$>$0.35, Nc$<$20 \\
+RESPINOW ICOSARI-SARI & weekly & 6 & 205 & 76.1\% & 26 & 8 & 6.3 & K$<$20, lag0$>$0.35, Nc$<$20 \\
+RESPINOW SARI-COVID19 & weekly & 2 & 113 & 50.4\% & 6 & 5 & 4.5 & K$<$20, lag0$>$0.35, Nc$<$20 \\
+RESPINOW SurvStat-COVID19 & weekly & 6 & 67 & 54.9\% & 8 & 3 & 2.5 & K$<$20, lag0$>$0.35, Nc$<$20 \\
+RESPINOW SurvStat-Influenza & weekly & 6 & 220 & 49.0\% & 31 & 6 & 5.3 & K$<$20, lag0$>$0.35, Nc$<$20 (note: 12 regions in Hub) \\
+RESPINOW SurvStat-Pneumococcal & weekly & 5 & 220 & 43.5\% & 28 & 11 & 7.5 & K$<$20, lag0$>$0.35, Nc$<$20 \\
+RESPINOW SurvStat-RSV & weekly & 6 & 87 & 52.9\% & 17 & 3 & 2.7 & K$<$20, lag0$>$0.35, Nc$<$20 \\
+RKI COVID-19 state x age (ref, contaminated) & daily & 45 & 1355 & 27.1\% & 340 & 16 & 8.8 & Same CSV (contaminated); Nc=16 $<$ 20 \\
+\midrule
+Brazil InfoDengue API (alertcity) & HTTP 200 (public) & -- & -- & -- & -- & -- & -- & Returns aggregated weekly casos and model-smoothed casos\_est; no (onset\_week, report\_week) matrix. \\
+lsbastos/Delay \& covid19br/nowcaster & GitHub public & -- & -- & -- & -- & -- & -- & Single-jurisdiction examples only (Rio dengue .RData, PR SARI CSV; K=1). \\
+CMU Delphi Epidata (fluview/flusurv) & HTTP 401 Unauthorized & -- & -- & -- & -- & -- & -- & Requires authenticated API credentials for historical issues queries. \\
+US CDC nowcastNHSN / Nowcasting\_scale\_up & GitHub public & -- & -- & -- & -- & -- & -- & Repository contains test fixtures/vignette .rds slices, not full multi-state historical triangle CSVs. \\
+Brazil OpenDATASUS SRAG raw line-lists & Read timeout / multi-GB & -- & -- & -- & -- & -- & -- & Requires aggregating multi-gigabyte individual case line-lists (DT\_SIN\_PRI, DT\_DIGITA). \\
+\bottomrule
+\end{tabular}
+\end{table}

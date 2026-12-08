@@ -1,0 +1,98 @@
+{
+  "dev": {
+    "n_cells": 823,
+    "median_r1_v2": 14.594658500612676,
+    "share_r1_at_lower_clip": 0.014580801944106925,
+    "median_r_legacy_kernel": 40.54440360646399,
+    "median_ratio_legacy_over_v2_shape": 2.9202825259529335,
+    "median_obs_over_pred_v2": 1.5629584381432697,
+    "median_obs_over_pred_legacy": 1.741459255825608,
+    "mean_dx": 42.82503037667072,
+    "mean_pred_v2": 26.602500532562715,
+    "share_v2_e_above_1": 0.5236938031591738,
+    "share_cells_alarm_v2": 0.4289185905224787,
+    "share_cells_alarm_legacy": 0.5504252733900364,
+    "median_log10_e_v2": 0.047952967565230514,
+    "v2_e_by_r1_bin": {
+      "1.5-2.0001": {
+        "cells": 12,
+        "median_log10_e": 0.28251711964766835
+      },
+      "2.0001-5": {
+        "cells": 127,
+        "median_log10_e": -0.05554129299949142
+      },
+      "5-20": {
+        "cells": 362,
+        "median_log10_e": -0.15757042326196138
+      },
+      "20-251": {
+        "cells": 322,
+        "median_log10_e": 0.39052916172181806
+      }
+    }
+  },
+  "heldout": {
+    "n_cells": 510,
+    "median_r1_v2": 7.788782846038803,
+    "share_r1_at_lower_clip": 0.1,
+    "median_r_legacy_kernel": 19.05951180745615,
+    "median_ratio_legacy_over_v2_shape": 2.2646300483384536,
+    "median_obs_over_pred_v2": 1.289462783844571,
+    "median_obs_over_pred_legacy": 1.5406967123450768,
+    "mean_dx": 34.409803921568624,
+    "mean_pred_v2": 21.996505824213568,
+    "share_v2_e_above_1": 0.3941176470588235,
+    "share_cells_alarm_v2": 0.16470588235294117,
+    "share_cells_alarm_legacy": 0.30980392156862746,
+    "median_log10_e_v2": -0.17258909926418559,
+    "v2_e_by_r1_bin": {
+      "1.5-2.0001": {
+        "cells": 51,
+        "median_log10_e": -0.19761239137490427
+      },
+      "2.0001-5": {
+        "cells": 131,
+        "median_log10_e": -0.1645183589054797
+      },
+      "5-20": {
+        "cells": 181,
+        "median_log10_e": -0.23412967671017895
+      },
+      "20-251": {
+        "cells": 147,
+        "median_log10_e": -0.16133513556739373
+      }
+    }
+  },
+  "det14": {
+    "SB-DEVA-R v2": {
+      "dev": 0.7846153846153846,
+      "heldout": 0.42
+    },
+    "SB-DEVA-R legacy": {
+      "dev": 0.9230769230769231,
+      "heldout": 0.66
+    },
+    "B7_prov_bh": {
+      "dev": 0.7846153846153846,
+      "heldout": 0.66
+    },
+    "v2 (lag-only delay)": {
+      "dev": 0.8153846153846154,
+      "heldout": 0.44
+    },
+    "v2 (legacy band)": {
+      "dev": 0.7076923076923077,
+      "heldout": 0.36
+    },
+    "v2 (C_max=5000)": {
+      "dev": 0.7846153846153846,
+      "heldout": 0.42
+    },
+    "v2 (no closed-day skip)": {
+      "dev": 0.7846153846153846,
+      "heldout": 0.42
+    }
+  }
+}

@@ -1,0 +1,68 @@
+
+== farringtonFlexible ==
+farrington alpha=0.001 b=1 w=2 noPeriods=7 prov=d7 limit54=(5,4) secs=289.9 fails=0 alarms=1121
+  wrote alarms_farringtonFlexible_alpha_0.001.csv: alarms total=1121 heldout=85
+farrington alpha=0.010 b=1 w=2 noPeriods=7 prov=d7 limit54=(5,4) secs=290.2 fails=0 alarms=1653
+  wrote alarms_farringtonFlexible_alpha_0.01.csv: alarms total=1653 heldout=224
+farrington alpha=0.050 b=1 w=2 noPeriods=7 prov=d7 limit54=(5,4) secs=290.5 fails=0 alarms=2318
+  wrote alarms_farringtonFlexible_alpha_0.05.csv: alarms total=2318 heldout=486
+farrington alpha=0.100 b=1 w=2 noPeriods=7 prov=d7 limit54=(5,4) secs=291.6 fails=0 alarms=2838
+  wrote alarms_farringtonFlexible_alpha_0.1.csv: alarms total=2838 heldout=761
+farrington alpha=0.010 b=1 w=2 noPeriods=7 prov=d0 limit54=(5,4) secs=302.6 fails=0 alarms=1441
+  wrote alarms_farringtonFlexible_prov_d0_alpha_0.01.csv: alarms total=1441 heldout=410
+  farrington error state 1 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 2 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 3 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 4 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 5 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 6 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 7 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 8 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 9 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 10 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 11 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 12 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 13 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 14 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 15 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 16 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+farrington alpha=0.010 b=1 w=2 noPeriods=7 prov=d7 limit54=(0,0) secs=2.3 fails=16 alarms=0
+  wrote alarms_farringtonFlexible_limit54_0_0_alpha_0.01.csv: alarms total=0 heldout=0
+farrington alpha=0.050 b=1 w=2 noPeriods=7 prov=d0 limit54=(5,4) secs=304.7 fails=0 alarms=2177
+  wrote alarms_farringtonFlexible_prov_d0_alpha_0.05.csv: alarms total=2177 heldout=723
+  farrington error state 1 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 2 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 3 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 4 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 5 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 6 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 7 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 8 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 9 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 10 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 11 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 12 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 13 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 14 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 15 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+  farrington error state 16 : The limit54 arguments are out of bounds: cases >= 0 and period > 0. 
+farrington alpha=0.050 b=1 w=2 noPeriods=7 prov=d7 limit54=(0,0) secs=2.3 fails=16 alarms=0
+  wrote alarms_farringtonFlexible_limit54_0_0_alpha_0.05.csv: alarms total=0 heldout=0
+
+== bodaDelay (delay=TRUE) ==
+Error: unexpected '}' in:
+"  write_alarms(bo$alarms, "boda_alpha_0.05")
+  meta$boda <- list(secs = bo$secs, states_ok = bo$ok, error }"
+Execution halted
+Traceback (most recent call last):
+  File "<repo>/experiment/code/r_official.py", line 9, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "<repo>/experiment/code/deva/experiments/r_official.py", line 69, in main
+    export(run_dir)
+    ^^^^^^^^^^^^^^^^
+  File "<repo>/experiment/code/deva/experiments/r_official.py", line 39, in run
+    subprocess.run(cmd, check=True)
+  File "<python-lib>/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['<workspace>/env/renv/bin/Rscript', '<repo>/experiment/code/r_official/run_official.R', '<repo>/experiment/results/raw/r_official', '<repo>/experiment/results/raw/r_official/out', 'farrington,controls,boda']' returned non-zero exit status 1.

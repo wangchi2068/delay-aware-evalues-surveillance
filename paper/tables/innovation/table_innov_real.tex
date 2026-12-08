@@ -1,0 +1,29 @@
+\begin{table}[!tbp]
+\centering
+\caption{Real panels (H-F, descriptive) with RC-e-d-BH at $\beta=0.05$ without tuning. FA/yr carries an exact Poisson 95\% interval, Tot/yr counts all alarms per year, and Quiet is the false-alarm rate in 60-day quiet cells. Contrast rows give the paired detection difference with a wave-cluster bootstrap interval, where a new cluster starts when onsets are more than 28 days (4 weeks) apart, and the FA/yr ratio (comparator over RC) with a paired block-bootstrap interval.}
+\label{tab:innov_real}
+\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+Procedure & det & FA/yr & 95\% interval & Tot/yr & Quiet (\%) \\
+\midrule
+\multicolumn{6}{l}{\emph{RKI validation period: 50 onsets in 5 wave clusters, det$_{14}$}} \\
+RC-e-d-BH ($\beta=\alpha=0.05$, no tuning) & 0.48 & 8.3 & [4.8, 13.6] & 431.5 & 0.71 \\
+DC-e-d-BH ($\beta=0.05$, $B=5$/yr) & 0.34 & 4.2 & [1.8, 8.2] & 291.2 & 0.36 \\
+e-d-BH ($\beta=0.01$, paper default) & 0.40 & 4.7 & [2.1, 8.9] & 326.1 & 0.36 \\
+SB-DEVA-R ($\alpha=0.05$, locked) & 0.42 & 25.6 & [18.9, 33.8] & 1274.2 & 2.50 \\
+SR e-detector (default) & 0.38 & 4.7 & [2.1, 8.9] & 310.5 & 0.45 \\
+\multicolumn{6}{l}{\quad RC $-$ SB-DEVA-R, $\Delta$det +0.06 [+0.00, +0.11] (discordant 3/0); FA/yr ratio 3.06 [1.67, 4.29]} \\
+\multicolumn{6}{l}{\quad RC $-$ e-d-BH, $\Delta$det +0.08 [+0.05, +0.11] (discordant 4/0); FA/yr ratio 0.56 [0.27, 0.78]} \\
+\midrule
+\multicolumn{6}{l}{\emph{Influenza validation period: 41 onsets in 4 wave clusters, det$_{2}$}} \\
+RC-e-d-BH ($\beta=\alpha=0.05$, no tuning) & 0.49 & 2.0 & [0.7, 4.7] & 205.5 & 0.72 \\
+DC-e-d-BH ($\beta=0.05$, $B=5$/yr) & 0.49 & 2.0 & [0.7, 4.7] & 193.8 & 0.72 \\
+e-d-BH ($\beta=0.01$, paper default) & 0.44 & 1.6 & [0.4, 4.1] & 187.7 & 0.48 \\
+SB-DEVA-R ($\alpha=0.05$, locked) & 0.51 & 3.2 & [1.4, 6.4] & 259.3 & 0.72 \\
+SR e-detector (default) & 0.41 & 1.2 & [0.3, 3.5] & 175.6 & 0.24 \\
+\multicolumn{6}{l}{\quad RC $-$ SB-DEVA-R, $\Delta$det -0.02 [-0.07, +0.00] (discordant 0/1); FA/yr ratio 1.60 [0.80, 3.50]} \\
+\multicolumn{6}{l}{\quad RC $-$ e-d-BH, $\Delta$det +0.05 [+0.00, +0.07] (discordant 2/0); FA/yr ratio 0.80 [0.00, 1.50]} \\
+\bottomrule
+\end{tabular}
+\end{table}

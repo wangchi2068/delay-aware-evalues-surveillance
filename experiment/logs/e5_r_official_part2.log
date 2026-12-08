@@ -1,0 +1,87 @@
+
+== farringtonFlexible ==
+farrington alpha=0.010 b=1 w=2 noPeriods=7 prov=d7 limit54=(0,4) secs=288.1 fails=0 alarms=1660
+  wrote alarms_farringtonFlexible_limit54_0_4_alpha_0.01.csv: alarms total=1660 heldout=230
+farrington alpha=0.050 b=1 w=2 noPeriods=7 prov=d7 limit54=(0,4) secs=287.7 fails=0 alarms=2326
+  wrote alarms_farringtonFlexible_limit54_0_4_alpha_0.05.csv: alarms total=2326 heldout=492
+
+== bodaDelay (delay=TRUE) ==
+  bodaDelay state 1/16
+  bodaDelay state 2/16
+  bodaDelay state 3/16
+  bodaDelay state 4/16
+  bodaDelay state 5/16
+  bodaDelay state 6/16
+  bodaDelay state 7/16
+  bodaDelay state 8/16
+  bodaDelay state 9/16
+  bodaDelay state 10/16
+  bodaDelay state 11/16
+  bodaDelay state 12/16
+  bodaDelay state 13/16
+  bodaDelay state 14/16
+  bodaDelay state 15/16
+  bodaDelay state 16/16
+bodaDelay secs=190.3 ok=4/16 alarms=517
+  errors:
+    state2: no valid set of coefficients has been found: please supply starting values
+    state3: no valid set of coefficients has been found: please supply starting values
+    state4: missing value where TRUE/FALSE needed
+    state5: missing value where TRUE/FALSE needed
+    state6: no valid set of coefficients has been found: please supply starting values
+    state7: singular matrix 'a' in solve 
+  wrote alarms_bodaDelay_alpha_0.05.csv: alarms total=517 heldout=239
+
+== boda (delay=FALSE) ==
+  boda state 1/16
+  boda state 2/16
+  boda state 3/16
+  boda state 4/16
+  boda state 5/16
+  boda state 6/16
+  boda state 7/16
+  boda state 8/16
+  boda state 9/16
+  boda state 10/16
+  boda state 11/16
+  boda state 12/16
+  boda state 13/16
+  boda state 14/16
+  boda state 15/16
+  boda state 16/16
+boda secs=2.4 ok=0/16 alarms=0
+  errors:
+    state1: The boda function requires the INLA package to be installed.
+  The package is not available on CRAN, but can be easily obtained
+  from <https://www.r-inla.org/download-install>.
+    state2: The boda function requires the INLA package to be installed.
+  The package is not available on CRAN, but can be easily obtained
+  from <https://www.r-inla.org/download-install>.
+    state3: The boda function requires the INLA package to be installed.
+  The package is not available on CRAN, but can be easily obtained
+  from <https://www.r-inla.org/download-install>.
+    state4: The boda function requires the INLA package to be installed.
+  The package is not available on CRAN, but can be easily obtained
+  from <https://www.r-inla.org/download-install>.
+    state5: The boda function requires the INLA package to be installed.
+  The package is not available on CRAN, but can be easily obtained
+  from <https://www.r-inla.org/download-install>.
+    state6: The boda function requires the INLA package to be installed.
+  The package is not available on CRAN, but can be easily obtained
+  from <https://www.r-inla.org/download-install>. 
+  wrote alarms_boda_alpha_0.05.csv: alarms total=0 heldout=0
+There were 50 or more warnings (use warnings() to see the first 50)
+Error in loadNamespace(x) : there is no package called ‘jsonlite’
+Calls: loadNamespace -> withRestarts -> withOneRestart -> doWithOneRestart
+Execution halted
+Traceback (most recent call last):
+  File "<repo>/experiment/code/r_official.py", line 9, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "<repo>/experiment/code/deva/experiments/r_official.py", line 71, in main
+    run(run_dir, args.rscript, args.sections)
+  File "<repo>/experiment/code/deva/experiments/r_official.py", line 39, in run
+    subprocess.run(cmd, check=True)
+  File "<python-lib>/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['<workspace>/env/renv/bin/Rscript', '<repo>/experiment/code/r_official/run_official.R', '<repo>/experiment/results/raw/r_official', '<repo>/experiment/results/raw/r_official/out', 'nomin,boda']' returned non-zero exit status 1.

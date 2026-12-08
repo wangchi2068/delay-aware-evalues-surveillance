@@ -1,0 +1,344 @@
+{
+  "generator": "experiment/code/make_figures_tables.py",
+  "line_endings": "LF",
+  "schema_version": 1,
+  "tables": [
+    {
+      "bytes": 3948,
+      "data_sources": [
+        "experiment/results/ablation_reset_boost_v3_mixed.json"
+      ],
+      "display": "raw",
+      "display_note": "means over 60 replicates (Monte Carlo SE in brackets); det at matched FDR interpolated",
+      "generator": "experiment/code/make_figures_tables.py",
+      "id": "tab:ablation_reset_mixed",
+      "n_seeds": 60,
+      "path": "table_ablation_reset_mixed.tex",
+      "seeds": null,
+      "sha256": "9ea166254e419222c1fd4d3148ed3bee2c5bf013b0c30afe1030bf74cba1789b"
+    },
+    {
+      "bytes": 1532,
+      "data_sources": [
+        "experiment/results/ablation_reset_boost_v3_rki.json"
+      ],
+      "display": "raw",
+      "display_note": "point estimates on the RKI validation split; exact Poisson 95% CI for FA/yr",
+      "generator": "experiment/code/make_figures_tables.py",
+      "id": "tab:ablation_reset_rki",
+      "n_seeds": 1,
+      "path": "table_ablation_reset_rki.tex",
+      "seeds": null,
+      "sha256": "8a35d0046f6746c0f67e46b544de6c7f814c7750e5e00a18d69752fe65bc2771"
+    },
+    {
+      "bytes": 2374,
+      "data_sources": [
+        "experiment/results/baseline_error_h1_v2.json"
+      ],
+      "display": "raw",
+      "display_note": "counts and 95% Clopper-Pearson intervals",
+      "generator": "experiment/code/make_figures_tables.py",
+      "id": "tab:baseline_h1_grid",
+      "n_seeds": 1,
+      "path": "table_baseline_h1_grid.tex",
+      "seeds": null,
+      "sha256": "aa974cddb0843ce0b3384c07b98a8151472698fefdc148c5ebc51fafb0e2aa93"
+    },
+    {
+      "bytes": 1578,
+      "data_sources": [
+        "experiment/results/theory_checks.json"
+      ],
+      "display": "raw",
+      "display_note": "pass/fail of numerical checks",
+      "generator": "experiment/code/make_figures_tables.py",
+      "id": "tab:checks",
+      "n_seeds": 1,
+      "path": "table_checks.tex",
+      "seeds": null,
+      "sha256": "a819b95465f6122362f88486cd859fac1fdcb0cbcfb8a41020d206f269d81159"
+    },
+    {
+      "bytes": 3354,
+      "data_sources": [
+        "experiment/results/dataset_landscape_v2.json"
+      ],
+      "display": "raw",
+      "display_note": "audited dataset summary",
+      "generator": "experiment/code/make_figures_tables.py",
+      "id": "tab:dataset_landscape",
+      "n_seeds": 1,
+      "path": "table_dataset_landscape.tex",
+      "seeds": null,
+      "sha256": "b3c315fd136a216f93ab63254193cc9a820202483533b0a2fdcc2a5d8d94a71a"
+    },
+    {
+      "bytes": 1278,
+      "data_sources": [
+        "experiment/results/factorial_frontier_v3.json"
+      ],
+      "display": "raw",
+      "display_note": "point estimates with exact Poisson and paired 28-day block-bootstrap 95% CIs",
+      "generator": "experiment/code/make_figures_tables.py",
+      "id": "tab:fa_ratio_rki",
+      "n_seeds": 1,
+      "path": "table_fa_ratio_rki.tex",
+      "seeds": null,
+      "sha256": "7bba69c3d2da2498aa4bf9f4db958e91be28e6e5982ad0d3a23a183979a1b43f"
+    },
+    {
+      "bytes": 3103,
+      "data_sources": [
+        "experiment/results/factorial_frontier_v3.json",
+        "experiment/results/null_grid_audit_v2.json"
+      ],
+      "display": "raw",
+      "display_note": "mean over 60 replicates (Monte Carlo SE in brackets)",
+      "generator": "experiment/code/make_figures_tables.py",
+      "id": "tab:factorial_closure",
+      "n_seeds": 60,
+      "path": "table_factorial_closure.tex",
+      "seeds": null,
+      "sha256": "c4e2cc296ccd63d7b133068bc0a6a8a644307433bcf1bc8a4fdbd41bbc87f034"
+    },
+    {
+      "bytes": 2812,
+      "data_sources": [
+        "experiment/results/factorial_frontier_v3.json"
+      ],
+      "display": "raw",
+      "display_note": "point estimates on validation splits",
+      "generator": "experiment/code/make_figures_tables.py",
+      "id": "tab:factorial_real",
+      "n_seeds": 1,
+      "path": "table_factorial_real.tex",
+      "seeds": null,
+      "sha256": "b6ffecad05599cce3048ff0b2730e61a60c0934f8205b393601d75b9e4a535d5"
+    },
+    {
+      "bytes": 1718,
+      "data_sources": [
+        "experiment/results/factorial_frontier_v3.json"
+      ],
+      "display": "raw",
+      "display_note": "point estimates on RKI & Influenza validation splits",
+      "generator": "experiment/code/make_figures_tables.py",
+      "id": "tab:matched_fa_real",
+      "n_seeds": 1,
+      "path": "table_matched_fa_real.tex",
+      "seeds": null,
+      "sha256": "e5197358dba11ef9b1c34442b162099e9b492d4991700256bbff93698837a2c3"
+    },
+    {
+      "bytes": 9293,
+      "data_sources": [
+        "experiment/results/mixed_panel_edbh_v3.json"
+      ],
+      "display": "raw",
+      "display_note": "means and Monte Carlo SEs",
+      "generator": "experiment/code/make_figures_tables.py",
+      "id": "tab:mixed_panel",
+      "n_seeds": 1,
+      "path": "table_mixed_panel.tex",
+      "seeds": null,
+      "sha256": "dcd57eb4e38105cb9a54573bcb3125495e82823d82c4b33c23986bc1fd90162a"
+    },
+    {
+      "bytes": 2190,
+      "data_sources": [
+        "experiment/results/null_grid_audit_v2.json"
+      ],
+      "display": "raw",
+      "display_note": "mean over replicates (Monte Carlo SE)",
+      "generator": "experiment/code/make_figures_tables.py",
+      "id": "tab:null_diag",
+      "n_seeds": 200,
+      "path": "table_null_diagnostics.tex",
+      "seeds": "1000 + rep, 200 replicates",
+      "sha256": "0f3d2f72dfe05e5c69a0d5216b56a8f5692c6aadbbe97f3124d0e165674270fe"
+    },
+    {
+      "bytes": 1197,
+      "data_sources": [
+        "experiment/results/null_grid_audit_v2.json"
+      ],
+      "display": "raw",
+      "display_note": "mean over replicates (Monte Carlo SE)",
+      "generator": "experiment/code/make_figures_tables.py",
+      "id": "tab:null_far_arl",
+      "n_seeds": 200,
+      "path": "table_null_far_arl.tex",
+      "seeds": "1000 + rep, 200 replicates",
+      "sha256": "dd0f41a8754949bebf947571289000d3626789072d27525bd30210a0be97e899"
+    },
+    {
+      "bytes": 1657,
+      "data_sources": [
+        "experiment/results/null_grid_audit_v2.json"
+      ],
+      "display": "raw",
+      "display_note": "mean over replicates (Monte Carlo SE)",
+      "generator": "experiment/code/make_figures_tables.py",
+      "id": "tab:null_grid",
+      "n_seeds": 200,
+      "path": "table_null_grid.tex",
+      "seeds": "1000 + rep, 200 replicates per cell",
+      "sha256": "9a2bc8c5fb1be294eb96fe05a973fd570befc1aa6eee5723581d90b14e0911c1"
+    },
+    {
+      "bytes": 1490,
+      "data_sources": [
+        "experiment/results/null_grid_audit_v2.json"
+      ],
+      "display": "raw",
+      "display_note": "mean over replicates (Monte Carlo SE)",
+      "generator": "experiment/code/make_figures_tables.py",
+      "id": "tab:null_grid_k50",
+      "n_seeds": 200,
+      "path": "table_null_grid_k50.tex",
+      "seeds": "1000 + rep, 200 replicates per cell",
+      "sha256": "20b4805dbc53f9c533d72de1a4a3f1c21365012425ff37db594b396f05c3cb93"
+    },
+    {
+      "bytes": 892,
+      "data_sources": [
+        "experiment/results/conditional_audit_v2.json"
+      ],
+      "display": "raw",
+      "display_note": "mean over 30 Monte Carlo replicates per cell",
+      "generator": "experiment/code/make_figures_tables.py",
+      "id": "tab:realised_phi",
+      "n_seeds": 1,
+      "path": "table_realised_phi.tex",
+      "seeds": null,
+      "sha256": "e44ee6cac6d5c50febc2b87bf3b6f7856fd8b6a47037ee9473a26f7a60d67c28"
+    },
+    {
+      "bytes": 3109,
+      "data_sources": [
+        "experiment/results/factorial_frontier_v3.json"
+      ],
+      "display": "raw",
+      "display_note": "in-sample oracle and split-half cross-fitted operating points, 60 replicates per cell",
+      "generator": "experiment/code/make_figures_tables.py",
+      "id": "tab:recal_mixed",
+      "n_seeds": 60,
+      "path": "table_recal_mixed.tex",
+      "seeds": null,
+      "sha256": "8d7dc5ea4a5b419a39581dcff4aa7eb4be038ca012148bd9fd4857a632334c76"
+    },
+    {
+      "bytes": 2829,
+      "data_sources": [
+        "experiment/results/factorial_frontier_v3.json"
+      ],
+      "display": "raw",
+      "display_note": "in-sample oracle and split-half cross-fitted operating points, 60 replicates per cell",
+      "generator": "experiment/code/make_figures_tables.py",
+      "id": "tab:recal_mixed_fwer",
+      "n_seeds": 60,
+      "path": "table_recal_mixed_fwer.tex",
+      "seeds": null,
+      "sha256": "260cc123945ab2ad918d7f12efa8958b0b62153cd938bd658787b99a1e83a4f1"
+    },
+    {
+      "bytes": 951,
+      "data_sources": [
+        "experiment/results/conditional_audit_v2.json"
+      ],
+      "display": "raw",
+      "display_note": "mean over 30 Monte Carlo replicates per scenario",
+      "generator": "experiment/code/make_figures_tables.py",
+      "id": "tab:semisynthetic",
+      "n_seeds": 1,
+      "path": "table_semisynthetic_nulls.tex",
+      "seeds": null,
+      "sha256": "40e18e4853c2d602a58f815114ea7ff2df3dfbb26e54212210447fc51c0b1ab4"
+    },
+    {
+      "bytes": 1812,
+      "data_sources": [
+        "experiment/results/innovation_rc_v1_summary.json"
+      ],
+      "display": "raw",
+      "display_note": "mean over replicates (Monte Carlo SE)",
+      "generator": "experiment/code/analyze_innovation_rc.py",
+      "id": "tab:innov_audit",
+      "n_seeds": 30,
+      "path": "innovation/table_innov_audit.tex",
+      "seeds": "860000+1000c+rep",
+      "sha256": "8fb14dce3b605dd66683ffae18c4ef0daf5e5fc5a766513ffe930f85eb0652d9"
+    },
+    {
+      "bytes": 1625,
+      "data_sources": [
+        "experiment/results/innovation_rc_v1_summary.json"
+      ],
+      "display": "raw",
+      "display_note": "mean over replicates (Monte Carlo SE)",
+      "generator": "experiment/code/analyze_innovation_rc.py",
+      "id": "tab:innov_calibration",
+      "n_seeds": 60,
+      "path": "innovation/table_innov_calibration.tex",
+      "seeds": "700000+1000c+rep",
+      "sha256": "216c2c4f280a4c8dd0218d77afeb71e89976848eebfe557331fae9a1a93fc36a"
+    },
+    {
+      "bytes": 3695,
+      "data_sources": [
+        "experiment/results/innovation_rc_v1_summary.json"
+      ],
+      "display": "raw",
+      "display_note": "mean over replicates (Monte Carlo SE)",
+      "generator": "experiment/code/analyze_innovation_rc.py",
+      "id": "tab:innov_main",
+      "n_seeds": 200,
+      "path": "innovation/table_innov_main.tex",
+      "seeds": "800000+1000c+rep (c=0,1,2); waves +500000",
+      "sha256": "4a3cf010642cf50761a467b2848b9747d231ad7fef8acac131846f4ae7cb7098"
+    },
+    {
+      "bytes": 2188,
+      "data_sources": [
+        "experiment/results/innovation_rc_v1_summary.json"
+      ],
+      "display": "raw",
+      "display_note": "mean over replicates (Monte Carlo SE)",
+      "generator": "experiment/code/analyze_innovation_rc.py",
+      "id": "tab:innov_real",
+      "n_seeds": 1,
+      "path": "innovation/table_innov_real.tex",
+      "seeds": "real data",
+      "sha256": "0537e91cc23c52a0bbf10ea9b952af5f8694e6ce4099d5ab366c976a58d4bef5"
+    },
+    {
+      "bytes": 1368,
+      "data_sources": [
+        "experiment/results/innovation_rc_v1_summary.json"
+      ],
+      "display": "raw",
+      "display_note": "mean over replicates (Monte Carlo SE)",
+      "generator": "experiment/code/analyze_innovation_rc.py",
+      "id": "tab:innov_secondary",
+      "n_seeds": 100,
+      "path": "innovation/table_innov_secondary.tex",
+      "seeds": "800000+1000c+rep, c=3..10",
+      "sha256": "c8b4c1fac52da804dc005bf24949019324c35930486e903c4372e23efba40636"
+    },
+    {
+      "bytes": 1801,
+      "data_sources": [
+        "experiment/results/innovation_rc_v1_summary.json"
+      ],
+      "display": "raw",
+      "display_note": "mean over replicates (Monte Carlo SE)",
+      "generator": "experiment/code/analyze_innovation_rc.py",
+      "id": "tab:innov_tests",
+      "n_seeds": 200,
+      "path": "innovation/table_innov_tests.tex",
+      "seeds": "800000 block",
+      "sha256": "cfd36db01a740818ec78cbd901dd5dc7945fead85886c949052db3dfaed01ed3"
+    }
+  ]
+}

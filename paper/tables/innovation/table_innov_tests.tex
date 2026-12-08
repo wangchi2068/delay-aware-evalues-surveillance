@@ -1,0 +1,31 @@
+\begin{table}[!tbp]
+\centering
+\caption{Pre-registered hypothesis tests on the test block, with replicates as clusters and percentile bootstrap ($B=10000$). For H-A the table gives the estimate (\%), the two-sided 95\% interval and the one-sided 95\% upper bound, and H-A passes if the latter is at most 4\%. H-B and H-C are paired differences with one-sided bootstrap $p$-values, Holm-adjusted over the six tests. H-E is the key secondary hypothesis and is not adjusted.}
+\label{tab:innov_tests}
+\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+Cell & Estimate & 95\% interval & $p$ / upper bound & Holm $p$ & Passed / significant \\
+\midrule
+\multicolumn{6}{l}{\emph{H-A, time-averaged $\mathrm{FDR}_s$ of RC-e-d-BH $\le 4\%$}} \\
+$r=2$ & 3.29 & [3.03, 3.55] & 3.51 & -- & pass \\
+$r=5$ & 2.01 & [1.85, 2.17] & 2.14 & -- & pass \\
+$r=20$ & 1.11 & [1.00, 1.23] & 1.21 & -- & pass \\
+\midrule
+\multicolumn{6}{l}{\emph{H-B, det$_{14}$ RC-e-d-BH $-$ SB-DEVA-R ($\alpha=0.05$)}} \\
+$r=2$ & +0.184 & [+0.168, +0.200] & $<10^{-4}$ & 0.0006 & yes \\
+$r=5$ & +0.135 & [+0.120, +0.151] & $<10^{-4}$ & 0.0006 & yes \\
+$r=20$ & +0.050 & [+0.041, +0.061] & $<10^{-4}$ & 0.0006 & yes \\
+\midrule
+\multicolumn{6}{l}{\emph{H-C, det$_{14}$ RC-e-d-BH $-$ e-d-BH ($\beta=0.01$)}} \\
+$r=2$ & +0.102 & [+0.089, +0.114] & $<10^{-4}$ & 0.0006 & yes \\
+$r=5$ & +0.091 & [+0.080, +0.103] & $<10^{-4}$ & 0.0006 & yes \\
+$r=20$ & +0.057 & [+0.049, +0.067] & $<10^{-4}$ & 0.0006 & yes \\
+\midrule
+\multicolumn{6}{l}{\emph{H-E, det$_{14}$ e-d-BH($\beta^\ast$) $-$ SB-DEVA-R($\alpha^\ast$), cross-fitted}} \\
+$r=2$ & +0.175 & [+0.158, +0.192] & $<10^{-4}$ & -- & yes \\
+$r=5$ & +0.138 & [+0.123, +0.154] & $<10^{-4}$ & -- & yes \\
+$r=20$ & +0.048 & [+0.039, +0.057] & $<10^{-4}$ & -- & yes \\
+\bottomrule
+\end{tabular}
+\end{table}

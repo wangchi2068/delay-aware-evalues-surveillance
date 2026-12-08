@@ -1,0 +1,11 @@
+[project]
+name = "deva"
+version = "2.0.0"
+description = "Delay-aware e-values for multistream outbreak surveillance (SB-DEVA-R)"
+requires-python = ">=3.11"
+dependencies = ["numpy==2.4.6", "scipy==1.17.1", "pandas==3.1.1", "matplotlib==3.11.2"]
+
+[tool.pytest.ini_options]
+pythonpath = ["experiment/code"]
+testpaths = ["experiment/tests"]
+markers = ["slow: full-data regression tests (about 20-60 s each)"]

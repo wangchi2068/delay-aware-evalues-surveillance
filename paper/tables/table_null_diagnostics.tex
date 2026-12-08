@@ -1,0 +1,35 @@
+\begin{table}[!tbp]
+\centering
+\caption{Null-grid calibration diagnostics: mean robust step e-value $\mathbb{E}[e^{\mathrm{rob}}]$, mean boosted test statistic relative to the recursion budget $\mathbb{E}[T(bAe)]/A$, false alarms per year (panel), renewal null ARL in days, and the median relative bias (\%) and lower/upper clip shares (\%) of $\hat r_1$.}
+\label{tab:null_diag}
+\footnotesize
+\begin{tabular}{cllccccccc}
+\toprule
+$K$ & Method & $r$ & $\mathbb{E}[e^{\mathrm{rob}}]$ & $\mathbb{E}[T]/A$ & FA/yr & ARL & $\hat r_1$ bias & clip$_{\mathrm{lo}}$ & clip$_{\mathrm{hi}}$ \\
+\midrule
+16 & SB-DEVA-R v2 & 1 & 0.751 & 0.298 & 33.3 & 12.6 & +100.0 & 92.2 & 0.0 \\
+16 & SB-DEVA-R v2 & 2 & 0.653 & 0.146 & 8.1 & 47.5 & +21.1 & 27.6 & 0.0 \\
+16 & SB-DEVA-R v2 & 5 & 0.667 & 0.215 & 5.2 & 73.8 & +21.0 & 0.2 & 1.2 \\
+16 & SB-DEVA-R v2 & 10 & 0.498 & 0.343 & 4.3 & 87.1 & +24.0 & 0.0 & 5.4 \\
+16 & SB-DEVA-R v2 & 20 & 0.776 & 0.507 & 4.4 & 87.3 & +30.8 & 0.0 & 13.4 \\
+\midrule
+16 & SB-DEVA-R v1 & 1 & 1079463.359 & 2.612 & 426.9 & 1.6 & +100.0 & 92.2 & 0.0 \\
+16 & SB-DEVA-R v1 & 2 & 192.406 & 1.363 & 155.3 & 3.3 & +21.1 & 27.6 & 0.0 \\
+16 & SB-DEVA-R v1 & 5 & 38.942 & 1.295 & 61.5 & 7.2 & +21.0 & 0.2 & 1.2 \\
+16 & SB-DEVA-R v1 & 10 & 6.545 & 1.337 & 31.8 & 13.2 & +24.0 & 0.0 & 5.4 \\
+16 & SB-DEVA-R v1 & 20 & 4.061 & 1.348 & 19.0 & 21.3 & +30.8 & 0.0 & 13.4 \\
+\midrule
+50 & SB-DEVA-R v2 & 1 & 0.785 & 0.347 & 39.1 & 13.0 & +100.0 & 92.1 & 0.0 \\
+50 & SB-DEVA-R v2 & 2 & 0.738 & 0.163 & 7.7 & 52.3 & +21.5 & 27.4 & 0.1 \\
+50 & SB-DEVA-R v2 & 5 & 0.568 & 0.249 & 5.5 & 69.7 & +21.2 & 0.2 & 1.4 \\
+50 & SB-DEVA-R v2 & 10 & 0.576 & 0.397 & 4.5 & 85.9 & +24.3 & 0.0 & 5.8 \\
+50 & SB-DEVA-R v2 & 20 & 0.579 & 0.554 & 3.9 & 97.8 & +30.8 & 0.0 & 14.0 \\
+\midrule
+50 & SB-DEVA-R v1 & 1 & 3101473.635 & 3.634 & 1114.3 & 1.2 & +100.0 & 92.1 & 0.0 \\
+50 & SB-DEVA-R v1 & 2 & 230.129 & 1.649 & 360.0 & 2.0 & +21.5 & 27.4 & 0.1 \\
+50 & SB-DEVA-R v1 & 5 & 22.603 & 1.531 & 123.7 & 4.3 & +21.2 & 0.2 & 1.4 \\
+50 & SB-DEVA-R v1 & 10 & 7.284 & 1.550 & 57.6 & 8.0 & +24.3 & 0.0 & 5.8 \\
+50 & SB-DEVA-R v1 & 20 & 2.509 & 1.556 & 31.1 & 13.9 & +30.8 & 0.0 & 14.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

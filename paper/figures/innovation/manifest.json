@@ -1,0 +1,37 @@
+{
+  "figures": {
+    "fig_innov_audit.pdf": {
+      "fonts": [
+        "LiberationSerif",
+        "STIXGeneral-Italic",
+        "STIXGeneral-Regular"
+      ],
+      "generator": "experiment/code/analyze_innovation_rc.py",
+      "qa_problems": [],
+      "sha256": "08b5bc35607c8ae2362e6fdcbbd0525ac1d65f96714070bfe103a9393e5aae1d",
+      "source": "experiment/results/innovation_rc_v1_summary.json"
+    },
+    "fig_innov_main.pdf": {
+      "fonts": [
+        "LiberationSerif",
+        "STIXGeneral-Italic",
+        "STIXGeneral-Regular"
+      ],
+      "generator": "experiment/code/analyze_innovation_rc.py",
+      "qa_problems": [],
+      "sha256": "ea7c39c1fa084ab752a2b3e3849c97c1c6971ca857b92082f2833309a0bb56c8",
+      "source": "experiment/results/innovation_rc_v1_summary.json"
+    },
+    "fig_innov_real.pdf": {
+      "fonts": [
+        "LiberationSerif",
+        "STIXGeneral-Regular"
+      ],
+      "generator": "experiment/code/analyze_innovation_rc.py",
+      "qa_problems": [],
+      "sha256": "075bcdac9e5e6c49dca9a6ebcff0dd6aabeeebb6d3e3e7098e796f3ab50c91a0",
+      "source": "experiment/results/innovation_rc_v1_summary.json"
+    }
+  },
+  "generator": "experiment/code/analyze_innovation_rc.py"
+}

@@ -1,0 +1,18 @@
+{
+  "reps": 12,
+  "mean_share_elevated_cells": 0.1120295698924731,
+  "SB-DEVA-R v2": {
+    "false_alarms": 2553,
+    "share_within_14d_after_elevated": 0.9945119560956488,
+    "share_within_7d_before_elevated": 0.0007840062720501764,
+    "share_far_from_elevated(>14d)": 0.00431203449627597,
+    "median_signed_distance": 3.0
+  },
+  "SB-DEVA-R legacy": {
+    "false_alarms": 3364,
+    "share_within_14d_after_elevated": 0.9628086878905088,
+    "share_within_7d_before_elevated": 0.009520975900029753,
+    "share_far_from_elevated(>14d)": 0.022909848259446593,
+    "median_signed_distance": 3.0
+  }
+}

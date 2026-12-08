@@ -1,0 +1,44 @@
+\begin{table}[!tbp]
+\centering
+\caption{Per-cell recalibrated comparison on $K=50$ mixed panels ($K_0/K=0.80$, 60 replicates per cell) at target $\mathrm{FDR}_s\le 4.00\%$. The in-sample oracle selects the most liberal grid point whose mean realized $\mathrm{FDR}_s$ meets the target and reports it on the same replicates, which favours every procedure; Monte Carlo SEs of det$_{14}$ are in brackets. The cross-fitted columns apply the same rule to one half of the replicates and evaluate it on the other half, in both directions, and average the two; the settings selected on the two halves are shown. A $^{\dagger}$ marks out-of-half error above the target, and a dash means that no grid point meets the target.}
+\label{tab:recal_mixed}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{In-sample oracle} & \multicolumn{3}{c}{Split-half cross-fitted} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Procedure & Setting & FDR$_s$ (\%) & Alt det$_{14}$ & Settings (A/B) & FDR$_s$ (\%) & Alt det$_{14}$ \\
+\midrule
+\multicolumn{7}{l}{\emph{$r=2$, $K_0/K=0.80$ (target $\mathrm{FDR}_s\le 4.00\%$)}} \\
+SB-DEVA-R & 0.05 & 1.85 & 0.23 (0.02) & 0.05/0.1 & 3.22 & 0.26 \\
+Restarted e-d-BH & 0.05 & 3.36 & 0.41 (0.02) & 0.05/0.075 & 3.69 & 0.43 \\
+SR e-detector & 10 & 3.53 & 0.38 (0.02) & 10/10 & 3.53 & 0.38 \\
+B4 Farrington (Cal ON) & -- & -- & -- & --/-- & -- & -- \\
+B4-Agg (Cal ON) & -- & -- & -- & --/-- & -- & -- \\
+B5 NB-exceedance (Cal ON) & 0.0005 & 3.15 & 0.20 (0.02) & 0.0005/0.0005 & 3.15 & 0.20 \\
+B7 provisional-ratio (Cal ON) & -- & -- & -- & --/-- & -- & -- \\
+B8 Bayesian nowcast (Cal ON) & 0.003 & 3.21 & 0.25 (0.02) & 0.003/0.003 & 3.21 & 0.25 \\
+\midrule
+\multicolumn{7}{l}{\emph{$r=5$, $K_0/K=0.80$ (target $\mathrm{FDR}_s\le 4.00\%$)}} \\
+SB-DEVA-R & 0.15 & 3.40 & 0.50 (0.02) & 0.2/0.15 & 3.75 & 0.51 \\
+Restarted e-d-BH & 0.1 & 2.70 & 0.61 (0.03) & 0.1/0.1 & 2.70 & 0.61 \\
+SR e-detector & 5 & 2.72 & 0.55 (0.02) & 5/5 & 2.72 & 0.55 \\
+B4 Farrington (Cal ON) & 0.0001 & 3.46 & 0.34 (0.02) & 0.0001/0.0001 & 3.46 & 0.34 \\
+B4-Agg (Cal ON) & -- & -- & -- & --/-- & -- & -- \\
+B5 NB-exceedance (Cal ON) & 0.001 & 3.35 & 0.25 (0.02) & 0.001/0.001 & 3.35 & 0.25 \\
+B7 provisional-ratio (Cal ON) & -- & -- & -- & 0.001/-- & -- & -- \\
+B8 Bayesian nowcast (Cal ON) & 0.01 & 3.63 & 0.52 (0.02) & 0.01/0.01 & 3.63 & 0.52 \\
+\midrule
+\multicolumn{7}{l}{\emph{$r=20$, $K_0/K=0.80$ (target $\mathrm{FDR}_s\le 4.00\%$)}} \\
+SB-DEVA-R & 0.2 & 2.47 & 0.80 (0.02) & 0.2/0.2 & 2.47 & 0.80 \\
+Restarted e-d-BH & 0.1 & 1.73 & 0.82 (0.02) & 0.1/0.1 & 1.73 & 0.82 \\
+SR e-detector & 5 & 1.61 & 0.77 (0.02) & 5/5 & 1.61 & 0.77 \\
+B4 Farrington (Cal ON) & 0.003 & 2.67 & 0.54 (0.02) & 0.003/0.003 & 2.67 & 0.54 \\
+B4-Agg (Cal ON) & -- & -- & -- & --/1e-06 & -- & -- \\
+B5 NB-exceedance (Cal ON) & 0.001 & 3.58 & 0.50 (0.02) & 0.001/0.001 & 3.58 & 0.50 \\
+B7 provisional-ratio (Cal ON) & 0.001 & 1.90 & 0.46 (0.02) & 0.001/0.001 & 1.90 & 0.46 \\
+B8 Bayesian nowcast (Cal ON) & 0.025 & 3.50 & 0.79 (0.02) & 0.025/0.025 & 3.50 & 0.79 \\
+\bottomrule
+\end{tabular}
+\end{table}
