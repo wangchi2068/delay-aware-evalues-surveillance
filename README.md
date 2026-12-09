@@ -43,8 +43,11 @@ review round is `paper/response_to_review_r3.md`; earlier response letters are a
 4. **Drift-condition audit.** The pre-registered uncapped drift excess is not finite (infinite conditional means on
    60-73% of null stream-days); the capped excess is negative in wave-free and shared-frailty panels and positive
    (`+0.905`) under AR(1) drift, the one audited setting where the drift condition fails. The ledger inequality still
-   holds there: realised `FDR_s` `8.37%` against the adjusted upper bound `beta(1 + Delta_tilde/n) = 9.52%`. The audit grid
-   has no `r = 1` cell, so only the nominal bound is reported for `r = 1`. A K=50 probe on 15 independent AR(1)
+   holds there: realised `FDR_s` `8.37%` against the adjusted upper bound `beta(1 + Delta_tilde/n) = 9.52%`. The
+   original K=16 audit grid has no `r = 1` cell. A separate K=50, `r = 1` AR(1) audit
+   (`innovation_rc_v1k50_audit.json`, 30 replicates, seeds `865000+rep`) gives capped excess `+4.58` (SE 0.39),
+   realised `FDR_s` `20.2%` (SE 1.2%) and adjusted bound `27.9%` (SE 2.0%); the inequality holds in 30/30 but is too
+   loose to certify the nominal 4%. A K=50 probe on 15 independent AR(1)
    replicates (`drift_probe_k50_ar1.json`) gives capped excess `+3.60`, realised `FDR_s` `16.9%` and bound `23.0%`; the
    inequality holds in 15/15 with a paired margin of 6.0 points (SE 1.1).
 5. **Reset x boost x accumulator ablation (`ablation_reset_boost_v3_{rki,mixed}.json`).** Adding reset alone to
@@ -134,10 +137,11 @@ the recalibration tables, the nine-cell table and the ablation are therefore com
 `main`; the pre-squash development commits are not reachable, and the commit SHAs recorded inside the result files are
 therefore not checkoutable here. They identify the development-tree states at which each stage ran, and the code
 identity that can actually be verified is the `script_sha256` manifest written into every `meta` or `provenance`
-block. The pre-registration protocol document itself is not part of this release; `innovation_rc_v1_summary.json`
-records its SHA-256 (`d7938391...632596`), and the hypotheses, seed blocks and decision rule it fixed are those
-implemented in `run_innovation_rc.py`. The `analysis_script_sha256` in that summary refers to the script at the time
-the summary was written; the released script differs in the layout of the drift-audit table, in the preservation of the
+block. The pre-registration protocol document itself is not part of this release; `innovation_rc_v1_summary.json` records its
+SHA-256 (`d7938391...632596`), and the hypotheses, seed blocks and decision rule it fixed are those implemented in
+`run_innovation_rc.py`. A reconstruction of those elements is provided in
+`paper/supplement/innovation_prereg_reconstruction.md`; it is explicitly not the original document. The
+`analysis_script_sha256` in that summary refers to the script at the time the summary was written; the released script differs in the layout of the drift-audit table, in the preservation of the
 protocol hash when the protocol file is absent, and in the task label, and re-running it reproduces the other five
 innovation tables byte for byte.
 

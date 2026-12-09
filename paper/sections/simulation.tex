@@ -135,7 +135,9 @@ discounted state can enter it at the cap.
 
 The renewal certificate was evaluated prospectively. Before the test block was generated, a protocol fixed the method
 (restarted e-d-BH at $\beta=\alpha=0.05$, no tuning), the comparators, the seed blocks, the primary hypotheses and the
-decision rule. Hypothesis H-A states that the time-averaged open-day $\mathrm{FDR}_s$ of RC-e-d-BH is at most 4\% in each of the
+decision rule. An audit note: the original protocol file is not part of the public release; its SHA-256 is
+recorded in innovation-rc-v1-summary.json, and a reconstruction of its hypotheses, seed blocks and decision rule is
+in paper/supplement/innovation-prereg-reconstruction.md; the original can be made available on request. Hypothesis H-A states that the time-averaged open-day $\mathrm{FDR}_s$ of RC-e-d-BH is at most 4\% in each of the
 three cells $r\in\{2,5,20\}$ ($K_0/K=0.80$), judged by the one-sided 95\% cluster-bootstrap upper bound. H-B states
 higher 14-day detection than SB-DEVA-R at its locked level $\alpha=0.05$, and H-C higher detection than restarted
 e-d-BH at the earlier default $\beta=0.01$. H-B and H-C were tested with one-sided paired cluster-bootstrap tests
@@ -249,8 +251,12 @@ SE $0.24$; the two are correlated at $0.97$; 24 of 30 replicates below the bound
 though the interval for the excess alone is wide. At $K=50$, where the cap $\kappa=K/\beta$ and the capped excess are larger, a separate probe on 15 independent
 replicates of the same AR(1) generator gives a mean capped excess of $+3.60$ per step, a realised $\mathrm{FDR}_s$ of
 16.9\% [13.2, 20.8] and a bound of 23.0\% [9.2, 38.1]; the inequality holds in all 15 replicates, with a paired margin
-of 6.0 points (SE 1.1). At $r=1$ the realised 8.58\% exceeds the nominal 4\% bound, and the adjusted bound was not evaluated because
-the audit grid has no $r=1$ cell. The condition is panel-averaged, since 3.3--14.4\% of individual wave-free null
+of 6.0 points (SE 1.1). At $r=1$ the realised 8.58\% exceeds the nominal 4\% bound. A separate $K=50$, $r=1$ audit
+on 30 replicates (seeds $865000+\mathrm{rep}$) gives a capped excess of $+4.58$ (SE $0.39$), a realised
+$\mathrm{FDR}_s$ of 20.2\% (SE 1.2\%) and an adjusted bound of 27.9\% (SE 2.0\%); the bound holds in all 30
+replicates, but it is too loose to certify the nominal 4\% target. Equivalently, if the audit's capped excess is used
+as a plug-in bound, the nominal level must be lowered to $\beta/(1+4.58)=0.009$ at this cell; this is the operational
+price of certification at $r=1$. The condition is panel-averaged, since 3.3--14.4\% of individual wave-free null
 streams, and 63.5\% under AR(1) drift, had positive capped excess. In an exploratory audit of the null streams of the
 mixed panels (first 30 test
 replicates), the capped excess was negative at $r=5$ and $r=20$ but not established at $r=2$ ($+0.031$ [$-0.170$,

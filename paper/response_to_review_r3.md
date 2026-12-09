@@ -339,7 +339,8 @@ Section 6.3 gives the same comparison for RC-e-d-BH (Table 18).
 - The renewal bound is an expectation averaged over time. It does not control the FDR of any single day.
 - The drift condition is a property of the front-end and the data. It held in the audited wave-free and shared-frailty
   settings and failed under AR(1) drift.
-- The bound fails at r = 1.
+- The bound fails at r = 1; the new K=50 r=1 audit gives 20.2% realised against a 27.9% adjusted bound, so the
+  inequality holds but the guarantee is not useful at that level.
 - The real-data comparisons rest on few wave clusters, on an RKI period seen during development, and are therefore
   descriptive.
 
@@ -364,6 +365,14 @@ file except the K=50 probe, whose computation is unchanged.
   the RC reversal (`-0.027`).
 - **K=50 probe.** Re-run from the clean revision commit with the standard provenance block (full commit, dirty flag,
   script manifest, command, seed formula); the summary numbers are unchanged.
+- **K=50, r=1 audit.** A new post-hoc audit cell (`audit_ar1_drift_k50_r1`, 30 replicates, seeds `865000+rep`) gives
+  a capped excess of `+4.58` (SE 0.39), a realised `FDR_s` of `20.2%` (SE 1.2%) and an adjusted bound of `27.9%`
+  (SE 2.0%); the inequality holds in 30/30 replicates. The earlier statement that the adjusted bound was not
+  audited at r=1 is replaced by this result; it confirms that the bound holds but is too loose to certify the
+  nominal 4% target at r=1.
+- **Protocol reconstruction.** `paper/supplement/innovation_prereg_reconstruction.md` records the hypotheses, seed
+  blocks and decision rule reconstructed from `run_innovation_rc.py`; it is explicitly not the original protocol,
+  whose SHA-256 remains in `innovation_rc_v1_summary.json`. The original can be made available on request.
 - **Notation.** `N = 8` is defined at first use; `ARL_0` is identified as a design constant; the e-value denominator
   is `Q_i(y)` and panel arrivals are `V(s')`, removing the collisions with `D_i(s)` and `A_i(s-1)`.
 - **Packaging.** The data-availability URL no longer breaks inside the username; the response letter's counts are
