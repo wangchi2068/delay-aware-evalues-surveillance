@@ -149,16 +149,18 @@ def exact_cond_means(Y: np.ndarray, mu_true: np.ndarray, pi_cum: np.ndarray, r_t
                      streams=None, y_mults=(1.5, 3.0), cap: np.ndarray | None = None) -> dict:
     """Exact conditional means of the robust step e-value under the Gamma-Poisson-thinning DGP.
 
-    G_{s-1} = reports up to s-1 plus the latent mean of every reference date (a refinement of the observed
-    filtration; Prop R1 holds for any filtration to which M^+ is adapted).  Given the reports Y_{s-d}(d-1), the
+    G_{s-1} = reports up to s-1 plus the latent mean of every reference date.  This is a refinement of the
+    observed filtration, while the theorem is stated for G = F; the refinement is admissible here because
+    the carried state M^+ is F-measurable, so E[(1+M^+)(c-1)] is the same under both filtrations.  Given the reports Y_{s-d}(d-1), the
     lag-d increment of reference date s-d is NB(mean (r + y) mu p_d / (r + mu P_{d-1}), shape r + y), independent
     over d, so the arrival sum has the exact pmf of a sum of NBs (``exact_conv_pmf``).
 
     Returns ``c``: list of (K, T) arrays, E[e | G] with the support truncated at y_mult x (6.5 m + 12 sd) for each
-    entry of ``y_mults`` (when the working NB shape r_hat exceeds the true one, the robust e-value grows
-    geometrically in y faster than the true pmf decays, E[e | G] is infinite and the truncated value grows with the
-    truncation point -- reporting two truncations exposes this), and, if ``cap`` (K, T) is given, ``c_capped`` =
-    E[min(e, cap) | G] on the largest support (finite; Prop R1', ``theory_notes.md``).  NaN outside
+    entry of ``y_mults`` (when the working NB shape r_hat exceeds the true one the robust e-value can diverge, and
+    the truncated mean then grows with the truncation point -- reporting two truncations exposes this; a larger
+    working shape is necessary but not sufficient for divergence, and the implemented e-value clips log e at
+    [-50, 500]), and, if ``cap`` (K, T) is given, ``c_capped`` = E[min(e, cap) | G] on the largest support
+    (finite; Proposition 4.7).  NaN outside
     ``steps`` x ``streams``."""
     K, T, _ = Y.shape
     outs = [np.full((K, T), np.nan) for _ in y_mults]
@@ -445,7 +447,8 @@ def eval_audit_rep(task: dict) -> dict:
                     f"unweighted_mean_c_minus_1{lbl}": float(np.nanmean(cc - 1.0)), f"share_c_gt1{lbl}": float(np.nanmean(cc > 1.0)),
                     f"c_q50{lbl}": float(np.nanquantile(cc, 0.5)), f"c_q95{lbl}": float(np.nanquantile(cc, 0.95)),
                     f"c_max{lbl}": float(np.nanmax(cc)), f"rc_bound_realised{lbl}": float(BETA_RC * (1.0 + A.mean() / n))})
-    # share of stream-days on which the shape of the working NB is larger than the true one (E[e|G] = infinite)
+    # share of stream-days on which the working NB shape is larger than the true one (necessary, not sufficient,
+    # for divergence of the untruncated e-value)
     rr = fe["r"][:, rc["open"]]
     row["share_rhat_gt_rtrue"] = float(np.mean(rr > spec["r"]))
     row.update({

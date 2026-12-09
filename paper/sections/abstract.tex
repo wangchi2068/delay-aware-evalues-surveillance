@@ -6,7 +6,8 @@ compare three e-value back-ends with five calendar-matched classical rules. A re
 e-d-BH, which resets each stream after rejection, keeps its time-averaged per-day false discovery rate below
 $\beta|\mathcal{H}_0|/K$ under arbitrary cross-stream dependence whenever a panel-averaged drift condition holds;
 capping e-values at the rejection threshold leaves every decision unchanged and makes that condition auditable. The
-bound licenses the label-free level $\beta=\alpha$. In simulated $K=50$ panels with Sunday/Monday closures, the
+bound is conditional on that condition; the audit below evaluates it on null panels from the paper's generative model
+rather than assuming it, and where it is supported the bound licenses the label-free level $\beta=\alpha$. In simulated $K=50$ panels with Sunday/Monday closures, the
 calendar front-end lowers classical per-day FDR 1.5--2.6-fold, yet four of five classical rules remain at 15.2--25.2\%
 against a 4.00\% target, whereas all e-value back-ends stay at 0.47--0.75\%. In a held-out evaluation on a protocol
 fixed before the test block (200 replicates per cell), restarted e-d-BH at $\beta=0.05$ held time-averaged FDR at

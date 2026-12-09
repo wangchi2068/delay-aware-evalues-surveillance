@@ -34,8 +34,9 @@ yields a time-averaged per-day FDR bound for restarted e-d-BH under arbitrary cr
 (Proposition~\ref{prop:renewal}). A capped version makes the required drift condition finite and auditable
 (Proposition~\ref{prop:capped}). The same identity gives an alarm-count bound for thresholded detectors with reset
 (Proposition~\ref{prop:resetcount}) and a carryover bound that explains why resetting limits alarm runs
-(Lemma~\ref{lem:carryover}). The bound fixes the level of restarted e-d-BH a priori without labelled tuning; we refer
-to this configuration as renewal-certified e-d-BH (RC-e-d-BH).
+(Lemma~\ref{lem:carryover}). When the drift condition is supported by the target panel, the bound fixes the level of
+restarted e-d-BH a priori without labelled tuning; we refer to this configuration as renewal-certified e-d-BH
+(RC-e-d-BH), with the certificate understood as conditional on that support.
 \item \emph{A pre-registered and decomposed comparison}. Back-ends are compared on shared simulated panels along
 matched-FDR frontiers, in a factorial ablation of resetting, boosting and discounting, and in a pre-registered
 evaluation with disjoint tuning, test and audit seed blocks and continuously cross-fitted comparators. The drift

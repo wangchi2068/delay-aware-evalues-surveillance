@@ -4,7 +4,7 @@
   "schema_version": 1,
   "tables": [
     {
-      "bytes": 2232,
+      "bytes": 2372,
       "data_sources": [
         "experiment/results/innovation_rc_v1_summary.json"
       ],
@@ -15,7 +15,7 @@
       "n_seeds": 30,
       "path": "table_innov_audit.tex",
       "seeds": "860000+1000c+rep",
-      "sha256": "c1d641423bdf6ab282b50c2ea651a6bc14337151d4ca13ed81016ed81c449b01"
+      "sha256": "941061218f8298a842b8dcd4f3ec1f9d47c2749eee57853039ea28c139a4e5d8"
     },
     {
       "bytes": 1625,

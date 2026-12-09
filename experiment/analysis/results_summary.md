@@ -113,7 +113,7 @@ quiet, reverse_split, sensitivity, timing, paired, data_diagnostics; figures fig
 - The first-submission row reproduces the archived held-out numbers (det14 0.66, FDP 3.13 %, FAR 2.41 %, 91 false
   alarms; `methods["SB-DEVA-R legacy"].heldout`).
 - Exploratory paired tests of held-out det14 (`paired_vs_v2[<comparator>]`): exact wave-cluster sign-flip p = 0.25
-  (first submission, B7, B8) and 0.19 (B4, B5) with 9 wave clusters at a 21-day gap; wave-cluster bootstrap p 0.0079 (first
+  (first submission, B7, B8) and 0.19 (B4, B5) with 9 wave clusters at the legacy 21-day gap (the released tables use 28 days); wave-cluster bootstrap p 0.0079 (first
   submission), 0.0036 (B7), 0.0003 (B4), 0.0002 (B5), 0.035 (B8); Holm-adjusted 0.064, 0.036, 0.003, 0.002, 0.14
   (`p_cluster_signflip`, `p_wave_cluster`, `p_holm`). v2 detects more than e-LOND (difference +0.34, sign-flip
   p = 0.016). The held-out split has been inspected in earlier rounds; these p-values are descriptive.

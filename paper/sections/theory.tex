@@ -189,6 +189,23 @@ $\mathbf{1}\{i\in R_s\}/(|R_s|\vee1)\le(\beta/K)D_i(s)$. Summing over $i\in\math
 expectations and applying Lemma~\ref{lem:ledger} gives Equation~\eqref{eq:renewal-fdr}.
 \end{proof}
 
+\begin{remark}[Fixed open-step horizon, realized denominator and the null set]\label{rem:ratio}
+Proposition~\ref{prop:renewal} averages over a fixed number $n$ of open steps and takes $\mathcal{H}_0$ to be the
+streams that are null on all of them. The simulation and validation panels instead divide by the realized number of
+open days in the evaluation window. The closed-day indicator is $\mathcal{F}_{s-1}$-measurable and is computed from
+arrival history, never from an alarm, so no open day is removed in response to a rejection and the denominator does
+not depend on $R_s$. If $(\mathrm{H}1)$ holds at every null stream-day, then every summand
+$(1+S_i(s-1))(c_i(s)-1)$ is non-positive on every path, so the pathwise drift excess is non-positive, the ledger
+inequality holds pathwise for the realized open-step set, and the realized ratio inherits the bound. Under the weaker panel-averaged condition $(\overline{\mathrm{H}1})$ the guarantee covers
+the fixed-$n$ average; the realized ratio divides by a calendar-dependent $n$, so it is not implied by
+$(\overline{\mathrm{H}1})$ alone. In the simulated panels of Sections~\ref{sec:sim-frontier}--\ref{sec:sim-prereg}
+the reporting calendar has no closures, so $n$ is constant and the two averages coincide; the distinction matters for
+the panels with closed days (S10, RKI). A skip rule triggered by an alarm would break the argument, because the
+denominator would then depend on the rejections. Streams that are null only in a quiet segment after an earlier wave are outside
+$\mathcal{H}_0$; the evidence such a stream carries into the segment is bounded by Lemma~\ref{lem:carryover}, not by
+Proposition~\ref{prop:renewal}.
+\end{remark}
+
 \begin{lemma}[Bounded carryover]\label{lem:carryover}
 Every state carried forward by restarted e-d-BH satisfies $S_i(s)<K/\beta$. Consequently, if stream $i$ is null on
 the open steps $(a,b]$, the state carried in at time $a$ contributes less than one unit,
@@ -211,10 +228,13 @@ $\varepsilon(L)=(C_{\max}-1)|\Lambda|^{-1}\sum_\lambda\lambda^L$ of Proposition~
 carryover, which decays with the number of quiet steps. Lemma~\ref{lem:carryover} bounds the same term uniformly in
 $L$ for the reset rule.
 
-The expectations $c_i(s)$ can be infinite. For the robust e-value~\eqref{eq:erob}, the likelihood ratio grows
-geometrically in the count when the working shape exceeds the true shape, faster than the true negative-binomial tail
-decays, so $\Delta_i(n)$ need not be finite and $(\overline{\mathrm{H}1})$ cannot be checked numerically. Capping
-removes this obstacle without changing the procedure.
+The expectations $c_i(s)$ can be infinite. For the robust e-value~\eqref{eq:erob}, when the working shape exceeds the
+true shape the ratio grows polynomially in the count, so it either diverges or is eventually dominated by the
+exponential tail of the true negative-binomial law depending on the working mean. A larger working shape is therefore
+necessary but not sufficient for divergence; when divergence occurs, $\Delta_i(n)$ is infinite and
+$(\overline{\mathrm{H}1})$ cannot be checked numerically. Capping removes this obstacle without changing the procedure.
+The implementation also clips $\log e$ to $[-50,500]$, which makes every computed conditional mean finite; that clip is
+a numerical safeguard, distinct from the decision-preserving cap of Proposition~\ref{prop:capped}.
 
 \begin{proposition}[Capped ledger]\label{prop:capped}
 Let $\kappa_i(s)=K/\{\beta(1+S_i(s-1))\}$, which is $\mathcal{G}_{s-1}$-measurable, and

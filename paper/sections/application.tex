@@ -97,8 +97,9 @@ and a factor of 1.5 on the weekly one, at 1 versus 9 false alarms on RKI and 1 v
 \subsection{Renewal-certified e-d-BH on the validation panels}\label{sec:app-rc}
 
 Table~\ref{tab:innov_real} and Figure~\ref{fig:innov_real} report RC-e-d-BH at the a-priori level $\beta=0.05$ on both panels. Because the RKI
-validation period was seen during prototype development and both panels contain few wave clusters, these comparisons
-are descriptive. On RKI, RC-e-d-BH detects 0.48 of onsets at 8.3 FA/yr, against 0.42 at 25.6 FA/yr for locked
+validation period was seen during prototype development and both panels contain five and four wave clusters, these are
+descriptive operating points on a period used for calibration, not an external validation of either the detector or
+the certificate. On RKI, RC-e-d-BH detects 0.48 of onsets at 8.3 FA/yr, against 0.42 at 25.6 FA/yr for locked
 SB-DEVA-R. The paired detection difference is $+0.06$ (wave-cluster bootstrap interval 0.00--0.11), with three onsets
 detected only by RC-e-d-BH and none only by SB-DEVA-R, and SB-DEVA-R has 3.06 times the false-alarm rate (paired block
 bootstrap 1.67--4.29). Clusters for these intervals start when consecutive onsets are more than 28 days apart, which
@@ -111,9 +112,10 @@ lowers the RKI burden to 4.2 FA/yr at 0.34 detection.
   \centering
   \includegraphics[width=0.95\linewidth]{figures/innovation/fig_innov_real.pdf}
   \caption{Validation-panel operating points for the renewal-certified rules. (a) RKI COVID-19, 14-day detection against
-  null false alarms per panel-year; (b) SurvStat influenza, 2-week detection against the same axis. Both axes are
-  logarithmic in the alarm rate and the bars are exact conditional Poisson 95\% intervals, so overlapping intervals
-  indicate that the detection differences in Table~\ref{tab:innov_real} are not resolved by 50 and 41 onsets.}
+  null false alarms per panel-year; (b) SurvStat influenza, 2-week detection against the same axis. The horizontal axis
+  is logarithmic; the horizontal bars are exact conditional Poisson 95\% intervals for the alarm rate and carry no
+  information about the vertical axis. Detection differences are tested by the paired wave-cluster bootstrap in
+  Table~\ref{tab:innov_real}, not by overlap of these bars.}
   \label{fig:innov_real}
 \end{figure}
 

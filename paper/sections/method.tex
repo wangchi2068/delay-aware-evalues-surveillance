@@ -199,7 +199,9 @@ B8 & Two-stage Bayesian nowcast \cite{hohle2014bayesian} with posterior variance
 
 \begin{table}[!tbp]
 \centering
-\caption{Error and detection measures. $\mathcal{H}^{(L)}_{0,s}$ denotes jurisdictions non-elevated over the last $L$ open reporting steps.}
+\caption{Error and detection measures. $\mathcal{H}^{(L)}_{0,s}$ denotes jurisdictions non-elevated over the last $L$
+open reporting steps; $\mathcal{H}_0$ in the FDR rows denotes streams null over the whole evaluation window. Alarms
+raised in previously elevated streams are counted by FAR and EOP, not by the FDR.}
 \label{tab:metrics}
 \footnotesize
 \begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.8cm}}
@@ -207,7 +209,8 @@ B8 & Two-stage Bayesian nowcast \cite{hohle2014bayesian} with posterior variance
 Measure & Definition & Unit & Theory status \\
 \midrule
 $\mathrm{FDR}^{(L)}_s$ & $\mathbb{E}[|R_s\cap\mathcal{H}^{(L)}_{0,s}|/(|R_s|\vee1)]$ & fixed open step $s$ & Prop.~\ref{prop:finite} (Arm C under (H1)--(H2)) \\
-Time-averaged $\mathrm{FDR}_s$ (open) & $n^{-1}\sum_{s\le n}\mathbb{E}[|R_s\cap\mathcal{H}_0|/(|R_s|\vee 1)]$ over open steps & open steps & Prop.~\ref{prop:renewal} (Arm B under the drift condition) \\
+Time-averaged $\mathrm{FDR}_s$ (open) & $n^{-1}\sum_{s\le n}\mathbb{E}[|R_s\cap\mathcal{H}_0|/(|R_s|\vee 1)]$ over open steps, $\mathcal{H}_0$ null on all of them & $n$ open steps (Remark~\ref{rem:ratio}) & Prop.~\ref{prop:renewal} (Arm B under the drift condition) \\
+Open-day average (realized) & $\hat n^{-1}\sum_{s\le\hat n}|R_s\cap\mathcal{H}_0|/(|R_s|\vee1)$ with $\hat n$ the realized open days of the window & evaluation window & sample version of the row above; Remark~\ref{rem:ratio} \\
 Per-day panel FWER & $\Pr(R_s\cap\mathcal{H}_{0,s}\neq\emptyset)$ averaged over days & simulation, per day & equals $\mathrm{FDR}_s$ under global null \\
 Per-day mixed $\mathrm{FDR}_s$ (all days) & mean of $|R_s\cap\mathcal{H}_0|/(|R_s|\vee 1)$ over all calendar days, DGP-fixed null streams & mixed panel, per day & empirical test of Prop.~\ref{prop:finite}(c) \\
 Alarm-level FDP / FAR & false alarms / all alarms; false alarms / non-elevated cell-days & pooled validation & empirical only \\

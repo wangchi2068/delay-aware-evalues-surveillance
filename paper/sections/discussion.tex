@@ -31,15 +31,18 @@ be audited. Setting $\beta=\alpha$ then fixes the level a priori. In the pre-reg
 level stayed below the nominal bound in every cell where the audit supported the drift condition and raised detection substantially
 over both the locked SB-DEVA-R and the conservative default $\beta=0.01$. The price of certification without labels
 is conservativeness. Restarted e-d-BH cross-fitted to 4\% with labelled tuning data detects more, and at $r=20$ a
-cross-fitted SB-DEVA-R does as well. The bound is an expectation averaged over time, not a per-day guarantee, and the
+cross-fitted SB-DEVA-R does as well. The intervals for these cross-fitted contrasts resample the test block only and do
+not include the uncertainty of the tuning-block calibration. The bound is an expectation averaged over time, not a per-day guarantee, and the
 condition it requires is a joint property of the front-end, the data and the reset back-end, which failed under AR(1)
 baseline drift.
 
 \subsection{Operational selection guidelines}\label{sec:disc-practice}
 
-Table~\ref{tab:practice_guide} summarises the selection among the three calendar-aware e-value back-ends. For routine
-multi-jurisdiction alerting, the calendar-aware front-end with restarted e-d-BH at $\beta=\alpha$ is the default,
-since it has the time-averaged FDR certificate and the highest detection at matched error. When an explicit annual budget of
+Table~\ref{tab:practice_guide} summarises the selection among the three calendar-aware e-value back-ends. For
+multi-jurisdiction alerting, the calendar-aware front-end with restarted e-d-BH at $\beta=\alpha$ is the default where
+the target panel has evidence for the drift condition, as in the audited wave-free and shared-frailty settings; it then
+has the time-averaged FDR certificate and the highest detection at matched error. Where that evidence is absent, the
+bound does not apply and the level must be tuned on labelled data as before. When an explicit annual budget of
 null alarms is the operational constraint, the SR e-detector with $c=K n_{\mathrm{yr}}/B$
 (Proposition~\ref{prop:resetcount}) or the doubly certified DC-e-d-BH provides it at some cost in detection. SB-DEVA-R
 remains appropriate when a fixed-day (per-time) FDR statement with a simulation anchor is required and a higher
@@ -58,7 +61,7 @@ the validation split with Calendar ON.}
 Back-end arm & Formal theory scope & Observed operating profile & Recommended use \\
 \midrule
 Arm A: SR e-detector & Expected null alarms per stream at most $(n+\Delta_i(n))/c$ with reset (Prop.~\ref{prop:resetcount}); single-cycle ARL without reset (Prop.~\ref{prop:eop}(a)) & RKI 0.38 detection at 4.7 FA/yr at the default threshold; matched-FDR power below Arm B & An explicit annual budget of null alarms per stream \\
-Arm B: restarted e-d-BH (RC-e-d-BH at $\beta=\alpha$) & Time-averaged FDR at most $\beta|\mathcal{H}_0|/K$ under the panel-averaged drift condition, any dependence (Props.~\ref{prop:renewal},~\ref{prop:capped}); the drift condition fails under AR(1) drift, and the nominal bound is exceeded at $r=1$ & Highest matched-FDR detection at $r\in\{2,5,20\}$; RKI 0.40 at 4.7 FA/yr ($\beta=0.01$) and 0.48 at 8.3 FA/yr ($\beta=0.05$) & Default for routine surveillance; DC variant when an alarm budget must also hold \\
+Arm B: restarted e-d-BH (RC-e-d-BH at $\beta=\alpha$) & Time-averaged FDR at most $\beta|\mathcal{H}_0|/K$ under the panel-averaged drift condition, any dependence (Props.~\ref{prop:renewal},~\ref{prop:capped}); the drift condition fails under AR(1) drift, and the nominal bound is exceeded at $r=1$ & Highest matched-FDR detection at $r\in\{2,5,20\}$; RKI 0.40 at 4.7 FA/yr ($\beta=0.01$) and 0.48 at 8.3 FA/yr ($\beta=0.05$) & Default where the target panel supports the drift condition; DC variant when an alarm budget must also hold \\
 Arm C: SB-DEVA-R & Per-time finite-memory FDR (Prop.~\ref{prop:finite}) under pointwise (H1)--(H2), nominal under working-model validity; realised violations 7.2--14.5\% (H1) and 2.9--14.8\% (H2) & Highest RKI burden (25.6 FA/yr, quiet FAR 2.50\%); 0.51 detection on influenza at 3.2 FA/yr & When a per-time theorem-plus-simulation anchor is required, accepting a higher carryover burden \\
 \bottomrule
 \end{tabular}
