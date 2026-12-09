@@ -94,7 +94,7 @@ and a factor of 1.5 on the weekly one, at 1 versus 9 false alarms on RKI and 1 v
 \input{tables/table_fa_ratio_rki}
 \input{tables/table_ablation_reset_rki}
 
-\subsection{Renewal-certified e-d-BH on the validation panels}\label{sec:app-rc}
+\subsection{Renewal-conditioned e-d-BH on the validation panels}\label{sec:app-rc}
 
 Table~\ref{tab:innov_real} and Figure~\ref{fig:innov_real} report RC-e-d-BH at the a-priori level $\beta=0.05$ on both panels. Because the RKI
 validation period was seen during prototype development and both panels contain five and four wave clusters, these are
@@ -105,13 +105,13 @@ detected only by RC-e-d-BH and none only by SB-DEVA-R, and SB-DEVA-R has 3.06 ti
 bootstrap 1.67--4.29). Clusters for these intervals start when consecutive onsets are more than 28 days apart, which
 gives five clusters on RKI and four on influenza. Relative to restarted e-d-BH at $\beta=0.01$, RC-e-d-BH detects four
 more onsets (0.48 vs 0.40) at 1.8 times the false-alarm rate (8.3 vs 4.7 FA/yr). On influenza, RC-e-d-BH detects 0.49
-at 2.0 FA/yr, one onset fewer than locked SB-DEVA-R, which raises 1.6 times as many false alarms. The doubly certified variant
+at 2.0 FA/yr, one onset fewer than locked SB-DEVA-R, which raises 1.6 times as many false alarms. The doubly bounded variant
 lowers the RKI burden to 4.2 FA/yr at 0.34 detection.
 
 \begin{figure}[!tbp]
   \centering
   \includegraphics[width=0.95\linewidth]{figures/innovation/fig_innov_real.pdf}
-  \caption{Validation-panel operating points for the renewal-certified rules. (a) RKI COVID-19, 14-day detection against
+  \caption{Validation-panel operating points for the renewal-conditioned rules. (a) RKI COVID-19, 14-day detection against
   null false alarms per panel-year; (b) SurvStat influenza, 2-week detection against the same axis. The horizontal axis
   is logarithmic; the horizontal bars are exact conditional Poisson 95\% intervals for the alarm rate and carry no
   information about the vertical axis. Detection differences are tested by the paired wave-cluster bootstrap in

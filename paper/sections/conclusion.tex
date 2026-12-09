@@ -3,13 +3,15 @@
 Separating a causal reporting-calendar front-end from the sequential decision back-end clarifies what each component
 contributes in delayed panel surveillance. Stratifying delay completeness by reporting weekday and skipping closed
 reporting days removes backlog false-alarm artefacts for classical and e-value procedures alike, yet four of five
-classical comparators still exceed the per-day FDR target several-fold on simulated closure panels and trail along
-recalibrated frontiers. Among the e-value back-ends, resetting a stream after rejection is the component that limits
-carryover and alarm burden, and a renewal ledger turns this mechanism into a time-averaged FDR bound under a
-panel-averaged, auditable drift condition. Where that condition is supported, the bound fixes the level of restarted
-e-d-BH without labelled tuning, and the resulting procedure detected more onsets than discounted, boosted SB-DEVA-R in
-a pre-registered held-out evaluation while staying within its bound. The drift condition fails under
-persistent baseline drift, where the capped excess turns positive and the nominal bound no longer applies; the realised
-FDR of 8.37\% nevertheless stays below the 9.52\% upper bound implied by that excess. At $r=1$ the nominal bound is exceeded
-and the adjusted bound was not audited. Extending the certificate to drifting baselines and validating it on independent
-multi-cluster delayed surveillance panels remain open problems.
+classical comparators (three with transported S2 thresholds, plus B7 at its nominal level) still exceed the per-day FDR target several-fold on simulated
+closure panels, and B8 remains above target; all five trail along recalibrated frontiers. Among the e-value back-ends,
+resetting a stream after rejection is the component that limits carryover and alarm burden, and a renewal ledger turns
+this mechanism into a time-averaged FDR bound under a panel-averaged, auditable drift condition. Where the audit
+supports that condition, the bound fixes the level of restarted e-d-BH without labelled tuning. In the pre-specified
+simulated test block, the resulting procedure detected more onsets than discounted, boosted SB-DEVA-R at its a-priori
+level; at a common 4\% target the advantage held at $r=2$ and 5 and reversed at $r=20$, and the RKI comparison is
+descriptive. The drift condition fails under persistent baseline drift: the realised FDR was 7.60\% at $K=16$ and
+18.94\% at $K=50$ against the nominal 5\%, while the $K=16$ audit's 8.37\% stays below the 9.52\% adjusted bound
+implied by the realised excess. At $r=1$ the nominal bound is exceeded and the adjusted bound was not audited.
+Extending the certificate to drifting baselines and validating it on independent multi-cluster delayed surveillance
+panels remain open problems.

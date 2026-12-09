@@ -1,0 +1,19 @@
+The expectations $c_i(s)$ can be infinite. For the robust e-value~\eqref{eq:erob}, the numerator is the five-point
+mixture over $\rho$ and the denominator is the supremum over $\phi$. As $y\to\infty$ the numerator is dominated by
+$\rho=4$ and the denominator by $\phi=\phi_U$, so
+\begin{equation}
+e(y)=\frac{\frac15\sum_{\rho}p(y;\rho\mu,\hat r)}{\sup_{\phi}p(y;\phi\mu,\hat r)}
+\sim C\left[\frac{b(4\mu)}{b(\phi_U\mu)}\right]^{y},
+\qquad b(m)=\frac{m}{m+\hat r},
+\label{eq:evalue-tail}
+\end{equation}
+with $C=\frac15[(1-b(4\mu))/(1-b(\phi_U\mu))]^{\hat r}$. The ratio is exponential, not polynomial; the polynomial
+factor $y^{r_d-1}$ comes from the true negative-binomial tail. The expectation under the true law therefore diverges or
+converges according to the product of the e-value base and the true tail base; at the boundary the polynomial factor
+makes the sum diverge because the true shape is at least one, so the divergence set is a closed half-line in
+$\hat r$. A larger working shape is necessary but not sufficient for divergence: it changes
+the base through $\hat r$, but does not by itself make the product exceed one. When divergence occurs, $\Delta_i(n)$
+is infinite and $(\overline{\mathrm{H}1})$ cannot be checked numerically. Capping removes this obstacle without
+changing the procedure. The implementation also clips $\log e$ to $[-50,500]$, which makes every computed conditional
+mean finite; that clip is a numerical safeguard, distinct from the decision-preserving cap of
+Proposition~\ref{prop:capped}.

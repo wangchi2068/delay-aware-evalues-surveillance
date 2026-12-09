@@ -6,3 +6,7 @@ paper/tables/**/manifest.json text eol=lf
 experiment/data/*.csv text eol=lf
 experiment/code/** text eol=lf
 experiment/config/** text eol=lf
+experiment/results/*.json text eol=lf
+experiment/results/**/*.json text eol=lf
+paper/figures/**/manifest.json text eol=lf
+experiment/analysis/*.md text eol=lf

@@ -60,7 +60,7 @@
       "sha256": "a819b95465f6122362f88486cd859fac1fdcb0cbcfb8a41020d206f269d81159"
     },
     {
-      "bytes": 3354,
+      "bytes": 3544,
       "data_sources": [
         "experiment/results/dataset_landscape_v2.json"
       ],
@@ -71,7 +71,7 @@
       "n_seeds": 1,
       "path": "table_dataset_landscape.tex",
       "seeds": null,
-      "sha256": "b3c315fd136a216f93ab63254193cc9a820202483533b0a2fdcc2a5d8d94a71a"
+      "sha256": "f9963f135507afe3f5ddf57662f0d552b0dd01997d290c9a91637f1eda2ac14f"
     },
     {
       "bytes": 1278,

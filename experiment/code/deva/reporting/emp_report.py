@@ -623,7 +623,9 @@ def table_dataset_landscape(T, ds_data: dict, src) -> None:
                      "reference panel is listed for comparison. The per-triangle audit record for every listed row is in "
                      "\\texttt{dataset\\_landscape\\_v2.json}; the aggregate count covers all audited triangles. "
                      "$N_{\\mathrm{eff}}$ is the Kish effective number of \\emph{temporal clusters}, not of streams, so it "
-                     "can exceed $K$ when clusters are balanced. " + zero_sentence),
+                     "can exceed $K$ when clusters are balanced. For the SurvStat influenza row, the Hub carries 12 regional "
+                     "units; the audit uses the 6 with sufficient series, and the lag-0 value is the weekly median (the "
+                     "analysis panel mean is 51.0\\%). " + zero_sentence),
             colspec=r"lccccccc>{\raggedright\arraybackslash}p{3.6cm}",
             header=[r"Source & Freq. & $K$ & $T$ & lag-0 & Events & $N_c$ & $N_{\mathrm{eff}}$ & Audit / limitation"],
             rows=rows, size=r"\scriptsize", tabcolsep="2.5pt")

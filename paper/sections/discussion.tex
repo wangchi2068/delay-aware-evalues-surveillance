@@ -6,11 +6,15 @@ Factoring surveillance detectors into a causal reporting-calendar front-end and 
 two ambiguities of earlier evaluations. The $2\times N$ factorial shows that reporting closures corrupt both e-value
 and classical procedures. Weekday-stratified delay estimation with closed-day suppression therefore belongs in the
 shared front-end; on RKI it removes B7's Tuesday baseline artefact (detection 0.66 to 0.24) and lowers classical FAR
-for B4, B5 and B8. Behind this shared front-end, four of five classical comparators still exceed the 4.00\%
-mixed-panel target by a factor of 3.8 to 6.3 under Sunday/Monday closures (15.2--25.2\%). B8 exceeds it on open days
+for B4, B5 and B8. Behind this shared front-end, four of five classical comparators (three with transported S2
+thresholds, plus B7 at its nominal level) still exceed the
+4.00\% open-day target by a factor of 5.3 to 8.9 on open days under Sunday/Monday closures at $r=5$ (21.2--35.4\%;
+15.2--25.2\% over all days). B8 exceeds it on open days
 (6.23\% $\mathrm{FDR}_s$, 9.71\% FWER), and the classical rules also trail along recalibrated frontiers at
 $r\in\{2,5,20\}$. The e-value layer therefore supplies multiplicity calibration under delay-induced and cross-stream
-dependence that the calendar correction alone does not provide.
+dependence that the calendar correction alone does not provide. B4 and B4-Agg are not valid under the null at
+$r\le5$ (Table~9), so their failure illustrates threshold transport rather than the best achievable classical
+performance; a dispersion-robust empirical-null baseline is left to future work.
 
 The comparison of back-ends turns on resetting. At matched realised error, restarted e-d-BH detects more onsets
 than SB-DEVA-R at $r=2$ and $r=5$ under in-sample, split-half and held-out cross-fitted calibration. At $r=20$ the
@@ -43,11 +47,11 @@ baseline drift.
 
 Table~\ref{tab:practice_guide} summarises the selection among the three calendar-aware e-value back-ends. For
 multi-jurisdiction alerting, the calendar-aware front-end with restarted e-d-BH at $\beta=\alpha$ is the default where
-the target panel has evidence for the drift condition, as in the audited wave-free and shared-frailty settings; it then
+panels representative of the target show evidence for the drift condition, as in the audited wave-free and shared-frailty settings; it then
 has the time-averaged FDR certificate and the highest detection at matched error. Where that evidence is absent, the
 bound does not apply and the level must be tuned on labelled data as before. When an explicit annual budget of
 null alarms is the operational constraint, the SR e-detector with $c=K n_{\mathrm{yr}}/B$
-(Proposition~\ref{prop:resetcount}) or the doubly certified DC-e-d-BH provides it at some cost in detection. SB-DEVA-R
+(Proposition~\ref{prop:resetcount}) or the doubly bounded DC-e-d-BH provides it at some cost in detection. SB-DEVA-R
 remains appropriate when a fixed-day (per-time) FDR statement with a simulation anchor is required and a higher
 carryover burden is acceptable. Its theorem rests on pointwise conditions that fail on 7.2--14.5\% (H1) and
 2.9--14.8\% (H2) of realised null stream-days. In every case, dispersion clips should be fixed on development data of
@@ -64,7 +68,7 @@ the validation split with Calendar ON.}
 Back-end arm & Formal theory scope & Observed operating profile & Recommended use \\
 \midrule
 Arm A: SR e-detector & Expected null alarms per stream at most $(n+\Delta_i(n))/c$ with reset (Prop.~\ref{prop:resetcount}); single-cycle ARL without reset (Prop.~\ref{prop:eop}(a)) & RKI 0.38 detection at 4.7 FA/yr at the default threshold; matched-FDR power below Arm B & An explicit annual budget of null alarms per stream \\
-Arm B: restarted e-d-BH (RC-e-d-BH at $\beta=\alpha$) & Time-averaged FDR at most $\beta|\mathcal{H}_0|/K$ under the panel-averaged drift condition, any dependence (Props.~\ref{prop:renewal},~\ref{prop:capped}); the drift condition fails under AR(1) drift, and the nominal bound is exceeded at $r=1$ & Highest matched-FDR detection at $r\in\{2,5,20\}$; RKI 0.40 at 4.7 FA/yr ($\beta=0.01$) and 0.48 at 8.3 FA/yr ($\beta=0.05$) & Default where the target panel supports the drift condition; DC variant when an alarm budget must also hold \\
+Arm B: restarted e-d-BH (RC-e-d-BH at $\beta=\alpha$) & Time-averaged FDR at most $\beta|\mathcal{H}_0|/K$ under the panel-averaged drift condition, any dependence (Props.~\ref{prop:renewal},~\ref{prop:capped}); the drift condition fails under AR(1) drift, and the nominal bound is exceeded at $r=1$ & Highest matched-FDR detection at $r\in\{2,5,20\}$; RKI 0.40 at 4.7 FA/yr ($\beta=0.01$) and 0.48 at 8.3 FA/yr ($\beta=0.05$) & Default where representative panels support the drift condition; DC variant when an alarm budget must also hold \\
 Arm C: SB-DEVA-R & Per-time finite-memory FDR (Prop.~\ref{prop:finite}) under pointwise (H1)--(H2), nominal under working-model validity; realised violations 7.2--14.5\% (H1) and 2.9--14.8\% (H2) & Highest RKI burden (25.6 FA/yr, quiet FAR 2.50\%); 0.51 detection on influenza at 3.2 FA/yr & When a per-time theorem-plus-simulation anchor is required, accepting a higher carryover burden \\
 \bottomrule
 \end{tabular}

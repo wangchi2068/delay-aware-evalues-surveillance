@@ -1,21 +1,17 @@
 \begin{abstract}
-Multi-jurisdiction surveillance uses reporting triangles with right-truncation, periodic closures and cross-stream
-dependence. We separate a causal reporting-calendar front-end (weekday-stratified completeness, closed-day skip-step,
-composite-null step e-value) from the decision back-end, and compare three e-value back-ends with five calendar-matched
-classical rules. A renewal ledger shows that restarted e-d-BH, which resets each stream after rejection, keeps its
-time-averaged per-day FDR below $\beta|\mathcal{H}_0|/K$ under arbitrary cross-stream dependence whenever a
-panel-averaged drift condition holds; capping e-values at the rejection threshold leaves decisions unchanged and makes
-the condition auditable. The bound is conditional; where the audit supports it, it licenses the label-free level
-$\beta=\alpha$. In simulated $K=50$ panels with Sunday/Monday closures, the calendar front-end lowers classical
-per-day FDR 1.5--2.6-fold, yet four of five classical rules with transported thresholds remain at 15.2--25.2\%
-against a 4.00\% target, whereas the e-value back-ends stay at 0.47--0.75\%. In a held-out evaluation fixed before
-the test block (200 replicates per cell), restarted e-d-BH at $\beta=0.05$ held time-averaged FDR at 3.29\%, 2.01\%
-and 1.11\% at $r=2$, 5 and 20. Its 14-day detection exceeded SB-DEVA-R at $\alpha=0.05$ by 0.184, 0.135 and 0.050,
-but SB-DEVA-R realised lower FDR (1.60\%, 1.10\%, 0.77\%); at matched 4\% the gains were $+0.131$, $+0.038$ and
-$-0.027$, reversing at $r=20$. Under AR(1) drift the condition failed and FDR reached 8.37\%, below the 9.52\% bound
-implied by the realised excess; at $r=1$ the nominal bound was exceeded. Resetting explains most of the alarm-burden
-gap. On RKI COVID-19 validation data, SB-DEVA-R raised 3.7--5.4 times as many false alarms per year at comparable
-detection.
+Surveillance uses reporting triangles with right-truncation, periodic closures and dependence. We separate
+a causal calendar front-end (weekday completeness, closed-day skip, composite-null e-value) from the back-end, and compare three e-value back-ends with five classical rules. A renewal ledger shows restarted e-d-BH, resetting after rejection, keeps its time-averaged per-day FDR below $\beta|\mathcal{H}_0|/K$ under
+arbitrary dependence when a panel-averaged drift condition holds; capping e-values at the rejection threshold leaves
+decisions unchanged and makes the condition auditable. The bound is conditional; the audit supports it on null panels but is inconclusive at mixed $r=2$. In simulated $K=50$ panels with Sunday/Monday closures, the
+calendar front-end lowers classical per-day FDR 1.5--2.6-fold, yet four of five classical rules (three transported,
+plus B7 at its nominal level) remain at 21.2--35.4\% on open days against a 4.00\% open-day target; level-matched
+settings stay under it with detection 0.23--0.41 at $r=2$. In a pre-specified test (200 replicates/cell),
+restarted e-d-BH at $\beta=0.05$ held time-averaged FDR at 3.29\%, 2.01\% and 1.11\% at $r=2$, 5 and 20, and detected
+more than SB-DEVA-R, which realised lower FDR (1.60\%, 1.10\%, 0.77\%). At a common 4\% target, cross-fitted e-d-BH
+detected more than SB-DEVA-R by 0.175, 0.138 and 0.048; the untuned RC variant reverses at $r=20$. Under AR(1) drift
+the condition failed: realised FDR was 7.60\% at $K=16$ and 18.94\% at $K=50$ against the nominal 5\%. Resetting
+explains most of the alarm gap. On RKI validation data, SB-DEVA-R raised 3.7--5.4 times as many false alarms per
+year at comparable detection.
 \end{abstract}
 
 \vspace{0.5em}\noindent\textbf{Keywords:} reporting delay; publication calendar; e-values; e-BH; sequential surveillance; false discovery rate

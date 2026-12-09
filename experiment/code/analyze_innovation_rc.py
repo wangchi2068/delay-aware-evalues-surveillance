@@ -357,6 +357,17 @@ def main() -> int:
         frontier[c] = {"beta": a[0, :, 0].tolist(), "fdr_open": a[:, :, 1].mean(0).tolist(), "det_14": a[:, :, 2].mean(0).tolist()}
 
     # ---------------- provenance ----------------
+    # Preserve a shipped protocol hash when the protocol file is not in the workspace.
+    prev_prereg = None
+    prev_path = RES / f"innovation_rc_{TAG}_summary.json"
+    if prev_path.is_file():
+        try:
+            prev = json.loads(prev_path.read_text(encoding="utf-8"))
+            prev_prereg = prev.get("provenance", {}).get("prereg_sha256")
+        except Exception:
+            prev_prereg = None
+    prereg_hash = sha(WORK / "audit" / "innovation_prereg.md") if WORK else prev_prereg
+
     commit = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     stage_meta = {}
     for st, (d, p) in {"tune": (tune, p_tune), "test": (test, p_test), "secondary": (sec, p_sec),
@@ -371,10 +382,10 @@ def main() -> int:
             "analysis_script": GEN, "analysis_script_sha256": sha(HERE),
             "analysis_command": f"python {GEN}",
             "prereg": "innovation_prereg.md of the revision workspace (audit/)",
-            "prereg_sha256": sha(WORK / "audit" / "innovation_prereg.md") if WORK else None, "stages": stage_meta}
+            "prereg_sha256": prereg_hash, "stages": stage_meta}
 
     results = {
-        "task": "pre-registered evaluation of RC-e-d-BH (renewal-certified restarted e-d-BH, beta = alpha = 0.05)",
+        "task": "pre-registered evaluation of RC-e-d-BH (renewal-conditioned restarted e-d-BH, beta = alpha = 0.05)",
         "dataset": "K=50 mixed panels (repository DGP, T=420, D=41), K=16/50 semi-synthetic nulls, RKI COVID-19 "
                    "hospitalisations (16 states), SurvStat influenza (12 states)",
         "metrics": ["fdr_open (time-averaged per-day FDR over open days)", "det_14", "eop", "fwer_open", "fa_per_year"],

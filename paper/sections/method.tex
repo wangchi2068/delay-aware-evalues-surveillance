@@ -15,7 +15,7 @@ Tuesday--Saturday; 96\% of Sundays have zero arrivals), shifting reports into Tu
 affect 0.166\% of validation lag increments.
 
 The second panel is the weekly SurvStat influenza triangle distributed by RESPINOW \cite{respinow2024hub} across 12
-regional units from 2021-11-07 to 2026-01-18 (220 weeks, 51.0\% reported at lag zero and 99.1\% by lag two; development
+regional units from 2021-11-07 to 2026-01-18 (220 weeks, 51.0\% reported at lag zero (weekly median 49.0\%) and 99.1\% by lag two; development
 2022-03-06 to 2023-07-02, validation 2023-07-02 to 2025-12-14 with 41 onsets). Events are identified retrospectively
 on matured counts (7-day centred mean $\ge 1.5\times$ preceding 28-day minimum for $\ge 14$ days on RKI; 3-week centred
 mean $\ge \max(5, 1.5\times\text{12-week min})$ for $\ge 2$ weeks on influenza), with primary horizons of 14 days and
@@ -80,6 +80,10 @@ from the decision layer.
 
 \subsection{Three e-value decision back-ends}\label{sec:decision}
 
+Notation in this section: $c_i(s)$ is the conditional mean of the step e-value, $c$ the alarm threshold, $C_s$ the
+closed-day indicator, $C_{\max}$ the cap, $B$ the annual null-alarm budget, and $N_i(n)$ the number of alarms;
+$N=8$ is the number of procedures in the factorial.
+
 Given the same step e-values $\{e_i(s)\}_{i=1}^K$ on open reporting days ($C_s=0$; skipped when $C_s=1$), we compare
 three sequential decision architectures, summarised in Figure~\ref{fig:framework} and Table~\ref{tab:notation}.
 
@@ -102,7 +106,7 @@ Arm B has no boosting, discounting or cap. Proposition~\ref{prop:renewal} bounds
 $\beta|\mathcal{H}_0|/K$ under a panel-averaged drift condition. The first version of this study used the
 conservative level $\beta=0.01$, which is retained as the default in the factorial and fixed-level tables. Setting
 $\beta=\alpha$ makes the bound equal to the target $\alpha K_0/K$ of Arm C without any labelled tuning. We call
-Arm B at $\beta=\alpha=0.05$ renewal-certified e-d-BH (RC-e-d-BH). A doubly certified variant (DC-e-d-BH) rejects
+Arm B at $\beta=\alpha=0.05$ renewal-conditioned e-d-BH (RC-e-d-BH). A doubly bounded variant (DC-e-d-BH) rejects
 only streams that are e-BH rejections and also satisfy $M_i(s)\ge c_B$. The floor is $c_B=K\,n_{\mathrm{yr}}/B$, where
 $n_{\mathrm{yr}}$ is the number of open steps per year estimated on development data and $B=5$ null alarms per year.
 DC-e-d-BH inherits the alarm-count bound of Proposition~\ref{prop:resetcount}, and the FDR bound of
@@ -181,7 +185,9 @@ differences use a wave-cluster bootstrap and are descriptive.
 
 \begin{table}[!tbp]
 \centering
-\caption{Unified front-end, e-value decision back-ends, and classical comparators.}
+\caption{Unified front-end, e-value decision back-ends, and classical comparators. Calendar OFF uses lag-only delay
+estimation; Calendar ON uses the weekday-stratified completeness and the closed-day skip. B6 (nowcast + CUSUM) is a
+secondary comparator in the null grid only.}
 \label{tab:notation}
 \footnotesize
 \begin{tabular}{l>{\raggedright\arraybackslash}p{10.6cm}}
@@ -190,7 +196,7 @@ Procedure & Definition \\
 \midrule
 SR e-detector [SR e-det.] & Arm A: undiscounted, unboosted open-day recursion $M_i(s)=(1+M_i(s-1))e_i(s)$; alarms at $M_i\ge 2K\cdot\mathrm{ARL}_0$ with reset \\
 Restarted e-d-BH [e-d-BH] & Arm B: open-day e-BH at level $\beta$ on undiscounted $M_i(s)$, resetting rejected streams \\
-SB-DEVA-R [v2] & Arm C: bounded-memory discounted SR ($\Lambda$, $C_{\max}=500$), conditional boost $b_i(s)$, open-day e-BH at level $\alpha$ \\
+SB-DEVA-R & Arm C: bounded-memory discounted SR ($\Lambda$, $C_{\max}=500$), conditional boost $b_i(s)$, open-day e-BH at level $\alpha$ \\
 B4, B4-Agg & Quasi-Poisson Farrington exceedance with cross-state BH on lag-0 and 7-period sums (tested with Calendar OFF and ON) \\
 B5 & Lag-zero negative-binomial exceedance with twofold overdispersion inflation (Calendar OFF and ON) \\
 B7 & Same-lag count vs.\ past baseline NB $p$-value with cross-state BH (Calendar ON matches reporting weekdays and skips closures) \\
@@ -214,7 +220,7 @@ $\mathrm{FDR}^{(L)}_s$ & $\mathbb{E}[|R_s\cap\mathcal{H}^{(L)}_{0,s}|/(|R_s|\vee
 Time-averaged $\mathrm{FDR}_s$ (open) & $n^{-1}\sum_{s\le n}\mathbb{E}[|R_s\cap\mathcal{H}_0|/(|R_s|\vee 1)]$ over open steps, $\mathcal{H}_0$ null on all of them & $n$ open steps (Remark~\ref{rem:ratio}) & Prop.~\ref{prop:renewal} (Arm B under the drift condition) \\
 Open-day average (realized) & $\hat n^{-1}\sum_{s\le\hat n}|R_s\cap\mathcal{H}_0|/(|R_s|\vee1)$ with $\hat n$ the realized open days of the window & evaluation window & sample version of the row above; Remark~\ref{rem:ratio} \\
 Per-day panel FWER & $\Pr(R_s\cap\mathcal{H}_{0,s}\neq\emptyset)$ averaged over days & simulation, per day & equals $\mathrm{FDR}_s$ under global null \\
-Per-day mixed $\mathrm{FDR}_s$ (all days) & mean of $|R_s\cap\mathcal{H}_0|/(|R_s|\vee 1)$ over all calendar days, DGP-fixed null streams & mixed panel, per day & empirical test of Prop.~\ref{prop:finite}(c) \\
+Per-day mixed $\mathrm{FDR}_s$ (all days) & mean of $|R_s\cap\mathcal{H}_0|/(|R_s|\vee 1)$ over all calendar days, DGP-fixed null streams & mixed panel, per day & empirical analogue, DGP-fixed null set (lower bound on the local-set FDR of Prop.~4.2(c)) \\
 Alarm-level FDP / FAR & false alarms / all alarms; false alarms / non-elevated cell-days & pooled validation & empirical only \\
 FA/yr; Tot/yr; Ep/yr & false alarms, total alarms, and merged false episodes per 365.25 days & calendar time & empirical burden (label-free Tot/yr) \\
 Per-open-day EOP & null false alarms summed over the evaluation window divided by open days & open reporting days & empirical rate; count bound for Arm A (Prop.~\ref{prop:resetcount}) \\

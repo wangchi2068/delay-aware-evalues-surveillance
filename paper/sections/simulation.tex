@@ -13,6 +13,13 @@ semi-synthetic panels add shared frailty or AR(1) log-baseline drift. Performanc
 $\mathrm{FDR}_s$ (all days and open days), the null familywise error rate, EOP and 14-day detection (Table~\ref{tab:metrics}),
 each with Monte Carlo standard errors over replicates.
 
+The panel generator fixes the remaining details. Stream levels are log-uniform on $[3,150]$ with a $1\pm0.25$ annual
+seasonal factor. Reporting-day factors are 1.15, 1.10, 1.08, 1.05, 1.02, 0.82 and 0.78 from Monday to Sunday. The four
+waves are Gaussian with SD 20 days and amplitude 2.6 (lognormal SD 0.22 across streams), centred on an equally spaced
+grid from day 155 to day $T-45$ with uniform $\pm10$-day jitter; 60\% affect all streams and 40\% affect a random half.
+An onset is the first day with multiplier $\ge1.5$ for at least five days. S10 holds Sunday/Monday reports and releases
+them on Tuesday.
+
 Seeds are organised in disjoint blocks so that every comparison is made on shared panels. The factorial
 (Table~\ref{tab:factorial_closure}) and the matched-FDR frontiers use the block $62000+1000c+\mathrm{rep}$ with 60
 replicates per cell $c$. The recalibration tables, the $K_0/K=0.80$ cells of the fixed-level table and the back-end
@@ -26,13 +33,16 @@ synthetic panels.
 
 Table~\ref{tab:factorial_closure} evaluates the closure scenario at $r=5$ ($K_0=40$ wave-free null streams and
 10 four-wave streams). Under Calendar OFF, lag-only delay estimation drives per-day $\mathrm{FDR}_s$ far above the
-target $\alpha K_0/K=4.00\%$ for every method (11.5--39.7\% for classical rules and 8.3--20.0\% for e-value back-ends,
-all days). Turning Calendar ON lowers classical $\mathrm{FDR}_s$ by factors of 1.51 (B4-Agg), 1.81 (B7), 2.36 (B4),
-2.45 (B5) and 2.58 (B8). Four of the five classical rules nevertheless remain far above target, at 15.15\% (B5) to
-25.24\% (B4-Agg); B8 reaches 4.44\% over all days and 6.23\% over open days, with an open-day FWER of 9.71\%. All three
+4.00\% target for the classical and SB rules (11.5--39.7\% for classical rules and 8.3--20.0\% for e-value back-ends,
+all days; e-d-BH is at its conservative $\beta=0.01$ default and the SR detector at ARL 20). Turning Calendar ON lowers classical $\mathrm{FDR}_s$ by factors of 1.51 (B4-Agg), 1.81 (B7), 2.36 (B4),
+2.45 (B5) and 2.58 (B8). Four of the five classical rules nevertheless remain far above the 4.00\% open-day target, at 21.2\% (B5) to
+35.4\% (B4-Agg) on open days (15.15--25.24\% over all days); B8 reaches 4.44\% over all days and 6.23\% over open days,
+with an open-day FWER of 9.71\%. All three
 e-value back-ends stay below 1\% over all days, with SB-DEVA-R at 0.54\% (open-day FWER 1.46\%, EOP 0.0158,
 det$_{14}=0.34$), the SR e-detector at 0.75\% (det$_{14}=0.38$) and restarted e-d-BH at $\beta=0.01$ at 0.47\%
-(open-day FWER 0.78\%, EOP 0.0082, det$_{14}=0.37$). On open days the three back-ends reach 0.66--1.05\%. The paired
+(open-day FWER 0.78\%, EOP 0.0082, det$_{14}=0.37$). On open days the three back-ends reach 0.66--1.05\% at their
+default levels; at level-matched settings (Table~4) they stay under the 4\% target with detection 0.23--0.41 at $r=2$,
+0.50--0.61 at $r=5$ and 0.77--0.82 at $r=20$. The paired
 detection difference of restarted e-d-BH is $+0.030$ [0.016, 0.044] against SB-DEVA-R and $-0.016$ [$-0.029$,
 $-0.004$] against the SR e-detector. At their default levels the three back-ends thus detect at similar rates.
 Counting alarms on $[t_0-7,t_0+14]$ instead of $[t_0,t_0+14]$ raises Calendar-ON e-value detection by at most 0.008.
@@ -62,14 +72,16 @@ three dispersions. Under the oracle rule restarted e-d-BH reaches 0.41 ($r=2$, 3
 0.82 ($r=20$, 1.73\%). SB-DEVA-R reaches 0.23 (1.85\%), 0.50 (3.40\%) and 0.80 (2.47\%), and the classical rules at most
 0.25, 0.52 and 0.79. The paired differences against SB-DEVA-R are $+0.176$ [0.145, 0.208], $+0.106$ [0.086,
 0.126] and $+0.026$ [0.012, 0.041]. Under split-half cross-fitting the values are 0.43, 0.61 and 0.82 for restarted
-e-d-BH and 0.26, 0.51 and 0.80 for SB-DEVA-R; no cross-fitted procedure exceeds 4\% out of sample. The grids
+e-d-BH and 0.26, 0.51 and 0.80 for SB-DEVA-R; no cross-fitted point estimate exceeds 4\% out of sample (the largest is
+3.75\% with a Monte Carlo SE of 0.35). The grids
 truncate the comparison. At $r=5$ and $r=20$ restarted e-d-BH stops at the grid end $\beta=0.10$ with
 $\mathrm{FDR}_s$ of 2.70\% and 1.73\%, so the procedures are compared at different realised error. The pre-registered
 evaluation of Section~\ref{sec:sim-prereg} removes this truncation by continuous calibration on a separate block.
 
 The fixed-level table for all nine cells (Table~\ref{tab:mixed_panel}, Appendix~\ref{app:extra}) uses the same panels
 as the frontier for $K_0/K=0.80$, so the two report one set of draws. SB-DEVA-R keeps $\mathrm{FDR}_s$ between 0.45\% and
-2.10\%, below $\alpha K_0/K\in[2.50\%,4.75\%]$ in every cell, consistent with Proposition~\ref{prop:finite}(c). At
+2.10\%, below $\alpha K_0/K\in[2.50\%,4.75\%]$ in every cell, consistent with Proposition 4.2(c) as a lower bound: the reported FDR uses the DGP-fixed null set, while the theorem's
+local set can include post-wave quiet segments. At
 these fixed levels restarted e-d-BH ($\beta=0.01$) is not uniformly more sensitive; its paired advantage over
 SB-DEVA-R is $+0.055$ to $+0.090$ at $r=2$ but $-0.023$ [$-0.032$, $-0.013$] at $r=20$, $K_0/K=0.50$. Claims of
 superiority are therefore made only at matched error.
@@ -77,7 +89,8 @@ superiority are therefore made only at matched error.
 \begin{figure}[!tbp]
   \centering
   \includegraphics[width=0.98\linewidth]{figures/fig_matched_frontier.pdf}
-  \caption{Matched-error operating frontiers. Top row (a)--(c): simulated $K=50$ mixed panels ($K_0/K=0.80$, 60
+  \caption{Matched-FDR operating frontiers; the $r=5$ and $r=20$ grids truncate at the grid end, so those points are
+  compared at different realised error. Top row (a)--(c): simulated $K=50$ mixed panels ($K_0/K=0.80$, 60
   replicates) plotting 14-day detection against realised per-day $\mathrm{FDR}_s$ (dashed line at the target
   $\alpha K_0/K=4.0\%$). Bottom row: validation detection against false alarms per panel-year on (d) RKI COVID-19 and
   (e) SurvStat influenza.}
@@ -118,7 +131,7 @@ discounted state can enter it at the cap.
   \label{fig:ablation}
 \end{figure}
 
-\subsection{Pre-registered evaluation of renewal-certified e-d-BH}\label{sec:sim-prereg}
+\subsection{Pre-registered evaluation of renewal-conditioned e-d-BH}\label{sec:sim-prereg}
 
 The renewal certificate was evaluated prospectively. Before the test block was generated, a protocol fixed the method
 (restarted e-d-BH at $\beta=\alpha=0.05$, no tuning), the comparators, the seed blocks, the primary hypotheses and the
@@ -144,17 +157,18 @@ direction.
 
 These gains compare each procedure at its own level. RC-e-d-BH uses the same recursion as restarted e-d-BH; it spends
 more of the error budget than SB-DEVA-R at $\alpha=0.05$ (1.60\%, 1.10\% and 0.77\%) and than $\beta=0.01$, and the
-conditional certificate is what allows this budget to be set without labels. At matched error the advantage over
-SB-DEVA-R is smaller. Against SB-DEVA-R cross-fitted to 4\% with labelled
+conditional certificate is what allows this budget to be set without labels. The H-E comparison above is the
+matched-error one. Against SB-DEVA-R cross-fitted to 4\% with labelled
 tuning data, untuned RC-e-d-BH gains $+0.131$ [0.118, 0.145] at $r=2$ and $+0.038$ [0.027, 0.049] at $r=5$ but loses
-$-0.027$ [$-0.035$, $-0.019$] at $r=20$. The cross-fitted pair targets the same 4\% but realises 4.10\% and 3.84\% at
+$-0.027$ [$-0.035$, $-0.019$] at $r=20$; for this RC contrast the realised levels are 1.11\% and 3.30\%. The H-E pair
+targets the same 4\% but realises 4.10\% and 3.84\% at
 $r=2$, 3.96\% and 3.84\% at $r=5$, and 3.66\% and 3.30\% at $r=20$. At $r=20$ the cross-fitted pair's higher-error arm,
 e-d-BH ($\beta^*$), is also the one with the higher detection, so part of the $+0.048$ is bought with 0.36 points of
 error; a comparison at the lower realised level would shrink the gap, and it is not reported because SB-DEVA-R was evaluated at
 its calibrated level only. At $r=2$ and $r=5$ the realised levels differ by at most 0.26 points. It also stays below
 restarted e-d-BH cross-fitted to 4\% at every dispersion, reflecting the conservativeness noted in
 Remark~\ref{rem:renewal-scope}. The
-doubly certified DC-e-d-BH, which adds a budget of five null alarms per year, had $\mathrm{FDR}_s$ of 2.08\%, 1.14\% and
+doubly bounded DC-e-d-BH, which adds a budget of five null alarms per year, had $\mathrm{FDR}_s$ of 2.08\%, 1.14\% and
 0.50\% and detection of 0.300, 0.476 and 0.730. In the test block the largest carried state relative to $K/\beta$ was
 0.99995, in agreement with Lemma~\ref{lem:carryover}.
 
@@ -189,7 +203,8 @@ Tables~\ref{tab:null_grid} and~\ref{tab:null_grid_k50} and Figure~\ref{fig:null_
 wave-free nulls for $K\in\{16,50\}$ and $r\in\{1,2,5,10,20\}$; diagnostics and null false-alarm rates are in
 Appendix~\ref{app:extra} (Tables~\ref{tab:null_diag} and~\ref{tab:null_far_arl}). For $r\ge 2$, SB-DEVA-R keeps per-day
 FWER at 1.02--2.10\% and the SR e-detector at 0.63--1.54\% for $K=16$ and 0.95--3.41\% for $K=50$, whereas transported
-S2 classical thresholds span 5.23--71.59\% at $K=50$. At $r=1$ both e-value arms fail. SB-DEVA-R reaches 7.92\%
+S2 classical thresholds span 5.23--71.59\% at $K=50$. The e-LOND row is 0.00 because it made no rejections in any null
+replicate; it is not a calibrated 0\% error rate. At $r=1$ both e-value arms fail. SB-DEVA-R reaches 7.92\%
 ($K=16$) and 7.71\% ($K=50$) and the SR e-detector 4.15\% and 10.03\%, because 92.2\% of the $\hat r_{i,1}$ estimates
 hit the lower clip 2. Lowering that clip to 0.5 reduces the SB-DEVA-R FWER at $r=1$ to 4.26\% (2.00\% at $r=2$).
 
@@ -247,7 +262,7 @@ condition is therefore verified on all-null panels, not on the mixed panels wher
   \includegraphics[width=0.98\linewidth]{figures/fig_02_null_grid.pdf}
   \caption{Simulated 200-replicate wave-free null grid ($K=16$ and $K=50$) showing per-day panel FWER (95\% Monte Carlo
   intervals) across dispersion shapes $r\in\{1,2,5,10,20\}$ for SB-DEVA-R (Arm C), the SR e-detector (Arm A) and
-  transported S2 classical rules.}
+  transported S2 classical rules (S2 is the wave-free calibration scenario).}
   \label{fig:null_grid}
 \end{figure}
 

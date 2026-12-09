@@ -2,7 +2,7 @@
 
 Code, data, results and manuscript separating a causal reporting-calendar delay front-end from three sequential
 e-value back-ends (SR e-detector, calendar-aware restarted e-d-BH, and bounded-memory SB-DEVA-R) and five
-calendar-aware classical comparators. The manuscript is `paper/paper.pdf` (33 pages including appendices and
+calendar-aware classical comparators. The manuscript is `paper/paper.pdf` (34 pages including appendices and
 references; source `paper/main.tex`; 28 tables, of which 24 are generated files under `paper/tables/` and 4 are
 written in `paper/sections/`; 9 figures, of which 8 are generated files and one is TikZ). The response to the third
 review round is `paper/response_to_review_r3.md`; earlier response letters are archived in
@@ -81,11 +81,15 @@ cd paper && bash compile.sh && cp main.pdf paper.pdf  # XeLaTeX + BibTeX -> pape
 
 The revision-r3 drivers (`run_factorial_frontier.py`, `run_mixed_panel_edbh.py`, `run_empirical.py`,
 `run_ablation_reset_boost.py`) refuse to run from an uncommitted code tree (pass `--allow-dirty` for exploratory runs)
-and write `*_v3` files next to the earlier `*_v2` files. Every result file has a `meta` block with the full commit
-SHA, `git describe --dirty`, whether the code tree was dirty, a SHA-256 manifest of `experiment/code` and
-`experiment/config`, the exact command line, and the seed formula; the code identity is captured when the process
-starts. Per-replicate rows are appended to `experiment/results/raw/*.jsonl` as each replicate finishes, so interrupted
-runs resume where they stopped.
+and write `*_v3` files next to the earlier `*_v2` files. The r3/r4 result files written by these drivers have a `meta`
+block with the full commit SHA, `git describe --dirty`, whether the code tree was dirty, a SHA-256 manifest of
+`experiment/code` and `experiment/config`, the exact command line, and the seed formula; the code identity is captured
+when the process starts. The older `_v2` and diagnostic files predate this convention and have partial or no meta, as
+listed in `experiment/README_code.md`. The E1 null grid uses seeds `1000 + rep`; E3 uses `1000*(idx+1) + rep`;
+classical thresholds are calibrated on `90000+` replicates. `git describe --dirty` may carry a `-dirty` suffix from
+tracked paper or result files; `git_dirty` and `git_dirty_paths` are scoped to `experiment/code` and
+`experiment/config`, so they identify the code state that produced the numbers. Per-replicate rows are appended to
+`experiment/results/raw/*.jsonl` as each replicate finishes, so interrupted runs resume where they stopped.
 
 | Stage | Script | Output in `experiment/results/` |
 |---|---|---|
@@ -126,20 +130,20 @@ the recalibration tables, the nine-cell table and the ablation are therefore com
 | `python -m pytest -q` (80 tests) | 1 | 33 s |
 | `run_drift_probe.py --reps 15` (K=50 AR(1) audit probe) | 1 | 6.2 min |
 
-**Provenance and commit history.** The repository is distributed as a single orphan commit (`1e99d9b`); no pre-squash
-commit is reachable, and the commit SHAs recorded inside the result files are therefore not checkoutable here. They
-identify the development-tree states at which each stage ran, and the code identity that can actually be verified is
-the `script_sha256` manifest written into every `meta` block. The pre-registration protocol document itself is not
-part of this release; `innovation_rc_v1_summary.json` records its SHA-256 (`d7938391...632596`), and the hypotheses,
-seed blocks and decision rule it fixed are those implemented in `run_innovation_rc.py`. The
-`analysis_script_sha256` in that summary refers to the script at the time the summary was written; the released script
-differs only in the layout of the drift-audit table (an adjusted-bound column and its caption), and re-running it
-reproduces the other five innovation tables byte for byte.
+**Provenance and commit history.** The repository is an orphan root (`1e99d9b`) plus a post-release commit sequence on
+`main`; the pre-squash development commits are not reachable, and the commit SHAs recorded inside the result files are
+therefore not checkoutable here. They identify the development-tree states at which each stage ran, and the code
+identity that can actually be verified is the `script_sha256` manifest written into every `meta` or `provenance`
+block. The pre-registration protocol document itself is not part of this release; `innovation_rc_v1_summary.json`
+records its SHA-256 (`d7938391...632596`), and the hypotheses, seed blocks and decision rule it fixed are those
+implemented in `run_innovation_rc.py`. The `analysis_script_sha256` in that summary refers to the script at the time
+the summary was written; the released script differs in the layout of the drift-audit table, in the preservation of the
+protocol hash when the protocol file is absent, and in the task label, and re-running it reproduces the other five
+innovation tables byte for byte.
 
-- The `_v2` files record the pre-squash states `50b3632`, `97af583`, `d0ec809`, `8277c44`, `db89ba5` (and `deaf428`
-  for the release that preceded this one, still present as a dangling object). Their real-panel parts were re-run at
-  `deaf428` and reproduced value for value (factorial frontier: 12,008 numeric leaves; mixed-panel real panels;
-  empirical RKI/influenza except run time).
+- The `_v2` files record the pre-squash states `50b3632`, `97af583`, `d0ec809`, `8277c44`, `db89ba5`. Their real-panel
+  parts were re-run at the prior release and reproduced value for value (factorial frontier: 12,008 numeric leaves;
+  mixed-panel real panels; empirical RKI/influenza except run time).
 - The `_v3` and innovation files record `d71e889` (tuning), `cd4aa65` (test), `081d8cb`/`ad32ecb` (secondary and
   audit) and `450c426` (analysis). An independent reproducibility audit compared the 86 scripts in
   `experiment/code` against this release after LF normalisation: 80 match exactly, and the six differences are
