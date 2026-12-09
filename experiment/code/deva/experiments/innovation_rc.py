@@ -324,9 +324,10 @@ def eval_test_rep(task: dict) -> dict:
     sc = lambda alm: score_mixed(alm, null_mask, events, truth, es, skip_cal)  # noqa: E731
     sb = run_sbdeva_config(Y, comp, cfg.with_(track_boost=False), CalibSpec(35, es))     # alpha = 0.05 locked
     e, skip = sb["e_step"], sb["closed"]
+    e_rc = np.minimum(e, float(spec["e_max"])) if spec.get("e_max") else e
     spy = steps_per_year(skip, 35, es)
     c_dc = budget_threshold(K, spy, DC_BUDGET)
-    rc = rc_ed_bh(e, beta=BETA_RC, start_idx=es, skip=skip)
+    rc = rc_ed_bh(e_rc, beta=BETA_RC, start_idx=es, skip=skip)
     arms = {
         "RC-e-d-BH": sc(rc["alarms"]),
         "DC-e-d-BH": sc(rc_ed_bh(e, beta=BETA_RC, start_idx=es, skip=skip, c_floor=c_dc)["alarms"]),
@@ -427,10 +428,12 @@ def eval_audit_rep(task: dict) -> dict:
         Y, mu_true, pi_cum = gen_semisyn_null_truth(rng, K, T_SIM, D_SIM, spec["r"], spec["mode"])
     comp = estimate_causal_components(Y)
     fe = front_end(Y, comp, cfg, CalibSpec(35, es))
-    rc = rc_ed_bh(fe["e"], beta=BETA_RC, start_idx=es, skip=fe["closed"])
+    rc = rc_ed_bh(fe["e"], beta=BETA_RC, start_idx=es, skip=fe["closed"], e_max=spec.get("e_max"))
     steps = [s for s in range(es, T_SIM) if rc["open"][s]]
     t0 = time.perf_counter()
     cap = renewal_cap(rc["m_prev"], K, BETA_RC)
+    if spec.get("e_max") is not None:
+        cap = np.minimum(cap, float(spec["e_max"]))
     cm = exact_cond_means(Y, mu_true, pi_cum, spec["r"], fe["mu"], fe["r"], fe["phi_lo"], fe["phi_hi"], cfg.d_inc,
                           steps, cap=cap)
     n = rc["n_open"]
@@ -565,6 +568,7 @@ def main(argv=None) -> int:
     ap.add_argument("--tag", default="v1")
     ap.add_argument("--drift-reps", type=int, default=30, help="test stage: exploratory exact drift audit on reps < n")
     ap.add_argument("--cell", default="", help="audit stage: run only this cell name")
+    ap.add_argument("--e-max", type=float, default=None, help="cap step e-values at this fixed value")
     ap.add_argument("--allow-dirty", action="store_true")
     args = ap.parse_args(argv)
     require_clean_tree(args.allow_dirty)
@@ -572,7 +576,8 @@ def main(argv=None) -> int:
     v2 = load_primary_config().to_dict()
     cmd = (f"python experiment/code/run_innovation_rc.py --stage {args.stage} --workers {args.workers} --tag {args.tag}"
            + (f" --reps {args.reps}" if args.reps is not None else "")
-           + (f" --cell {args.cell}" if args.cell else ""))
+           + (f" --cell {args.cell}" if args.cell else "")
+           + (f" --e-max {args.e_max}" if args.e_max is not None else ""))
     meta = lambda extra=None: provenance(cmd, extra={"seed_formula": SEED_FORMULA, "prereg_sha256":  # noqa: E731
                                                      "d79383917cbf45c8df38749ef3f1da3d922a61b79b9e20353e23141e0a632596",
                                                      **(extra or {})})
@@ -590,7 +595,8 @@ def main(argv=None) -> int:
         cal = json.loads(cal_p.read_text(encoding="utf-8"))["calibration"] if args.stage == "test" else None
         cells = MAIN_CELLS if args.stage == "test" else SECONDARY_CELLS
         reps = args.reps or (200 if args.stage == "test" else 100)
-        tasks = [{"key": f"TEST|{cell}|{rep}", "cell": cell, "rep": rep, "spec": spec, "v2_cfg": v2,
+        tasks = [{"key": f"TEST|{cell}|{rep}", "cell": cell, "rep": rep,
+                  "spec": {**spec, **({"e_max": args.e_max} if args.e_max is not None else {})}, "v2_cfg": v2,
                   "seed": TEST_BASE + 1000 * TEST_CELL_INDEX[cell] + rep, "calibration": cal,
                   "audit_null_streams": args.stage == "test" and rep < args.drift_reps}
                  for cell, spec in cells for rep in range(reps)]
@@ -599,7 +605,8 @@ def main(argv=None) -> int:
                    "raw_jsonl": _raw(args.tag, args.stage).name, "rows": rows}
     elif args.stage == "audit":
         reps = args.reps or 30
-        tasks = [{"key": f"AUDIT|{cell}|{rep}", "cell": cell, "rep": rep, "spec": spec, "v2_cfg": v2,
+        tasks = [{"key": f"AUDIT|{cell}|{rep}", "cell": cell, "rep": rep,
+                  "spec": {**spec, **({"e_max": args.e_max} if args.e_max is not None else {})}, "v2_cfg": v2,
                   "seed": AUDIT_BASE + 1000 * c + rep} for c, (cell, spec) in enumerate(AUDIT_CELLS) for rep in range(reps)
                  if not args.cell or cell == args.cell]
         rows = _pool(eval_audit_rep, tasks, _raw(args.tag, "audit"), args.workers, "audit")

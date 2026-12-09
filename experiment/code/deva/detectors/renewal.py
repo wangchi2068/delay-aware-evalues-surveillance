@@ -43,7 +43,7 @@ from ..ebh import e_bh
 
 
 def rc_ed_bh(e_panel: np.ndarray, beta: float = 0.05, start_idx: int = 0, skip: np.ndarray | None = None,
-             c_floor: float | None = None) -> dict:
+             c_floor: float | None = None, e_max: float | None = None) -> dict:
     """Restarted e-d-BH with the renewal ledger.
 
     Returns ``alarms`` (K, T) bool, ``score`` (K, T) = M(s) before the reset (carried on closed days),
@@ -68,6 +68,8 @@ def rc_ed_bh(e_panel: np.ndarray, beta: float = 0.05, start_idx: int = 0, skip: 
         is_open[t] = True
         m_prev[:, t] = M_plus
         e_t = e_panel[:, t]
+        if e_max is not None:
+            e_t = np.minimum(e_t, float(e_max))
         rhs += (1.0 + M_plus) * (e_t - 1.0)
         M = e_t * (1.0 + M_plus)
         score[:, t] = M
