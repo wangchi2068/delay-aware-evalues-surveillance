@@ -3,3 +3,4 @@ paper/tables/*.tex text eol=lf
 paper/tables/**/*.tex text eol=lf
 paper/tables/manifest.json text eol=lf
 paper/tables/**/manifest.json text eol=lf
+experiment/data/*.csv text eol=lf

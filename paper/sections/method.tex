@@ -45,9 +45,9 @@ ratio with prior weight $\tau=15$:
 \end{equation}
 Using one reference set per stratum makes the increments in Equation~\eqref{eq:weekday-delay} telescope identically to cumulative completeness without
 double-counting reference-weekday volume. Weekly panels use lag-only completeness.
-\item \emph{Closed-day skip-step}. From panel arrivals $A(s')=\sum_i\Delta X_i(s')$, the causal activity ratio
+\item \emph{Closed-day skip-step}. From panel arrivals $V(s')=\sum_i\Delta X_i(s')$, the causal activity ratio
 \begin{equation}
-\omega_s=\frac{\operatorname{mean}\{A(s'):s'\in[s-56,s),\ s'\equiv s \bmod 7\}}{\operatorname{mean}\{A(s'):s'\in[s-56,s)\}}
+\omega_s=\frac{\operatorname{mean}\{V(s'):s'\in[s-56,s),\ s'\equiv s \bmod 7\}}{\operatorname{mean}\{V(s'):s'\in[s-56,s)\}}
 \label{eq:omega}
 \end{equation}
 flags day $s$ as closed whenever the ratio~\eqref{eq:omega} satisfies $\omega_s<0.05$ (detecting 100 Sundays and 86 Mondays on RKI validation, zero other
@@ -63,8 +63,8 @@ $\mathrm{NB}(\mu,r)$ and mean
 \mu_{\Delta X,i}(s)=\sum_{d=0}^{d_{\max}}\hat p_{i,s,d}\,\hat\mu_{0,i,s-d}.
 \] Against a uniform five-point alternative mixture $g_i(y)=(1/5)\sum_{\rho\in\{1.5,2,2.5,3,4\}} p(y;\rho\mu_{\Delta X,i}(s),\hat r_{i,1}(s))$, the robust step e-value \cite{wasserman2020universal,grunwald2024safe} is
 \begin{equation}
-e_i(s)=\frac{g_i\bigl(\Delta X_i(s)\bigr)}{D_i\bigl(\Delta X_i(s)\bigr)},\qquad
-D_i(y)=\sup_{\phi\in[\phi_L,\phi_U]}p\bigl(y;\phi\,\mu_{\Delta X,i}(s),\hat r_{i,1}(s)\bigr)=p\bigl(y;\mathrm{clip}(y,\phi_L\mu_{\Delta X,i},\phi_U\mu_{\Delta X,i}),\hat r_{i,1}\bigr),
+e_i(s)=\frac{g_i\bigl(\Delta X_i(s)\bigr)}{Q_i\bigl(\Delta X_i(s)\bigr)},\qquad
+Q_i(y)=\sup_{\phi\in[\phi_L,\phi_U]}p\bigl(y;\phi\,\mu_{\Delta X,i}(s),\hat r_{i,1}(s)\bigr)=p\bigl(y;\mathrm{clip}(y,\phi_L\mu_{\Delta X,i},\phi_U\mu_{\Delta X,i}),\hat r_{i,1}\bigr),
 \label{eq:erob}
 \end{equation}
 evaluated on log scale clipped to $[-50,500]$ (which perturbs null expectations by at most $e^{-50}<10^{-21}$).
@@ -73,7 +73,7 @@ of the pooled one-step log ratio $u_s=\log\{(\sum_{i\in\mathcal{N}(s)}\Delta X_i
 clipped to $[0.65,0.98]\times[1.02,1.45]$, giving $[0.650,1.037]$ on RKI and $[0.65,1.02]$ on influenza.
 \end{enumerate}
 
-In the $2\times N$ factorial experiments, the same weekday-stratified completeness $\hat\pi^{(v)}_{i,s,d}$ and
+In the $2\times N$ factorial experiments ($N=8$ procedures), the same weekday-stratified completeness $\hat\pi^{(v)}_{i,s,d}$ and
 closed-day suppression, plus reporting-weekday baseline matching for B7, are attached to every classical comparator
 (\emph{Calendar ON}). The contrast with standard lag-only estimation (\emph{Calendar OFF}) isolates calendar effects
 from the decision layer.
@@ -87,7 +87,9 @@ three sequential decision architectures, summarised in Figure~\ref{fig:framework
 \item \emph{Arm A, thresholded Shiryaev--Roberts e-detector (SR e-det.)}. Without discounting or boosting, accumulate
 $M_i(s)=(1+M_i(s-1))e_i(s)$ on open days ($M_i(0)=0$) and alarm when $M_i(s)\ge c$, resetting $M_i(s)\gets 0$ after an
 alarm \cite{shin2024detectors}. The threshold is $c=2K\cdot\mathrm{ARL}_0$ with $\mathrm{ARL}_0=20$ days (daily) or
-52 weeks (weekly). By optional stopping and Markov's inequality, a single stream started at zero satisfies
+52 weeks (weekly); here $\mathrm{ARL}_0$ is a design constant, not the achieved single-stream ARL, which is at least
+$2K\cdot\mathrm{ARL}_0$ (the panel ARL is at least $2K\cdot\mathrm{ARL}_0/|\mathcal{H}_0|$). By optional stopping and
+Markov's inequality, a single stream started at zero satisfies
 $\Pr(\tau_i\le n)\le n/c$ under (H1) of Section~\ref{sec:theory}. With resetting, Proposition~\ref{prop:resetcount}
 bounds the expected number of null alarms per stream by $(n+\Delta_i(n))/c$. When the drift condition holds, the
 panel therefore raises at most $|\mathcal{H}_0|/c\le 1/(2\,\mathrm{ARL}_0)$ null alarms per open step in

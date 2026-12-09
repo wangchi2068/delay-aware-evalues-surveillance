@@ -290,8 +290,8 @@ We also corrected a slip in the text: it had listed B7 among the S2-transported 
 ### P3-10 Table count and onset date
 
 **Change.**
-- The README now gives: 28 tables in the PDF, of which 24 are generated files (18 + 6) and 4 are hand-written; 8
-  figures; 31 pages.
+- The README now gives: 28 tables in the PDF, of which 24 are generated files (18 + 6) and 4 are hand-written; 9
+  figures; 33 pages.
 - Section 3.1 says the 50 RKI validation onsets are "those dated before 2024-10-15, that is, through 2024-10-14 (the
   analysis code stores the half-open bound 2024-10-15)". Both forms describe the same 50 onsets.
 

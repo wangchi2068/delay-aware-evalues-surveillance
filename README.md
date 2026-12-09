@@ -53,7 +53,7 @@ review round is `paper/response_to_review_r3.md`; earlier response letters are a
 6. **RKI alarm burden (`table_fa_ratio_rki`).** At comparable detection SB-DEVA-R raises 5.44, 4.25 and 3.65 times the
    false alarms of restarted e-d-BH (exact conditional 95% intervals 2.65-12.61, 2.44-7.85, 2.20-6.32). On influenza,
    SB-DEVA-R (`0.05`) detects one more onset (0.51 vs 0.49) at 1.6 times the false alarms (3.2 vs 2.0 FA/yr). A
-   cumulative-FDR comparator (e-LOND) is reported separately: on RKI held-out data it detects `0.08` with 1 false alarm
+   cumulative-FDR comparator (e-LOND) is reported separately: on RKI validation data it detects `0.08` with 1 false alarm
    in 104, against `0.40` with 9 in 625 for restarted e-d-BH at `beta = 0.01`; on influenza `0.29` with 1 in 382
    against `0.44` with 4 in 464.
 7. **Theorem boundaries (`null_grid_audit_v2.json`, `conditional_audit_v2.json`).** SB-DEVA-R holds `1.02-2.10%`

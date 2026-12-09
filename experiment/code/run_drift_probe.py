@@ -8,15 +8,13 @@ writes ``experiment/results/drift_probe_k50_ar1.json``.
 
 Seeds are ``870000 + rep``, disjoint from the audit block (860000 + 1000 c + rep).
 
-Usage:  python experiment/code/run_drift_probe.py [--reps 15]
+Usage:  python experiment/code/run_drift_probe.py [--reps 15] [--allow-dirty]
 """
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
-import subprocess
 import sys
 import time
 from pathlib import Path
@@ -28,6 +26,7 @@ REPO = HERE.parents[2]
 sys.path.insert(0, str(REPO / "experiment" / "code"))
 
 import deva.experiments.innovation_rc as ir  # noqa: E402
+from deva.utils.provenance import provenance, require_clean_tree  # noqa: E402
 
 OUT = REPO / "experiment" / "results" / "drift_probe_k50_ar1.json"
 BASE_SEED = 870000
@@ -37,7 +36,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--reps", type=int, default=15)
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--allow-dirty", action="store_true")
     args = ap.parse_args()
+
+    require_clean_tree(args.allow_dirty)
 
     t0 = time.perf_counter()
     ir.AUDIT_K = 50
@@ -61,15 +63,11 @@ def main() -> int:
     bootd = diff[idx].mean(1)
 
     payload = {
-        "meta": {
-            "git_sha": subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"],
-                                      capture_output=True, text=True).stdout.strip(),
-            "script": "experiment/code/run_drift_probe.py",
-            "script_sha256": hashlib.sha256(HERE.read_bytes()).hexdigest(),
-            "command": "python experiment/code/run_drift_probe.py --reps %d" % args.reps,
-            "K": 50, "spec": spec, "beta": 0.05,
-            "seeds": f"{BASE_SEED} + rep, rep = 0..{args.reps - 1}",
-        },
+        "meta": provenance(
+            command=f"python experiment/code/run_drift_probe.py --reps {args.reps}",
+            extra={"K": 50, "spec": spec, "beta": 0.05,
+                   "seeds": f"{BASE_SEED} + rep, rep = 0..{args.reps - 1}"},
+        ),
         "n": len(rows),
         "rc_fdr_mean": float(fdr.mean()),
         "rc_fdr_ci95": [float(np.quantile(boot, 0.025)), float(np.quantile(boot, 0.975))],
