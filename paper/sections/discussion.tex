@@ -13,9 +13,10 @@ $r\in\{2,5,20\}$. The e-value layer therefore supplies multiplicity calibration 
 dependence that the calendar correction alone does not provide.
 
 The comparison of back-ends turns on resetting. At matched realised error, restarted e-d-BH detects more onsets than
-SB-DEVA-R in every simulated dispersion regime, under in-sample, split-half and held-out cross-fitted calibration. On
+SB-DEVA-R at $r=2$ and $r=5$ under in-sample, split-half and held-out cross-fitted calibration; at $r=20$ the
+advantage narrows to $+0.026$ and disappears once SB-DEVA-R is cross-fitted with labelled tuning data. On
 RKI, SB-DEVA-R raises 3.7--5.4 times as many false alarms per year at comparable detection. The factorial ablation identifies
-resetting as the main source of this gap. Adding reset to Arm C, with discounting and boosting unchanged, lowers the
+resetting as the largest single component of this gap. Adding reset to Arm C, with discounting and boosting unchanged, lowers the
 RKI burden from 25.6 to 8.3 false alarms per year at unchanged detection. Boosting is close to neutral at matched
 error, and the discounted accumulator mainly makes the back-end conservative. Lemma~\ref{lem:carryover} explains the
 mechanism, since a reset stream carries less than one unit of evidence into any quiet period. Because the ablation
@@ -27,11 +28,12 @@ level had to be tuned on labelled simulations; Proposition~\ref{prop:renewal} bo
 panel-averaged drift condition that is weaker than the pointwise conditions (H1)--(H2) behind
 Proposition~\ref{prop:finite}, and Proposition~\ref{prop:capped} turns that condition into a finite quantity that can
 be audited. Setting $\beta=\alpha$ then fixes the level a priori. In the pre-registered evaluation this label-free
-level held the bound in every cell where the audit supported the drift condition and raised detection substantially
+level stayed below the nominal bound in every cell where the audit supported the drift condition and raised detection substantially
 over both the locked SB-DEVA-R and the conservative default $\beta=0.01$. The price of certification without labels
 is conservativeness. Restarted e-d-BH cross-fitted to 4\% with labelled tuning data detects more, and at $r=20$ a
 cross-fitted SB-DEVA-R does as well. The bound is an expectation averaged over time, not a per-day guarantee, and the
-condition it requires is a property of the front-end and the data, which failed under AR(1) baseline drift.
+condition it requires is a joint property of the front-end, the data and the reset back-end, which failed under AR(1)
+baseline drift.
 
 \subsection{Operational selection guidelines}\label{sec:disc-practice}
 
@@ -56,7 +58,7 @@ the validation split with Calendar ON.}
 Back-end arm & Formal theory scope & Observed operating profile & Recommended use \\
 \midrule
 Arm A: SR e-detector & Expected null alarms per stream at most $(n+\Delta_i(n))/c$ with reset (Prop.~\ref{prop:resetcount}); single-cycle ARL without reset (Prop.~\ref{prop:eop}(a)) & RKI 0.38 detection at 4.7 FA/yr at the default threshold; matched-FDR power below Arm B & An explicit annual budget of null alarms per stream \\
-Arm B: restarted e-d-BH (RC-e-d-BH at $\beta=\alpha$) & Time-averaged FDR at most $\beta|\mathcal{H}_0|/K$ under the panel-averaged drift condition, any dependence (Props.~\ref{prop:renewal},~\ref{prop:capped}); fails under AR(1) drift and at $r=1$ & Highest matched-FDR detection at $r\in\{2,5,20\}$; RKI 0.40 at 4.7 FA/yr ($\beta=0.01$) and 0.48 at 8.3 FA/yr ($\beta=0.05$) & Default for routine surveillance; DC variant when an alarm budget must also hold \\
+Arm B: restarted e-d-BH (RC-e-d-BH at $\beta=\alpha$) & Time-averaged FDR at most $\beta|\mathcal{H}_0|/K$ under the panel-averaged drift condition, any dependence (Props.~\ref{prop:renewal},~\ref{prop:capped}); the drift condition fails under AR(1) drift, and the nominal bound is exceeded at $r=1$ & Highest matched-FDR detection at $r\in\{2,5,20\}$; RKI 0.40 at 4.7 FA/yr ($\beta=0.01$) and 0.48 at 8.3 FA/yr ($\beta=0.05$) & Default for routine surveillance; DC variant when an alarm budget must also hold \\
 Arm C: SB-DEVA-R & Per-time finite-memory FDR (Prop.~\ref{prop:finite}) under pointwise (H1)--(H2), nominal under working-model validity; realised violations 7.2--14.5\% (H1) and 2.9--14.8\% (H2) & Highest RKI burden (25.6 FA/yr, quiet FAR 2.50\%); 0.51 detection on influenza at 3.2 FA/yr & When a per-time theorem-plus-simulation anchor is required, accepting a higher carryover burden \\
 \bottomrule
 \end{tabular}
@@ -64,10 +66,15 @@ Arm C: SB-DEVA-R & Per-time finite-memory FDR (Prop.~\ref{prop:finite}) under po
 
 \subsection{Limitations}\label{sec:disc-limitations}
 
-The conclusions are bounded in five respects. Neither the pointwise conditions (H1)--(H2) nor the panel-averaged
-drift condition is guaranteed by the front-end. The pointwise conditions fail on a non-trivial share of realised null
-stream-days, the drift condition was established only in the audited wave-free and shared-frailty settings, and both
-SB-DEVA-R and RC-e-d-BH exceed their bounds under extreme overdispersion ($r=1$) and persistent AR(1) baseline drift.
+The conclusions are bounded in the following respects. Neither the pointwise conditions (H1)--(H2) nor the
+panel-averaged drift condition is guaranteed by the front-end. The pointwise conditions fail on a non-trivial share of
+realised null stream-days, the drift condition was established only in the audited wave-free and shared-frailty
+simulations, and both SB-DEVA-R and RC-e-d-BH exceed their nominal bounds under extreme overdispersion ($r=1$) and
+persistent AR(1) baseline drift. Under AR(1) the ledger inequality still holds at the bound implied by the realised
+excess (8.37\% against an upper bound of 9.52\%); at $r=1$ that adjusted bound was not evaluated. The drift audit uses simulated all-null
+panels rather than the validation panels, and its exploratory mixed-panel arm does not establish the condition at
+$r=2$ (interval $[-0.17,0.24]$), so the agreement of the test block at that cell is consistent with the
+conservativeness of the bound.
 Robust alternatives that do not rely on a working model, such as conformal e-detectors \cite{bhattacharyya2026conformal}
 or model-assisted betting across streams \cite{spertus2026betting}, are a possible remedy that was not evaluated
 here. The ambiguity band $[\phi_L,\phi_U]$ is a pooled interquartile calibration rather than a coverage
@@ -78,7 +85,11 @@ typically conservative; it does not control the FDR on an individual day, and th
 hold while individual null streams have positive excess. The 2023--2024 RKI period was seen during exploratory
 development of the cap, weekday window and closed-day rule, and both validation panels contain few wave clusters.
 Real-data comparisons among tuned detectors are therefore descriptive, and public triangles lack an untouched
-multi-cluster, heavy-delay benchmark (Table~\ref{tab:dataset_landscape}). Finally, the pre-registered evaluation departed from its
+multi-cluster, heavy-delay benchmark (Table~\ref{tab:dataset_landscape}). The main comparison omits online-FDR
+procedures; e-LOND is reported separately in Section~\ref{sec:app-frontier}, where it operates at a much lower alarm
+rate and detection than the three back-ends. The pre-registered protocol document is not distributed with this
+release; the result provenance records its SHA-256, and the hypotheses, seed blocks and decision rule it fixed are
+those implemented in \texttt{run\_innovation\_rc.py}. Finally, the pre-registered evaluation departed from its
 protocol in two disclosed respects. The drift audit reports the capped excess of Proposition~\ref{prop:capped}
 alongside the pre-specified uncapped excess, which is not finite for this front-end. The reset ablation was not
 repeated on the test block. The closed-day rule also tracks periodic weekday patterns rather than unannounced single-day outages,

@@ -11,12 +11,16 @@ is reported independently with multinomial lag probabilities $(p_0,p_1,\dots)$ (
 Let $Y_u(s-1)$ be the count for reference date $u$ observed by reporting time $s-1$, and let $\Delta Y_u(s)$ be the
 newly arrived notifications at reporting time $s$ ($d=s-u$, prior completeness $\pi_{d-1}$, increment $p_d$).
 \begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=2pt]
-\item Under independent reference-date frailties $G_u$, conditional on $\mathcal{F}_{s-1}$ the remaining count
-$U_u(s-1)=N_u-Y_u(s-1)$ satisfies $\Delta Y_u(s)\mid\mathcal{F}_{s-1}\sim\mathrm{NB}(m_d,r_d)$ independently across
-lags $d=0,\dots,d_{\max}$. The parameters are
-$r_d=r_1+Y_{s-d}(s-1)$ and $m_d=\frac{r_1+Y_{s-d}(s-1)}{r_1+\mu_{0,s-d}\pi_{d-1}}\,\mu_{0,s-d}p_d$, with $r_0=r_1$ and
-$m_0=\mu_{0,s}p_0$.
-\item Consequently $\Delta X(s)\mid\mathcal{F}_{s-1}$ is the convolution $\bigstar_{d=0}^{d_{\max}}\mathrm{NB}(m_d,r_d)$,
+\item Under independent reference-date frailties $G_u$, conditional on $\mathcal{F}_{s-1}$ the unfilled remainder
+$U_u(s-1)=N_u-Y_u(s-1)$ of reference date $u=s-d$ is negative binomial with shape $r_d=r_1+Y_{s-d}(s-1)$ and
+conditional mean $\frac{r_d}{r_1+\mu_{0,s-d}\pi_{d-1}}\,\mu_{0,s-d}(1-\pi_{d-1})$. The lag-$d$ increment is a binomial
+thinning of that remainder with probability $p_d/(1-\pi_{d-1})$, so
+$\Delta Y_u(s)\mid\mathcal{F}_{s-1}\sim\mathrm{NB}(m_d,r_d)$ with the same shape and
+$m_d=\frac{r_d}{r_1+\mu_{0,s-d}\pi_{d-1}}\,\mu_{0,s-d}p_d$. The increments are independent across lags because they
+belong to distinct reference dates $u=s-d$, whose frailties are independent. At $d=0$ (no prior completeness,
+$\pi_{-1}=0$) this gives $r_0=r_1$ and $m_0=\mu_{0,s}p_0$.
+\item Consequently $\Delta X(s)\mid\mathcal{F}_{s-1}$ is the convolution of the independent laws
+$\mathrm{NB}(m_d,r_d)$ over $d=0,\dots,d_{\max}$,
 with conditional expectation $\mu_{\mathrm{cond}}(s)=\sum_{d=0}^{d_{\max}}m_d$ and variance $\sum_{d=0}^{d_{\max}}(m_d+m_d^2/r_d)$.
 \item If instead a single shared reporting-time frailty $G_s\sim\mathrm{Gamma}(r_1,r_1)$ acts multiplicatively on
 $\Delta X(s)$, then $\Delta X(s)\mid\mathcal{F}_{s-1}\sim\mathrm{NB}(\sum_{d=0}^{d_{\max}}p_d\mu_{0,s-d},r_1)$ exactly.
@@ -24,10 +28,13 @@ $\Delta X(s)$, then $\Delta X(s)\mid\mathcal{F}_{s-1}\sim\mathrm{NB}(\sum_{d=0}^
 \end{lemma}
 
 \begin{proof}
-Gamma--Poisson conjugacy yields $G_u\mid Y_u(s-1)\sim\mathrm{Gamma}(r_1+Y_u(s-1),\,r_1+\mu_{0,u}\pi_{d-1})$. Because
-independent multinomial thinning splits $N_u$ into independent Poisson pieces conditional on $G_u$, integrating $G_u$
-gives $\Delta Y_u(s)\mid Y_u(s-1)\sim\mathrm{NB}(m_d,r_d)$ independently over $u=s-d$. Part (b) sums independent lags,
-and (c) integrates $G_s$ in the reporting-time Poisson mixture.
+Gamma--Poisson conjugacy yields $G_u\mid Y_u(s-1)\sim\mathrm{Gamma}(r_1+Y_u(s-1),\,r_1+\mu_{0,u}\pi_{d-1})$. Given
+$G_u$ and the total $N_u$, multinomial splitting makes $Y_u(s-1)$, $\Delta Y_u(s)$ and the later remainder
+conditionally independent Poisson, so
+$\Delta Y_u(s)\mid Y_u(s-1),G_u\sim\mathrm{Poisson}(\mu_{0,u}G_u p_d)$ and integrating the
+gamma posterior gives $\Delta Y_u(s)\mid\mathcal{F}_{s-1}\sim\mathrm{NB}(m_d,r_d)$; distinct lags use distinct
+reference dates and are therefore independent. Part (b) sums independent lags, and (c) integrates $G_s$ in the
+reporting-time Poisson mixture.
 \end{proof}
 
 \begin{remark}[Baseline-error buffer of the working shape]\label{rem:buffer}
@@ -97,7 +104,7 @@ cross-jurisdiction dependence.
 \begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=2pt]
 \item \emph{(Arm A, threshold rule)} Flagging when $M_i(s)\ge K/\beta$ guarantees expected null alarms at $\tau$
 satisfying\par\noindent
-$\mathbb{E}[\sum_{i\in\mathcal{H}_0}\mathbb{1}\{M_i(\tau)\ge K/\beta\}]\le \beta|\mathcal{H}_0|K^{-1}\mathbb{E}[N_{\mathrm{open}}(\tau)]$.
+$\mathbb{E}[\sum_{i\in\mathcal{H}_0}\mathbf{1}\{M_i(\tau)\ge K/\beta\}]\le \beta|\mathcal{H}_0|K^{-1}\mathbb{E}[N_{\mathrm{open}}(\tau)]$.
 The single-stream open-step null ARL is at least $K/\beta$ and the panel open-step null ARL at least
 $K/(\beta|\mathcal{H}_0|)\ge 1/\beta$; division by $1-p_C$ converts open steps to calendar time (roughly $1.36\times$
 on RKI).
@@ -122,9 +129,10 @@ below does.
 
 The following results cover the deployed Arms A and B, which reset a stream to $M_i=0$ after each alarm or
 rejection. Index the open reporting steps by $s=1,\dots,n$; closed steps leave every state unchanged, and because the
-closed-day indicator is $\mathcal{F}_{s-1}$-measurable this indexing loses nothing. Let $\mathcal{G}=(\mathcal{G}_s)$
-be any filtration with $\mathcal{F}_s\subseteq\mathcal{G}_s$ to which the step e-values $e_i(s)\ge 0$ are adapted, and
-write $c_i(s)=\mathbb{E}[e_i(s)\mid\mathcal{G}_{s-1}]$. Let $\mathcal{H}_0\subseteq\{1,\dots,K\}$ be the streams that
+closed-day indicator is $\mathcal{F}_{s-1}$-measurable this indexing loses nothing. Take
+$\mathcal{G}_s=\mathcal{F}_s$, extended to $\mathcal{G}_s=\sigma(\mathcal{F}_s,\mathcal{R}_s)$ only when the step
+e-values depend on fresh independent randomization $\mathcal{R}_s$, and write
+$c_i(s)=\mathbb{E}[e_i(s)\mid\mathcal{G}_{s-1}]$. Let $\mathcal{H}_0\subseteq\{1,\dots,K\}$ be the streams that
 are null over the whole evaluation window. Restarted e-d-BH at level $\beta$ evolves as
 \begin{gather}
 M_i(s)=\bigl(1+S_i(s-1)\bigr)e_i(s),\qquad R_s=\mathrm{eBH}_\beta\bigl(\{M_j(s)\}_{j=1}^K\bigr),\nonumber\\
@@ -138,7 +146,10 @@ $\Delta X_i(s)$, is
 \Delta_i(n)=\sum_{s=1}^{n}\mathbb{E}\Bigl[\bigl(1+S_i(s-1)\bigr)\bigl(c_i(s)-1\bigr)\Bigr].
 \label{eq:drift-excess}
 \end{equation}
-Condition (H1) at every step gives $\Delta_i(n)\le 0$ in Equation~\eqref{eq:drift-excess}. The weaker
+With this choice of $\mathcal{G}$, condition (H1) at every step gives $\Delta_i(n)\le 0$ in
+Equation~\eqref{eq:drift-excess}. Conditioning on a larger filtration would not be harmless: if $e_i(s)$ were
+$\mathcal{G}_{s-1}$-measurable without being $\mathcal{F}_{s-1}$-measurable, then $c_i(s)=e_i(s)$ could exceed 1 on
+null data although $\mathbb{E}[e_i(s)\mid\mathcal{F}_{s-1}]\le1$. The weaker
 panel-averaged drift condition $(\overline{\mathrm{H}1})$ requires only that the excess summed over null streams be
 non-positive:
 \[
@@ -180,16 +191,19 @@ expectations and applying Lemma~\ref{lem:ledger} gives Equation~\eqref{eq:renewa
 
 \begin{lemma}[Bounded carryover]\label{lem:carryover}
 Every state carried forward by restarted e-d-BH satisfies $S_i(s)<K/\beta$. Consequently, if stream $i$ is null on
-the open steps $(a,b]$, the evidence it carries into that period contributes less than one unit to
-$\sum_{s\in(a,b]}\mathbb{E}[\mathbf{1}\{i\in R_s\}/(|R_s|\vee1)]$, irrespective of the length $b-a$.
+the open steps $(a,b]$, the state carried in at time $a$ contributes less than one unit,
+$(\beta/K)\mathbb{E}[S_i(a)]<1$, to the cumulative false-discovery count
+$\sum_{s\in(a,b]}\mathbb{E}[\mathbf{1}\{i\in R_s\}/(|R_s|\vee1)]$. The rest of that window's contribution is
+$((b-a)+\Delta_i(a,b))\beta/K$, which grows with its length.
 \end{lemma}
 
 \begin{proof}
 If $M_i(s)\ge K/\beta$ and $j$ is its rank, then $M_{(j)}(s)\ge K/\beta\ge K/(\beta j)$, so e-BH rejects $i$ and
 $S_i(s)=0$. Applying Lemma~\ref{lem:ledger} on $(a,b]$ gives
 $\sum_{s\in(a,b]}\mathbb{E}[D_i(s)]\le\mathbb{E}[S_i(a)]+(b-a)+\Delta_i(a,b)$, where $\Delta_i(a,b)$ is the
-drift excess accumulated over $(a,b]$ and $(\beta/K)\mathbb{E}[S_i(a)]<1$, and the self-consistency step of Proposition~\ref{prop:renewal} converts removed
-evidence into false-discovery units.
+drift excess accumulated over $(a,b]$, and the self-consistency step of Proposition~\ref{prop:renewal} converts removed
+evidence into false-discovery units: the carry-in term contributes at most $(\beta/K)\mathbb{E}[S_i(a)]<1$, and the
+own-drift term at most $((b-a)+\Delta_i(a,b))\beta/K$.
 \end{proof}
 
 Without reset, a discounted and capped state can enter a quiet period at the cap $C_{\max}$; the term
@@ -222,26 +236,36 @@ the capped run, in which a rejected stream still satisfies $\min\{M_i(s),K/\beta
 Let a stream alarm when $M_i(s)\ge c$ and reset after each alarm (Arm A). The number $N_i(n)$ of alarms of stream $i$ in
 $n$ open steps satisfies $\mathbb{E}[N_i(n)]\le(n+\Delta_i(n))/c$. With $c=K n_{\mathrm{yr}}/B$ and
 $(\overline{\mathrm{H}1})$, the expected number of null alarms on the panel per $n_{\mathrm{yr}}$ open steps is at most
-$B|\mathcal{H}_0|/K\le B$. A rule that rejects only when both $i\in R_s$ and $M_i(s)\ge c$ (DC-e-d-BH) satisfies this
-bound and Proposition~\ref{prop:renewal} simultaneously.
+$B|\mathcal{H}_0|/K\le B$. Moreover, DC-e-d-BH, which rejects only streams that are both in $R_s$ and satisfy
+$M_i(s)\ge c$, obeys the same alarm-count bound, and it inherits the FDR bound of Proposition~\ref{prop:renewal} for its
+own rejection set whenever $c\ge K/\beta$.
 \end{proposition}
 
 \begin{proof}
 Each alarm removes evidence $D_i(s)\ge c$, so $c\,\mathbb{E}[N_i(n)]\le\sum_s\mathbb{E}[D_i(s)]\le n+\Delta_i(n)$ by
 Lemma~\ref{lem:ledger}, which holds for any reset rule whose decisions are $\mathcal{G}_s$-measurable. For the
-intersection rule, a rejected stream satisfies both $M_i(s)\ge c$ and $M_i(s)\ge K/(\beta|R_s|)$.
+intersection rule a rejected stream satisfies both $M_i(s)\ge c$ and $M_i(s)\ge K/(\beta|R_s|)$; if $c\ge K/\beta$ then
+$M_i(s)\ge K/\beta\ge K/(\beta|R'_s|)$ for the DC rejection set $R'_s\subseteq R_s$, so the ledger argument of
+Proposition~\ref{prop:renewal} applies to $R'_s$ itself. For $c<K/\beta$ the two certificates do not compose: the
+self-consistency inequality $1\{i\in R'_s\}/|R'_s|\le(\beta/K)D_i(s)$ can fail when $R'_s$ is much smaller than $R_s$,
+and the alarm-count bound alone does not control the false-discovery proportion of the restricted set.
 \end{proof}
 
 \begin{remark}[Scope of the renewal bounds]\label{rem:renewal-scope}
 Proposition~\ref{prop:renewal} controls an expectation averaged over open steps, which is the quantity estimated by
 the time-averaged $\mathrm{FDR}_s$ of the simulation tables; it does not bound the FDR of an individual day. The
-condition $(\overline{\mathrm{H}1})$ is a property of the front-end and the data-generating process and is audited
-empirically in Section~\ref{sec:sim-bounds}; the capped form of Proposition~\ref{prop:capped} is the version that can
-be computed. The bound is typically conservative, because a rejection removes the whole statistic $M_i(s)$, which often
+condition $(\overline{\mathrm{H}1})$ is a joint property of the front-end, the data-generating process and the reset
+back-end, because the weights $1+S_i(s-1)$ in $\Delta_i(n)$ depend on the realised state; it is audited empirically in
+Section~\ref{sec:sim-bounds}, and the capped form of Proposition~\ref{prop:capped} is the version that can be
+computed. The bound is typically conservative, because a rejection removes the whole statistic $M_i(s)$, which often
 exceeds $K/(\beta|R_s|)$ by a wide margin, while contributing only $1/|R_s|$ to the false discovery proportion. The
 alarm-count bound replaces the no-reset statement of Proposition~\ref{prop:eop}(a) for the implemented Arm A, in the
 spirit of the renewal arguments used for Shiryaev--Roberts procedures \cite{pollak2009optimality}. The single-stopping
 bound of \cite{dandapanthula2025multiple} divides by the expected patience and loosens with the horizon, whereas the
-ledger bound is an average per step that does not grow with $n$. To our knowledge, time-averaged FDR and alarm-count
-bounds for e-d-BH or Shiryaev--Roberts e-detectors that reset after each rejection have not been stated before.
+ledger bound is an average per step that does not grow with $n$. Resetting also appears in the online-FDR literature:
+Wang, Wang and Zhang \cite{wang2026resetting} analyse sequential resetting procedures built from e-values and test
+supermartingales, with FDR bounds that are independent of the horizon but carry an extra logarithmic factor, and their target is the
+identification of rejection intervals rather than the per-day e-BH panel. To our knowledge, the per-step-averaged
+bound $\beta|\mathcal{H}_0|/K$ for the restarted e-d-BH panel under $(\overline{\mathrm{H}1})$, together with the
+matching alarm-count bound of Proposition~\ref{prop:resetcount}, has not been stated in this form.
 \end{remark}

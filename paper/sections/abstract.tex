@@ -8,11 +8,13 @@ $\beta|\mathcal{H}_0|/K$ under arbitrary cross-stream dependence whenever a pane
 capping e-values at the rejection threshold leaves every decision unchanged and makes that condition auditable. The
 bound licenses the label-free level $\beta=\alpha$. In simulated $K=50$ panels with Sunday/Monday closures, the
 calendar front-end lowers classical per-day FDR 1.5--2.6-fold, yet four of five classical rules remain at 15.2--25.2\%
-against a 4.00\% target, whereas all e-value back-ends stay at 0.47--0.75\%. In a pre-registered held-out evaluation
-(200 replicates per cell), restarted e-d-BH at $\beta=0.05$ held time-averaged FDR at 3.29\%, 2.01\% and 1.11\% at
-dispersion $r=2$, 5 and 20. It raised 14-day detection over the discounted, boosted SB-DEVA-R by 0.184, 0.135 and
-0.050 (Holm-adjusted $p=0.0006$). The bound failed under extreme overdispersion ($r=1$) and under autoregressive baseline
-drift, the one audited setting in which the drift condition was violated. A factorial ablation attributes most of the alarm-burden gap
+against a 4.00\% target, whereas all e-value back-ends stay at 0.47--0.75\%. In a held-out evaluation on a protocol
+fixed before the test block (200 replicates per cell), restarted e-d-BH at $\beta=0.05$ held time-averaged FDR at
+3.29\%, 2.01\% and 1.11\% at dispersion $r=2$, 5 and 20. It raised 14-day detection over the discounted, boosted
+SB-DEVA-R, whose realised FDR was 1.60\%, 1.10\% and 0.77\%, by 0.184, 0.135 and 0.050 (Holm-adjusted $p=0.0006$).
+Under autoregressive baseline drift the panel-averaged drift condition failed and the realised FDR reached 8.37\%,
+above the nominal 5\% but below the 9.52\% upper bound implied by the realised excess; at $r=1$ the nominal bound was
+exceeded and the adjusted bound was not evaluated. A factorial ablation attributes most of the alarm-burden gap
 between back-ends to resetting. On RKI COVID-19 validation data, SB-DEVA-R incurred 3.7--5.4 times as many false
 alarms per year as restarted e-d-BH at comparable detection.
 \end{abstract}

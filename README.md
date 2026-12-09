@@ -2,9 +2,9 @@
 
 Code, data, results and manuscript separating a causal reporting-calendar delay front-end from three sequential
 e-value back-ends (SR e-detector, calendar-aware restarted e-d-BH, and bounded-memory SB-DEVA-R) and five
-calendar-aware classical comparators. The manuscript is `paper/paper.pdf` (31 pages including appendices and
+calendar-aware classical comparators. The manuscript is `paper/paper.pdf` (32 pages including appendices and
 references; source `paper/main.tex`; 28 tables, of which 24 are generated files under `paper/tables/` and 4 are
-written in `paper/sections/`; 8 figures, of which 7 are generated files and one is TikZ). The response to the third
+written in `paper/sections/`; 9 figures, of which 8 are generated files and one is TikZ). The response to the third
 review round is `paper/response_to_review_r3.md`; earlier response letters are archived in
 `experiment/legacy/review_history/`, and the archived first-submission record is in `experiment/legacy/`.
 
@@ -37,17 +37,23 @@ review round is `paper/response_to_review_r3.md`; earlier response letters are a
    blocks disjoint from all earlier runs).** Time-averaged `FDR_s` `3.29 / 2.01 / 1.11%` (one-sided 95% upper bounds
    `3.51 / 2.14 / 1.21%`, bound 4%); det14 gain over SB-DEVA-R (`alpha = 0.05`) `+0.184 / +0.135 / +0.050`, over
    e-d-BH (`beta = 0.01`) `+0.102 / +0.091 / +0.057` (Holm p = 0.0006). Continuously cross-fitted to 4% on a separate
-   tuning block, restarted e-d-BH beats SB-DEVA-R by `+0.175 / +0.138 / +0.048`. Failures: `r = 1` (`8.58%`) and AR(1)
-   baseline drift (`7.60% / 18.94%` at `K = 16 / 50`); at `r = 20` a tuned SB-DEVA-R exceeds untuned RC-e-d-BH by 0.027.
+   tuning block, restarted e-d-BH beats SB-DEVA-R by `+0.175 / +0.138 / +0.048`. The nominal bound is exceeded at
+   `r = 1` (`8.58%` against 4%) and under AR(1) drift (`7.60% / 18.94%` at `K = 16 / 50` against 5%); at `r = 20` a
+   tuned SB-DEVA-R exceeds untuned RC-e-d-BH by 0.027.
 4. **Drift-condition audit.** The pre-registered uncapped drift excess is not finite (infinite conditional means on
    60-73% of null stream-days); the capped excess is negative in wave-free and shared-frailty panels and positive
-   (`+0.905`) under AR(1) drift, the one setting where the bound fails.
+   (`+0.905`) under AR(1) drift, the one audited setting where the drift condition fails. The ledger inequality still
+   holds there: realised `FDR_s` `8.37%` against the adjusted upper bound `beta(1 + Delta_tilde/n) = 9.52%`. The audit grid
+   has no `r = 1` cell, so only the nominal bound is reported for `r = 1`.
 5. **Reset x boost x accumulator ablation (`ablation_reset_boost_v3_{rki,mixed}.json`).** Adding reset alone to
    SB-DEVA-R keeps RKI detection at 0.42 and cuts false alarms from 25.6 to 8.3 per year; boosting is neutral at matched
    FDR; the discounted accumulator is conservative.
 6. **RKI alarm burden (`table_fa_ratio_rki`).** At comparable detection SB-DEVA-R raises 5.44, 4.25 and 3.65 times the
    false alarms of restarted e-d-BH (exact conditional 95% intervals 2.65-12.61, 2.44-7.85, 2.20-6.32). On influenza,
-   SB-DEVA-R (`0.05`) detects one more onset (0.51 vs 0.49) at 1.6 times the false alarms (3.2 vs 2.0 FA/yr).
+   SB-DEVA-R (`0.05`) detects one more onset (0.51 vs 0.49) at 1.6 times the false alarms (3.2 vs 2.0 FA/yr). A
+   cumulative-FDR comparator (e-LOND) is reported separately: on RKI held-out data it detects `0.08` with 1 false alarm
+   in 104, against `0.40` with 9 in 625 for restarted e-d-BH at `beta = 0.01`; on influenza `0.29` with 1 in 382
+   against `0.44` with 4 in 464.
 7. **Theorem boundaries (`null_grid_audit_v2.json`, `conditional_audit_v2.json`).** SB-DEVA-R holds `1.02-2.10%`
    FWER for `r >= 2` and fails at `r = 1`; on realised null stream-days `(H1)` fails on 7.2 / 8.0 / 14.5% and `(H2)` on
    2.9 / 5.8 / 14.8%.
@@ -68,7 +74,7 @@ python experiment/code/run_all.py --only extra,e4,r3,figures   # only the stages
 python experiment/code/analyze_innovation_rc.py      # pre-registered RC-e-d-BH analysis -> paper/tables/innovation, paper/figures/innovation
 python experiment/code/make_figures_tables.py --check-manifest
 python experiment/code/check_paper_refs.py            # orphan tables, unreferenced labels, unescaped % in sections
-cd paper && bash compile.sh                           # XeLaTeX + BibTeX -> paper/paper.pdf
+cd paper && bash compile.sh && cp main.pdf paper.pdf  # XeLaTeX + BibTeX -> paper/main.pdf, then the distributed copy
 ```
 
 The revision-r3 drivers (`run_factorial_frontier.py`, `run_mixed_panel_edbh.py`, `run_empirical.py`,
@@ -116,12 +122,23 @@ the recalibration tables, the nine-cell table and the ablation are therefore com
 | `make_figures_tables.py` | 1 | 8 s |
 | `python -m pytest -q` (80 tests) | 1 | 33 s |
 
-**Provenance of the `_v2` files.** The repository history was squashed into a single commit (`deaf428`); the `_v2` result
-files record the commits of the pre-squash development history (`50b3632`, `97af583`, `d0ec809`, `8277c44`, `db89ba5`),
-which are not part of this repository. Their real-panel parts were re-run at `deaf428` and reproduced value for value
-(factorial frontier: 12,008 numeric leaves; mixed-panel real panels; empirical RKI/influenza except run time). The r3 files
-replace them for every quantity whose computation changed (open-day denominators, shared seeds, quiet windows on weekly
-data, e-LOND on open days, uncertainty intervals) and were produced from a clean, committed tree.
+**Provenance and commit history.** The repository is distributed as a single orphan commit (`1e99d9b`); no pre-squash
+commit is reachable, and the commit SHAs recorded inside the result files are therefore not checkoutable here. They
+identify the development-tree states at which each stage ran, and the code identity that can actually be verified is
+the `script_sha256` manifest written into every `meta` block. The pre-registration protocol document itself is not
+part of this release; `innovation_rc_v1_summary.json` records its SHA-256 (`d7938391...632596`), and the hypotheses,
+seed blocks and decision rule it fixed are those implemented in `run_innovation_rc.py`.
+
+- The `_v2` files record the pre-squash states `50b3632`, `97af583`, `d0ec809`, `8277c44`, `db89ba5` (and `deaf428`
+  for the release that preceded this one, still present as a dangling object). Their real-panel parts were re-run at
+  `deaf428` and reproduced value for value (factorial frontier: 12,008 numeric leaves; mixed-panel real panels;
+  empirical RKI/influenza except run time).
+- The `_v3` and innovation files record `d71e889` (tuning), `cd4aa65` (test), `081d8cb`/`ad32ecb` (secondary and
+  audit) and `450c426` (analysis). An independent reproducibility audit compared the 86 scripts in
+  `experiment/code` against this release after LF normalisation: 80 match exactly, and the six differences are
+  confined to the reporting/orchestration layer, so the computational path that produced the tables matches `1e99d9b`.
+  The r3 files replace the `_v2` files for every quantity whose computation changed (open-day denominators, shared
+  seeds, quiet windows on weekly data, e-LOND on open days, uncertainty intervals).
 
 The package layout is described in `experiment/README_code.md`. Data provenance and SHA-256 checksums are in
 `experiment/data/data_provenance.md`. Result files without the `_v2`/`_v3` suffix and the scripts in `experiment/legacy/`

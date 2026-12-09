@@ -18,7 +18,7 @@ Because an e-BH rejection of i at step s requires M_i(s) >= K / (beta |R_s|),
 
     FDP_s <= (beta / K) sum_{i in H0} D_i(s),
 
-so the time-averaged false discovery rate obeys (Prop R1, ``theory_notes.md``)
+so the time-averaged false discovery rate obeys (Proposition 4.5 of the manuscript)
 
     (1/n) sum_s E[FDP_s] <= (beta / K) sum_{i in H0} (1 + Delta_i(n) / n)  ->  beta |H0| / K  when every
     Delta_i(n) <= 0  (condition (H1-bar); implied by (H1): c_i(s) <= 1).

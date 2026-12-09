@@ -94,15 +94,18 @@ panel therefore raises at most $|\mathcal{H}_0|/c\le 1/(2\,\mathrm{ARL}_0)$ null
 expectation.
 \item \emph{Arm B, calendar-aware restarted e-d-BH}. Accumulate the same undiscounted, unboosted $M_i(s)$ on open days,
 apply e-BH \cite{wang2022false} at level $\beta$ across $\{M_i(s)\}_{i=1}^K$ on each open day ($k^*=\max\{k:M_{(k)}(s)\ge K/(\beta k)\}$),
-and reset $M_i(s)\gets 0$ for every rejected stream $i\in R_s$ \cite{dandapanthula2025multiple}. Arm B has no
-boosting, discounting or cap. Proposition~\ref{prop:renewal} bounds its time-averaged per-day FDR by
+and reset $M_i(s)\gets 0$ for every rejected stream $i\in R_s$. The per-day e-BH panel follows
+Dandapanthula and Ramdas \cite{dandapanthula2025multiple}; resetting rejected states is the device we analyse in Section~\ref{sec:renewal}.
+Arm B has no boosting, discounting or cap. Proposition~\ref{prop:renewal} bounds its time-averaged per-day FDR by
 $\beta|\mathcal{H}_0|/K$ under a panel-averaged drift condition. The first version of this study used the
 conservative level $\beta=0.01$, which is retained as the default in the factorial and fixed-level tables. Setting
 $\beta=\alpha$ makes the bound equal to the target $\alpha K_0/K$ of Arm C without any labelled tuning. We call
 Arm B at $\beta=\alpha=0.05$ renewal-certified e-d-BH (RC-e-d-BH). A doubly certified variant (DC-e-d-BH) rejects
 only streams that are e-BH rejections and also satisfy $M_i(s)\ge c_B$. The floor is $c_B=K\,n_{\mathrm{yr}}/B$, where
 $n_{\mathrm{yr}}$ is the number of open steps per year estimated on development data and $B=5$ null alarms per year.
-DC-e-d-BH inherits the bounds of Propositions~\ref{prop:renewal} and~\ref{prop:resetcount}.
+DC-e-d-BH inherits the alarm-count bound of Proposition~\ref{prop:resetcount}, and the FDR bound of
+Proposition~\ref{prop:renewal} when $c_B\ge K/\beta$, which holds on the daily panels at $B=5$ ($n_{\mathrm{yr}}\ge100$
+open days) and not on the weekly panel ($n_{\mathrm{yr}}=52$, $c_B\approx10.4K<20K$).
 \item \emph{Arm C, bounded-memory boosted recursion (SB-DEVA-R)}. Average three discounted recursions with cap $C_{\max}=500$
 ($\Lambda=\{0,0.70,0.88\}$ daily; $\{0,0.50,0.75\}$ weekly):
 \begin{equation}

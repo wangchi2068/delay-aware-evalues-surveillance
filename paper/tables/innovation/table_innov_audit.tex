@@ -1,17 +1,18 @@
 \begin{table}[!tbp]
 \centering
-\caption{Audit of $(\overline{\mathrm{H}1})$ (H-D) on $K=16$ all-null panels (30 replicates per row), with exact conditional means on every null stream-day. The pre-registered per-step drift excess $\Delta/n$ is $\sum_s(1+S_i(s-1))(E[e_i(s)\mid\mathcal G_{s-1}]-1)/n$, averaged over streams and replicates, with the support truncated at $1.5\times$ or $3\times$ the default range. The capped excess $\tilde\Delta/n$ of Proposition~\ref{prop:capped} replaces $e$ by $\min(e,K/(\beta(1+S)))$ and carries a 95\% cluster-bootstrap interval. The next two columns give the share of stream-days with a capped conditional mean above 1 ($\tilde c>1$) and the share whose working NB shape exceeds the true one ($\hat r>r$, where $E[e\mid\mathcal G]=\infty$). $\mathrm{FDR}_s$ is the realised time-averaged FDR of RC-e-d-BH (bound $\beta=5\%$), and the last column states whether $(\overline{\mathrm{H}1})$ is established for $\Delta$ and for $\tilde\Delta$ (interval upper end $\le 0$).}
+\caption{Audit of $(\overline{\mathrm{H}1})$ (H-D) on $K=16$ all-null panels (30 replicates per row), with exact conditional means on every null stream-day. The pre-registered per-step drift excess $\Delta/n$ is $\sum_s(1+S_i(s-1))(E[e_i(s)\mid\mathcal G_{s-1}]-1)/n$, averaged over streams and replicates, with the support truncated at $1.5\times$ or $3\times$ the default range. The capped excess $\tilde\Delta/n$ of Proposition~\ref{prop:capped} replaces $e$ by $\min(e,K/(\beta(1+S)))$ and carries a 95\% cluster-bootstrap interval. The next two columns give the share of stream-days with a capped conditional mean above 1 ($\tilde c>1$) and the share whose working NB shape exceeds the true one ($\hat r>r$, where $E[e\mid\mathcal G]=\infty$). $\mathrm{FDR}_s$ is the realised time-averaged FDR of RC-e-d-BH. The nominal bound $\beta=5\%$ applies only when $(\overline{\mathrm{H}1})$ holds; $\beta(1+\tilde\Delta/n)$ upper-bounds the right-hand side of Proposition~\ref{prop:renewal} at the realised capped excess, because the omitted final-state term is non-negative, so the inequality to check row by row is $\mathrm{FDR}_s\le\beta(1+\tilde\Delta/n)$. The last column states whether $(\overline{\mathrm{H}1})$ is established for $\Delta$ and for $\tilde\Delta$ (interval upper end $\le 0$).}
 \label{tab:innov_audit}
 \footnotesize
-\begin{tabular}{lrrrrrrrr}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{lrrrrrrrrr}
 \toprule
-Setting & $\Delta/n$ (1.5$\times$) & $\Delta/n$ (3$\times$) & $\tilde\Delta/n$ & 95\% interval & $\tilde c>1$ (\%) & $\hat r>r$ (\%) & $\mathrm{FDR}_s$ (\%) & $(\overline{\mathrm{H}1})$ \\
+Setting & $\Delta/n$ (1.5$\times$) & $\Delta/n$ (3$\times$) & $\tilde\Delta/n$ & 95\% interval & $\tilde c>1$ (\%) & $\hat r>r$ (\%) & $\mathrm{FDR}_s$ (\%) & $\beta(1+\tilde\Delta/n)$ (\%) & $(\overline{\mathrm{H}1})$ \\
 \midrule
-wave-free, $r=2$ & 3.6e+07 & 3.6e+07 & -0.550 & [-0.651, -0.443] & 7.7 & 73 & 1.97 & no / yes \\
-wave-free, $r=5$ & 4.8e+06 & 4.8e+06 & -0.738 & [-0.804, -0.669] & 6.7 & 70 & 1.04 & no / yes \\
-wave-free, $r=20$ & 1.0e+46 & 3.6e+101 & -0.818 & [-0.865, -0.771] & 7.9 & 68 & 0.76 & no / yes \\
-AR(1) drift, $r=5$ & 1.1e+15 & 1.1e+15 & +0.905 & [+0.583, +1.254] & 14.0 & 60 & 8.37 & no / no \\
-shared frailty, $r=5$ & 2.6e+05 & 2.0e+29 & -0.649 & [-0.752, -0.533] & 7.4 & 9 & 1.25 & no / yes \\
+wave-free, $r=2$ & 3.6e+07 & 3.6e+07 & -0.550 & [-0.651, -0.443] & 7.7 & 73 & 1.97 & 2.25 & no / yes \\
+wave-free, $r=5$ & 4.8e+06 & 4.8e+06 & -0.738 & [-0.804, -0.669] & 6.7 & 70 & 1.04 & 1.31 & no / yes \\
+wave-free, $r=20$ & 1.0e+46 & 3.6e+101 & -0.818 & [-0.865, -0.771] & 7.9 & 68 & 0.76 & 0.91 & no / yes \\
+AR(1) drift, $r=5$ & 1.1e+15 & 1.1e+15 & +0.905 & [+0.583, +1.254] & 14.0 & 60 & 8.37 & 9.52 & no / no \\
+shared frailty, $r=5$ & 2.6e+05 & 2.0e+29 & -0.649 & [-0.752, -0.533] & 7.4 & 9 & 1.25 & 1.76 & no / yes \\
 \bottomrule
 \end{tabular}
 \end{table}

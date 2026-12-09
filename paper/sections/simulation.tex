@@ -35,7 +35,7 @@ det$_{14}=0.34$), the SR e-detector at 0.75\% (det$_{14}=0.38$) and restarted e-
 (open-day FWER 0.78\%, EOP 0.0082, det$_{14}=0.37$). On open days the three back-ends reach 0.66--1.05\%. The paired
 detection difference of restarted e-d-BH is $+0.030$ [0.016, 0.044] against SB-DEVA-R and $-0.016$ [$-0.029$,
 $-0.004$] against the SR e-detector. At their default levels the three back-ends thus detect at similar rates.
-Counting alarms on $[t_0-7,t_0+14]$ instead of $[t_0,t_0+14]$ raises Calendar-ON e-value detection by at most 0.007.
+Counting alarms on $[t_0-7,t_0+14]$ instead of $[t_0,t_0+14]$ raises Calendar-ON e-value detection by at most 0.008.
 
 Within each block of Table~\ref{tab:factorial_closure} every procedure uses the same open-day denominator. Under
 Calendar OFF the classical rules reach open-day FWER of 59.3--78.4\% (B8 25.5\%), against 16.5--41.8\% for the
@@ -91,7 +91,7 @@ superiority are therefore made only at matched error.
 Arm B and Arm C differ in three components, namely the accumulator (undiscounted Shiryaev--Roberts sum versus a discounted,
 capped mixture), conditional boosting, and resetting after rejection. Table~\ref{tab:ablation_reset_mixed} and
 Figure~\ref{fig:ablation} cross all three on the frontier panels while holding the step e-values fixed. Resetting
-is the dominant component. With the undiscounted accumulator and no boost, adding reset lowers $\mathrm{FDR}_s$ at
+is the largest single component, accounting for about half of the FDR gap at $r=20$ and most of it at $r=2$ and $r=5$. With the undiscounted accumulator and no boost, adding reset lowers $\mathrm{FDR}_s$ at
 level 0.05 by 13.57 [11.74, 15.34], 5.81 and 1.39 percentage points at $r=2$, 5 and 20. It lowers EOP by 0.533, 0.188
 and 0.079, at a cost in detection of 0.073, 0.051 and 0.032. Without reset the undiscounted accumulator never reaches
 $\mathrm{FDR}_s\le 2\%$ at $r=2$ or $r=5$ on the level grid. Adding reset to Arm C, with discounting and boosting
@@ -168,10 +168,11 @@ doubly certified DC-e-d-BH, which adds a budget of five null alarms per year, ha
 
 The secondary cells (Table~\ref{tab:innov_secondary}) delimit the certificate. It held at $K_0/K=0.50$ and 0.95
 ($\mathrm{FDR}_s$ 0.95\% and 2.15\% against bounds of 2.50\% and 4.80\%), under S10 closures (1.50\%) and under shared
-frailty (1.21\% and 2.12\% at $K=16$ and 50, bound 5\%). It failed at $r=1$, where RC-e-d-BH reached 8.58\% against a
-4\% bound; every e-value back-end exceeded 4\% there (SB-DEVA-R 6.08\%, restarted e-d-BH at $\beta=0.01$ 5.43\%). It
-also failed under AR(1) log-baseline drift (7.60\% at $K=16$ and 18.94\% at $K=50$ against 5\%), where SB-DEVA-R was
-worse (18.47\% and 30.85\%). On all-null panels $\mathrm{FDR}_s$ equals the per-day FWER.
+frailty (1.21\% and 2.12\% at $K=16$ and 50, bound 5\%). The nominal bound was exceeded at $r=1$, where RC-e-d-BH
+reached 8.58\% against 4\%; every e-value back-end exceeded 4\% there (SB-DEVA-R 6.08\%, restarted e-d-BH at
+$\beta=0.01$ 5.43\%). It was also exceeded under AR(1) log-baseline drift (7.60\% at $K=16$ and 18.94\% at $K=50$
+against 5\%), where SB-DEVA-R was worse (18.47\% and 30.85\%) and where the drift audit of
+Table~\ref{tab:innov_audit} finds a positive capped excess. On all-null panels $\mathrm{FDR}_s$ equals the per-day FWER.
 
 \input{tables/innovation/table_innov_secondary}
 
@@ -181,7 +182,7 @@ Tables~\ref{tab:null_grid} and~\ref{tab:null_grid_k50} and Figure~\ref{fig:null_
 wave-free nulls for $K\in\{16,50\}$ and $r\in\{1,2,5,10,20\}$; diagnostics and null false-alarm rates are in
 Appendix~\ref{app:extra} (Tables~\ref{tab:null_diag} and~\ref{tab:null_far_arl}). For $r\ge 2$, SB-DEVA-R keeps per-day
 FWER at 1.02--2.10\% and the SR e-detector at 0.63--1.54\% for $K=16$ and 0.95--3.41\% for $K=50$, whereas transported
-S2 classical thresholds span 5.23--82.61\% at $K=50$. At $r=1$ both e-value arms fail. SB-DEVA-R reaches 7.92\%
+S2 classical thresholds span 5.23--71.59\% at $K=50$. At $r=1$ both e-value arms fail. SB-DEVA-R reaches 7.92\%
 ($K=16$) and 7.71\% ($K=50$) and the SR e-detector 4.15\% and 10.03\%, because 92.2\% of the $\hat r_{i,1}$ estimates
 hit the lower clip 2. Lowering that clip to 0.5 reduces the SB-DEVA-R FWER at $r=1$ to 4.26\% (2.00\% at $r=2$).
 
@@ -207,12 +208,17 @@ at $1.5\times$ the default range and $3.6\times10^{101}$ at $3\times$. The cappe
 Proposition~\ref{prop:capped}, specified before the audit block was generated and reported alongside, is finite. Its
 per-step mean was $-0.550$ [$-0.651$, $-0.443$], $-0.738$ and $-0.818$ in wave-free panels at $r=2$, 5 and 20 and
 $-0.649$ under shared frailty, all with intervals below zero. The panel-averaged condition therefore holds in these
-settings, where the realised $\mathrm{FDR}_s$ of RC-e-d-BH was 0.76--1.97\%. Under AR(1) drift the capped excess was $+0.905$ [0.583, 1.254]
-and $\mathrm{FDR}_s$ reached 8.37\%, above the 5\% bound. The audit thus flags the one setting in which the bound
-fails. The condition is panel-averaged, since 3.3--14.4\% of individual wave-free null streams, and 63.5\% under AR(1) drift,
-had positive capped excess. In an exploratory audit of the null streams of the mixed panels (first 30 test
+settings, where the realised $\mathrm{FDR}_s$ of RC-e-d-BH was 0.76--1.97\%. Under AR(1) drift the capped excess was
+$+0.905$ [0.583, 1.254] and $\mathrm{FDR}_s$ reached 8.37\%. This exceeds the nominal 5\% that applies when
+$(\overline{\mathrm{H}1})$ holds, but not the 9.52\% upper bound $\beta(1+\tilde\Delta/n)=0.05\times1.905$ on the
+right-hand side of Proposition~\ref{prop:renewal} at the realised excess (the exact right-hand side is smaller by the
+non-negative final-state term), so the ledger inequality itself holds; what fails is the drift condition. At $r=1$ the realised 8.58\% exceeds the nominal 4\% bound, and the adjusted bound was not evaluated because
+the audit grid has no $r=1$ cell. The condition is panel-averaged, since 3.3--14.4\% of individual wave-free null
+streams, and 63.5\% under AR(1) drift, had positive capped excess. In an exploratory audit of the null streams of the
+mixed panels (first 30 test
 replicates), the capped excess was negative at $r=5$ and $r=20$ but not established at $r=2$ ($+0.031$ [$-0.170$,
-0.240]), where the realised $\mathrm{FDR}_s$ of 3.29\% stayed below 4\% through the conservativeness of the bound.
+0.240]), where the realised $\mathrm{FDR}_s$ of 3.29\% stayed below 4\% through the conservativeness of the bound. The
+condition is therefore verified on all-null panels, not on the mixed panels where the procedure is applied.
 
 \begin{figure}[!tbp]
   \centering

@@ -257,7 +257,7 @@
       "sha256": "40e18e4853c2d602a58f815114ea7ff2df3dfbb26e54212210447fc51c0b1ab4"
     },
     {
-      "bytes": 1812,
+      "bytes": 2232,
       "data_sources": [
         "experiment/results/innovation_rc_v1_summary.json"
       ],
@@ -268,7 +268,7 @@
       "n_seeds": 30,
       "path": "innovation/table_innov_audit.tex",
       "seeds": "860000+1000c+rep",
-      "sha256": "8fb14dce3b605dd66683ffae18c4ef0daf5e5fc5a766513ffe930f85eb0652d9"
+      "sha256": "c1d641423bdf6ab282b50c2ea651a6bc14337151d4ca13ed81016ed81c449b01"
     },
     {
       "bytes": 1625,

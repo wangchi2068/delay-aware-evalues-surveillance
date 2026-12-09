@@ -113,7 +113,7 @@ quiet, reverse_split, sensitivity, timing, paired, data_diagnostics; figures fig
 - The first-submission row reproduces the archived held-out numbers (det14 0.66, FDP 3.13 %, FAR 2.41 %, 91 false
   alarms; `methods["SB-DEVA-R legacy"].heldout`).
 - Exploratory paired tests of held-out det14 (`paired_vs_v2[<comparator>]`): exact wave-cluster sign-flip p = 0.25
-  (first submission, B7, B8) and 0.19 (B4, B5) with 9 wave clusters; wave-cluster bootstrap p 0.0079 (first
+  (first submission, B7, B8) and 0.19 (B4, B5) with 9 wave clusters at a 21-day gap; wave-cluster bootstrap p 0.0079 (first
   submission), 0.0036 (B7), 0.0003 (B4), 0.0002 (B5), 0.035 (B8); Holm-adjusted 0.064, 0.036, 0.003, 0.002, 0.14
   (`p_cluster_signflip`, `p_wave_cluster`, `p_holm`). v2 detects more than e-LOND (difference +0.34, sign-flip
   p = 0.016). The held-out split has been inspected in earlier rounds; these p-values are descriptive.
@@ -237,8 +237,8 @@ implementations have no cross-state multiplicity layer.
      breaks (H1) (458/500 = 91.6% at $r=20, \delta=1.30$).
 2. **Mixed null/non-null panel ($K=50$, DGP-fixed $\mathcal{H}_0$, 60 replicates) & calendar-aware restarted e-d-BH**
    (`mixed_panel_edbh_v2.json` → `mixed_panel`, `real_panels_edbh`; `table_mixed_panel` lists all 9 cells including `B4-Agg`):
-   - `SB-DEVA-R v2` controls $\mathrm{FDR}_s \le \alpha K_0/K$ across all nine cells: 0.51--2.30% vs target
-     2.50--4.75% ($r=5$: 0.83%, 1.13%, 1.73%; $r=2$: 0.91%, 1.85%, 2.30%; $r=20$: 0.51%, 0.99%, 1.17%).
+   - `SB-DEVA-R v2` controls $\mathrm{FDR}_s \le \alpha K_0/K$ across all nine cells: 0.45--2.10% vs target
+     2.50--4.75% ($r=5$: 0.65%, 1.30%, 1.55%; $r=2$: 0.78%, 1.85%, 2.10%; $r=20$: 0.45%, 0.72%, 1.10%).
    - Restarted `e-d-BH` ($\beta=0.005, 0.01$): $\mathrm{FDR}_s$ 0.16--2.43%, EOP 0.0055--0.0270; at $r=5, K_0/K=0.80$,
      `e-d-BH (0.01)` det14 0.49 vs v2 0.45. S2-calibrated classical comparators reach 4.76--49.36% (`B4-Agg` 65.53% at $r=2$).
      Proposition 4.3 separates open-step threshold alarm count / ARL (a) from single-stopping-time e-d-BH FDP bound (b)

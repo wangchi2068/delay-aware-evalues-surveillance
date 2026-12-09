@@ -504,12 +504,14 @@ def tables(R):
     rows, crow = [], []
     for c, a in A.items():
         p0, p3, cp = a["prereg"], a["prereg_trunc3"], a["capped"]
+        adj = 0.05 * (1.0 + cp["excess_per_step_mean"])
         rows.append([lab[c], g(p0["excess_per_step_mean"]), g(p3["excess_per_step_mean"]),
                      f"{cp['excess_per_step_mean']:+.3f}", f"[{cp['ci95'][0]:+.3f}, {cp['ci95'][1]:+.3f}]",
-                     _p(cp["share_c_gt1"], 1), _p(a["share_rhat_gt_rtrue"], 0), _p(a["rc_fdr"]),
+                     _p(cp["share_c_gt1"], 1), _p(a["share_rhat_gt_rtrue"], 0), _p(a["rc_fdr"]), f"{100 * adj:.2f}",
                      ("yes" if p0["h1bar_holds"] else "no") + " / " + ("yes" if cp["h1bar_holds"] else "no")])
         crow.append([c, p0["excess_per_step_mean"], *p0["ci95"], p3["excess_per_step_mean"], cp["excess_per_step_mean"],
-                     *cp["ci95"], cp["share_c_gt1"], a["share_rhat_gt_rtrue"], a["rc_fdr"], p0["h1bar_holds"], cp["h1bar_holds"]])
+                     *cp["ci95"], cp["share_c_gt1"], a["share_rhat_gt_rtrue"], a["rc_fdr"], adj,
+                     p0["h1bar_holds"], cp["h1bar_holds"]])
     T.write("table_innov_audit.tex", label="tab:innov_audit",
             caption=(r"Audit of $(\overline{\mathrm{H}1})$ (H-D) on $K=16$ all-null panels (30 replicates per row), with exact "
                      r"conditional means on every null stream-day. The pre-registered per-step drift excess $\Delta/n$ is "
@@ -519,13 +521,16 @@ def tables(R):
                      r"cluster-bootstrap interval. The next two columns give the share of stream-days with a capped "
                      r"conditional mean above 1 ($\tilde c>1$) and the share whose working NB shape exceeds the true one "
                      r"($\hat r>r$, where $E[e\mid\mathcal G]=\infty$). $\mathrm{FDR}_s$ is the realised time-averaged FDR "
-                     r"of RC-e-d-BH (bound $\beta=5\%$), and the last column states whether $(\overline{\mathrm{H}1})$ is "
-                     r"established for $\Delta$ and for $\tilde\Delta$ (interval upper end $\le 0$)."),
-            colspec="lrrrrrrrr", header=[r"Setting & $\Delta/n$ (1.5$\times$) & $\Delta/n$ (3$\times$) & $\tilde\Delta/n$ & 95\% interval & $\tilde c>1$ (\%) & $\hat r>r$ (\%) & $\mathrm{FDR}_s$ (\%) & $(\overline{\mathrm{H}1})$"],
-            rows=rows, sources=src, size=r"\footnotesize", n_seeds=30, seeds="860000+1000c+rep")
+                     r"of RC-e-d-BH. The nominal bound $\beta=5\%$ applies only when $(\overline{\mathrm{H}1})$ holds; "
+                     r"$\beta(1+\tilde\Delta/n)$ upper-bounds the right-hand side of Proposition~\ref{prop:renewal} at the "
+                     r"realised capped excess, because the omitted final-state term is non-negative, so the inequality to "
+                     r"check row by row is $\mathrm{FDR}_s\le\beta(1+\tilde\Delta/n)$. The last column states whether $(\overline{\mathrm{H}1})$ "
+                     r"is established for $\Delta$ and for $\tilde\Delta$ (interval upper end $\le 0$)."),
+            colspec="lrrrrrrrrr", header=[r"Setting & $\Delta/n$ (1.5$\times$) & $\Delta/n$ (3$\times$) & $\tilde\Delta/n$ & 95\% interval & $\tilde c>1$ (\%) & $\hat r>r$ (\%) & $\mathrm{FDR}_s$ (\%) & $\beta(1+\tilde\Delta/n)$ (\%) & $(\overline{\mathrm{H}1})$"],
+            rows=rows, sources=src, size=r"\footnotesize", tabcolsep="2.4pt", n_seeds=30, seeds="860000+1000c+rep")
     _csv("innov_audit.csv", ["cell", "delta_prereg_mean", "delta_prereg_ci_lo", "delta_prereg_ci_hi", "delta_prereg_trunc3_mean",
                              "delta_capped_mean", "delta_capped_ci_lo", "delta_capped_ci_hi", "share_ctilde_gt1",
-                             "share_rhat_gt_rtrue", "rc_fdr", "h1bar_prereg", "h1bar_capped"], crow)
+                             "share_rhat_gt_rtrue", "rc_fdr", "rc_bound_adjusted", "h1bar_prereg", "h1bar_capped"], crow)
 
     # ---- secondary ----
     Sx = R["secondary"]

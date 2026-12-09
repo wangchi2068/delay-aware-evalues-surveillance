@@ -26,7 +26,7 @@ instead control an error-over-patience ratio at a single stopping time, and Wang
 \cite{wang2025stopped} characterise e-BH at stopping times under filtration leakage. Recent
 work controls the FDR at all times for change detection in sensor networks whose active set changes
 \cite{lee2025sensorfdr}, and a review covers multi-stream quickest change detection under sparsity, heterogeneity and
-sensing constraints \cite{halme2026mqcd}. Online FDR procedures with global horizon decay such as e-LOND \cite{xu2024online,javanmard2018online},
+sensing constraints \cite{halme2026mqcd}. Online FDR procedures whose alpha spending decreases over the horizon, such as e-LOND \cite{xu2024online,javanmard2018online},
 accept-to-reject rules \cite{fischer2024online} and decaying-memory FDR \cite{ramdas2017decaying} address a sequence of
 hypotheses rather than repeated tests of the same $K$ streams. Related online work considers delayed ground-truth
 feedback \cite{lu2025feedback}, staggered test durations \cite{zrnic2021asynchronous}, and quickest detection on
@@ -34,8 +34,10 @@ complete observations \cite{tartakovsky2024quickest,chen2023compound,gang2023str
 
 Three multi-stream designs arise from one step e-value front-end. The first is a thresholded open-step
 Shiryaev--Roberts e-detector with ARL and alarm-count control \cite{shin2024detectors}. The second is undiscounted,
-unboosted restarted e-d-BH, which applies e-BH to the accumulated statistics on each open day and resets rejected
-streams \cite{dandapanthula2025multiple}. The third is a discounted, capped ($C_{\max}$), conditionally boosted
+unboosted restarted e-d-BH: e-BH \cite{wang2022false} is applied on each open day to the accumulated statistics of the
+$K$ streams, and every rejected stream is reset to zero. The per-day e-BH panel follows
+Dandapanthula and Ramdas \cite{dandapanthula2025multiple}; the reset after a rejection is the device analysed by
+Wang, Wang and Zhang \cite{wang2026resetting}. The third is a discounted, capped ($C_{\max}$), conditionally boosted
 recursion (bounded-memory SB-DEVA-R), which gives up ARL and optional-stopping statements in exchange for a per-time
 finite-memory FDR bound under working-model conditions. The third design shares its motivation with decaying-memory FDR
 \cite{ramdas2017decaying}, which discounts the past so that evidence accumulated long ago cannot be spent on later
