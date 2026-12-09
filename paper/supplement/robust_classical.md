@@ -45,8 +45,8 @@ per-day false discovery rate; `setting` is the threshold.
   the robust B4 has higher detection than the fixed one because the fixed threshold is over-conservative
   (1.45% FDR).
 - **B4-Agg cannot be calibrated** on mixed panels at `r = 2/5`: even at the grid floor `1e-7` it realises
-  15.9% and 9.5% FDR. Its p-values share the component estimates that are contaminated by the 20% signal
-  streams, so the null recalibration does not transfer. This is a property of the baseline, not of the
+  15.9% and 9.5% FDR. A likely mechanism is that its p-values share the component estimates that are contaminated by
+  the 20% signal streams, so the null recalibration does not transfer. This is a property of the baseline, not of the
   e-value layer.
 - At the same 4% target the e-value arms detect 0.23--0.41 at `r = 2`, 0.50--0.61 at `r = 5`, and
   0.77--0.82 at `r = 20` (Table 4 of the manuscript), so the ranking survives a dispersion-robust

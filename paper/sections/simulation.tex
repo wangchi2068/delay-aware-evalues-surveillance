@@ -57,7 +57,7 @@ the same $r$ without closures, matching the frontier panels of Table~4, targetin
 error rate, and applied the thresholds to the shared test panels (20 replicates; Supplement). B4 and B5 reach
 3.4--4.1\% $\mathrm{FDR}_s$ at $r=2$ with detection 0.21--0.25; at $r=5$, 3.6--3.7\% with 0.24--0.33; at $r=20$,
 2.6--3.5\% with 0.47--0.49. B4-Agg remains above target at $r=2$ and $5$ (15.9\% and 9.5\%) even at the grid floor,
-so its p-values are not valid on mixed panels. At the same 4\% target the e-value arms detect 0.23--0.41,
+so its null calibration does not transfer to mixed panels. At the same 4\% target the e-value arms detect 0.23--0.41,
 0.50--0.61 and 0.77--0.82, so the ranking survives a dispersion-robust calibration; the classical failure in
 Table~\ref{tab:factorial_closure} is therefore not only an artefact of transported thresholds.
 
@@ -263,7 +263,8 @@ replicates of the same AR(1) generator gives a mean capped excess of $+3.60$ per
 of 6.0 points (SE 1.1). At $r=1$ the realised 8.58\% exceeds the nominal 4\% bound. A separate $K=50$, $r=1$ audit
 on 30 replicates (seeds $865000+\mathrm{rep}$) gives a capped excess of $+4.58$ (SE $0.39$), a realised
 $\mathrm{FDR}_s$ of 20.2\% (SE 1.2\%) and an adjusted bound of 27.9\% (SE 2.0\%); the bound holds in all 30
-replicates, but it is too loose to certify the nominal 4\% target. Equivalently, if the audit's capped excess is used
+replicates, but it is too loose to certify the nominal 4\% target. The 8.58\% is the mixed-panel secondary cell
+(100 replicates); the audit's 20.2\% is an all-null AR(1) panel, so the two are not the same estimand. Equivalently, if the audit's capped excess is used
 as a plug-in bound, the nominal level must be lowered to $\beta/(1+4.58)=0.009$ at this cell; this is the operational
 price of certification at $r=1$. The condition is panel-averaged, since 3.3--14.4\% of individual wave-free null
 streams, and 63.5\% under AR(1) drift, had positive capped excess. In an exploratory audit of the null streams of the

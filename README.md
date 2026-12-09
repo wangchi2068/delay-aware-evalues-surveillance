@@ -66,9 +66,9 @@ review round is `paper/response_to_review_r3.md`; earlier response letters are a
    platforms satisfy `K >= 20`, `lag-0 <= 35%` and `N_c >= 20` together.
 9. **Dispersion-robust classical baseline (`robust_classical_v1.json`).** Recalibrating B4/B4-Agg/B5 on mixed null
    panels at the same `r` on the non-closure frontier panels of Table 4 (5% per-day FWER, 20 test replicates)
-   leaves B4/B5 at 3.4-4.1% FDR with detection 0.21-0.33, far below the e-value arms at 4% (0.23-0.82); B4-Agg
-   remains at 15.9%/9.5% FDR at `r=2/5` even at the `1e-7` grid floor. The classical failure is therefore not only
-   threshold transport.
+   leaves B4/B5 at 3.4-4.1% FDR at `r=2/5` with detection 0.21-0.33 (0.47-0.49 at `r=20`), far below the e-value
+   arms at 4% (0.23-0.82); B4-Agg remains at 15.9%/9.5% FDR at `r=2/5` even at the `1e-7` grid floor. The classical
+   failure is therefore not only threshold transport.
 
 ## Reproducing the results
 

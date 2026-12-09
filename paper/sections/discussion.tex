@@ -12,9 +12,11 @@ thresholds, plus B7 at its nominal level) still exceed the
 15.2--25.2\% over all days). B8 exceeds it on open days
 (6.23\% $\mathrm{FDR}_s$, 9.71\% FWER), and the classical rules also trail along recalibrated frontiers at
 $r\in\{2,5,20\}$. The e-value layer therefore supplies multiplicity calibration under delay-induced and cross-stream
-dependence that the calendar correction alone does not provide. B4 and B4-Agg are not valid under the null at
-$r\le5$ (Table~9), so their failure illustrates threshold transport rather than the best achievable classical
-performance; a dispersion-robust empirical-null baseline is left to future work.
+dependence that the calendar correction alone does not provide. B4 and B4-Agg with transported thresholds are not
+valid under the null at $r\le5$ (Table~9), so their failure illustrates threshold transport rather than the best
+achievable classical performance. A dispersion-robust recalibration of B4 and B5 on
+mixed null panels brings them to 3.4--4.1\% $\mathrm{FDR}_s$ at $r=2/5$ but at detection 0.21--0.33; at $r=20$
+detection is 0.47--0.49, still below the e-value arms at the same target; B4-Agg cannot be calibrated at $r\le5$.
 
 The comparison of back-ends turns on resetting. At matched realised error, restarted e-d-BH detects more onsets
 than SB-DEVA-R at $r=2$ and $r=5$ under in-sample, split-half and held-out cross-fitted calibration. At $r=20$ the
