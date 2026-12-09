@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "experiment" / "results"
 K, T, D = 50, 420, 41
 K_NULL = 40
-CLOSED = (6, 0)
+CLOSED = None
 ES = EVAL_START
 GRIDS = {
     "B4_farrington": (1e-7, 1e-6, 1e-5, 1e-4, 3e-4, 1e-3, 3e-3, 1e-2, 2.5e-2),
@@ -128,7 +128,7 @@ def main() -> int:
     cmd = ("python experiment/code/run_robust_classical.py "
            + " ".join(f"--{k.replace('_', '-')} {v}" for k, v in vars(args).items() if k != "allow_dirty"))
     out = {"meta": provenance(cmd, extra={
-        "K": K, "T": T, "k_null": K_NULL, "closed_weekdays": list(CLOSED), "target_fwer": TARGET_FWER,
+        "K": K, "T": T, "k_null": K_NULL, "closed_weekdays": list(CLOSED) if CLOSED else None, "target_fwer": TARGET_FWER,
         "note": "post-hoc dispersion-robust classical calibration; not part of the pre-registered test"}),
         "calibration": {}, "rows": []}
     for r in (2, 5, 20):
