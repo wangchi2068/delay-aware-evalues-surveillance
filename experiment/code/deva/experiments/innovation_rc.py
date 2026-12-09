@@ -64,7 +64,8 @@ SECONDARY_CELLS = (("r1_k0_80", {"kind": "mixed", "r": 1.0, "k0": 0.80}),
 TEST_CELL_INDEX = {name: c for c, (name, _) in enumerate(MAIN_CELLS + SECONDARY_CELLS)}
 AUDIT_CELLS = (("audit_r2", {"mode": "nowave", "r": 2.0}), ("audit_r5", {"mode": "nowave", "r": 5.0}),
                ("audit_r20", {"mode": "nowave", "r": 20.0}), ("audit_ar1_drift", {"mode": "ar1_drift", "r": 5.0}),
-               ("audit_shared_frailty", {"mode": "shared_frailty", "r": 5.0}))
+               ("audit_shared_frailty", {"mode": "shared_frailty", "r": 5.0}),
+               ("audit_ar1_drift_k50_r1", {"mode": "ar1_drift", "r": 1.0, "K": 50}))
 AUDIT_K = 16
 
 SB_ALPHA_GRID = (0.005, 0.01, 0.02, 0.05, 0.10, 0.15, 0.20, 0.30, 0.40)
@@ -415,7 +416,7 @@ def eval_audit_rep(task: dict) -> dict:
     from .ablation_reset_boost import front_end
     es = EVAL_START
     spec = task["spec"]
-    K = AUDIT_K
+    K = int(spec.get("K", AUDIT_K))
     cfg = config_from_dict(task["v2_cfg"])
     rng = np.random.default_rng(task["seed"])
     if spec["mode"] == "nowave":
@@ -436,6 +437,7 @@ def eval_audit_rep(task: dict) -> dict:
     fdr = time_averaged_fdp(rc["alarms"], np.ones(K, dtype=bool), rc["open"])
     e_edbh01 = restarted_ed_bh(fe["e"], beta=BETA_DEFAULT, start_idx=es, skip=fe["closed"])["alarms"]
     row = {"key": task["key"], "stage": "audit", "cell": task["cell"], "rep": task["rep"], "seed": task["seed"],
+           "K": K, "r_true": spec["r"], "mode": spec["mode"],
            "n_open": n, "y_mults": cm["y_mults"],
            "pmf_tail_mass_max": float(np.nanmax(cm["pmf_tail_mass"][:, rc["open"]]))}
     # "" = pre-registered Delta (E[e|G], support truncated at 1.5 x); "_ytrunc3" = same at 3 x (truncation check);
@@ -534,13 +536,19 @@ def _pool(fn, tasks: list, jp, workers: int, label: str) -> list:
     if todo:
         w = max(1, min(workers, os.cpu_count() or 1, len(todo)))
         with open(jp, "a", encoding="utf-8") as fh:
-            ctx = mp.get_context("fork")
-            with ctx.Pool(w, initializer=_init_worker) as pool:
-                for k, row in enumerate(pool.imap_unordered(fn, todo)):
-                    fh.write(json.dumps(clean(row)) + "\n")
-                    fh.flush()
-                    if (k + 1) % max(1, len(todo) // 20) == 0 or k + 1 == len(todo):
-                        print(f"[innovation] {label} {k + 1}/{len(todo)} done ({time.strftime('%H:%M:%S')})", flush=True)
+            def emit(k, row):
+                fh.write(json.dumps(clean(row)) + chr(10))
+                fh.flush()
+                if (k + 1) % max(1, len(todo) // 20) == 0 or k + 1 == len(todo):
+                    print(f"[innovation] {label} {k + 1}/{len(todo)} done ({time.strftime('%H:%M:%S')})", flush=True)
+            if w == 1:
+                for k, t in enumerate(todo):
+                    emit(k, fn(t))
+            else:
+                ctx = mp.get_context("spawn" if os.name == "nt" else "fork")
+                with ctx.Pool(w, initializer=_init_worker) as pool:
+                    for k, row in enumerate(pool.imap_unordered(fn, todo)):
+                        emit(k, row)
     keys = {t["key"] for t in tasks}
     return [r for r in read_jsonl(jp) if r.get("key") in keys]
 
@@ -556,13 +564,15 @@ def main(argv=None) -> int:
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--tag", default="v1")
     ap.add_argument("--drift-reps", type=int, default=30, help="test stage: exploratory exact drift audit on reps < n")
+    ap.add_argument("--cell", default="", help="audit stage: run only this cell name")
     ap.add_argument("--allow-dirty", action="store_true")
     args = ap.parse_args(argv)
     require_clean_tree(args.allow_dirty)
     t0 = time.perf_counter()
     v2 = load_primary_config().to_dict()
     cmd = (f"python experiment/code/run_innovation_rc.py --stage {args.stage} --workers {args.workers} --tag {args.tag}"
-           + (f" --reps {args.reps}" if args.reps is not None else ""))
+           + (f" --reps {args.reps}" if args.reps is not None else "")
+           + (f" --cell {args.cell}" if args.cell else ""))
     meta = lambda extra=None: provenance(cmd, extra={"seed_formula": SEED_FORMULA, "prereg_sha256":  # noqa: E731
                                                      "d79383917cbf45c8df38749ef3f1da3d922a61b79b9e20353e23141e0a632596",
                                                      **(extra or {})})
@@ -590,7 +600,8 @@ def main(argv=None) -> int:
     elif args.stage == "audit":
         reps = args.reps or 30
         tasks = [{"key": f"AUDIT|{cell}|{rep}", "cell": cell, "rep": rep, "spec": spec, "v2_cfg": v2,
-                  "seed": AUDIT_BASE + 1000 * c + rep} for c, (cell, spec) in enumerate(AUDIT_CELLS) for rep in range(reps)]
+                  "seed": AUDIT_BASE + 1000 * c + rep} for c, (cell, spec) in enumerate(AUDIT_CELLS) for rep in range(reps)
+                 if not args.cell or cell == args.cell]
         rows = _pool(eval_audit_rep, tasks, _raw(args.tag, "audit"), args.workers, "audit")
         payload = {"meta": meta(), "n_rows": len(rows), "raw_jsonl": _raw(args.tag, "audit").name, "rows": rows}
     else:
