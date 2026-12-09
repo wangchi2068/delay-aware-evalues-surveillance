@@ -36,7 +36,7 @@ review round is `paper/response_to_review_r3.md`; earlier response letters are a
 3. **Pre-registered evaluation of RC-e-d-BH (`innovation_rc_v1_summary.json`, 200 test replicates per cell, seed
    blocks disjoint from all earlier runs).** Time-averaged `FDR_s` `3.29 / 2.01 / 1.11%` (one-sided 95% upper bounds
    `3.51 / 2.14 / 1.21%`, bound 4%); det14 gain over SB-DEVA-R (`alpha = 0.05`) `+0.184 / +0.135 / +0.050`, over
-   e-d-BH (`beta = 0.01`) `+0.102 / +0.091 / +0.057` (Holm p = 0.0006). Continuously cross-fitted to 4% on a separate
+   e-d-BH (`beta = 0.01`) `+0.102 / +0.091 / +0.057` (Holm p < 0.001). Continuously cross-fitted to 4% on a separate
    tuning block, restarted e-d-BH beats SB-DEVA-R by `+0.175 / +0.138 / +0.048`. The nominal bound is exceeded at
    `r = 1` (`8.58%` against 4%) and under AR(1) drift (`7.60% / 18.94%` at `K = 16 / 50` against 5%); at `r = 20` a
    tuned SB-DEVA-R exceeds untuned RC-e-d-BH by 0.027.

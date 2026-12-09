@@ -12,11 +12,12 @@ mixed-panel target by a factor of 3.8 to 6.3 under Sunday/Monday closures (15.2-
 $r\in\{2,5,20\}$. The e-value layer therefore supplies multiplicity calibration under delay-induced and cross-stream
 dependence that the calendar correction alone does not provide.
 
-The comparison of back-ends turns on resetting. At matched realised error, RC-e-d-BH at $\beta=0.05$ detects more
-onsets than SB-DEVA-R at $r=2$ and $r=5$ under in-sample, split-half and held-out cross-fitted calibration. At $r=20$
-this advantage reverses: untuned RC-e-d-BH loses $-0.027$ [$-0.035$, $-0.019$] against SB-DEVA-R cross-fitted to 4\%
-with labelled tuning data. Separately, the in-sample oracle difference for e-d-BH at $\beta=0.01$ narrows to $+0.026$
-at $r=20$, and the cross-fitted H-E difference for e-d-BH ($\beta^*$) is $+0.048$. On
+The comparison of back-ends turns on resetting. At matched realised error, restarted e-d-BH detects more onsets
+than SB-DEVA-R at $r=2$ and $r=5$ under in-sample, split-half and held-out cross-fitted calibration. At $r=20$ the
+in-sample oracle advantage of e-d-BH at $\beta=0.01$ narrows to $+0.026$, and the cross-fitted H-E advantage of e-d-BH
+($\beta^*$) is $+0.048$; untuned RC-e-d-BH at $\beta=0.05$ loses $-0.027$ [$-0.035$, $-0.019$] against SB-DEVA-R
+cross-fitted to 4\% with labelled tuning data. The reversal therefore applies to RC at $\beta=0.05$, not to e-d-BH at
+$\beta=0.01$. On
 RKI, SB-DEVA-R raises 3.7--5.4 times as many false alarms per year at comparable detection. The factorial ablation identifies
 resetting as the largest single component of this gap. Adding reset to Arm C, with discounting and boosting unchanged, lowers the
 RKI burden from 25.6 to 8.3 false alarms per year at unchanged detection. Boosting is close to neutral at matched

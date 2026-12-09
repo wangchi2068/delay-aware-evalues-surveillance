@@ -341,3 +341,29 @@ Section 6.3 gives the same comparison for RC-e-d-BH (Table 18).
 - The bound fails at r = 1.
 - The real-data comparisons rest on few wave clusters, on an RKI period seen during development, and are therefore
   descriptive.
+
+
+## Changes after the third-round response (r4)
+
+An independent read of the revised manuscript led to the following further changes. They do not alter any result
+file except the K=50 probe, whose computation is unchanged.
+
+- **Abstract.** Trimmed to 250 words; it now gives the matched-error comparison (`+0.131 / +0.038 / -0.027` at
+  `r = 2 / 5 / 20`), identifies the classical thresholds as transported, and states that the bound is conditional.
+- **Remark 4.3.** Now distinguishes the fixed-`n` theorem from the realized-calendar average. The ledger inequality
+  is an expectation, not a pathwise inequality; the conditional drift `(1+S)(c-1)` is non-positive pathwise under
+  pointwise (H1), and the fixed-`n` bound applies to the realized open-step set because the calendar is fixed by the
+  arrival history and is never alarm-driven.
+- **Tail growth.** The statement that the untruncated e-value ratio grows polynomially was corrected: numerator and
+  denominator share the working shape, so the ratio is exponential in the count; the polynomial factor belongs to the
+  true negative-binomial tail. The shape column is a mismatch diagnostic, not a divergence test.
+- **Matched-error labels.** Section 5.5 now names the cross-fitted pair `e-d-BH (beta*)` rather than `RC-e-d-BH`, and
+  Section 7.1 separates the in-sample e-d-BH difference (`+0.026`), the cross-fitted H-E difference (`+0.048`), and
+  the RC reversal (`-0.027`).
+- **K=50 probe.** Re-run from the clean revision commit with the standard provenance block (full commit, dirty flag,
+  script manifest, command, seed formula); the summary numbers are unchanged.
+- **Notation.** `N = 8` is defined at first use; `ARL_0` is identified as a design constant; the e-value denominator
+  is `Q_i(y)` and panel arrivals are `V(s')`, removing the collisions with `D_i(s)` and `A_i(s-1)`.
+- **Packaging.** The data-availability URL no longer breaks inside the username; the response letter's counts are
+  updated to 33 pages and 9 figures; `experiment/data/*.csv` is pinned to LF so the archived-input checks pass on
+  Windows as well as Linux.
