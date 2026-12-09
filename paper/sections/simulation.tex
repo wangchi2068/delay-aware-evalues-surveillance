@@ -52,6 +52,15 @@ Calendar OFF the classical rules reach open-day FWER of 59.3--78.4\% (B8 25.5\%)
 e-value back-ends. Classical B4, B4-Agg, B5 and B8 thresholds are transported from the S2 null-grid calibration and B7
 uses its nominal level 0.05 (Setting column).
 
+To separate threshold transport from the e-value layer, we recalibrated B4, B4-Agg and B5 on mixed null panels at
+the same $r$ and calendar, targeting a 5\% per-day null-familywise error rate, and applied the thresholds to the
+shared test panels (20 replicates; Supplement). B4 and B5 reach 4.4--5.7\% $\mathrm{FDR}_s$ at $r=2$ with detection
+0.20--0.23; at $r=5$, 3.8--4.0\% with 0.20--0.29; at $r=20$, 2.5--3.2\% with 0.37--0.41. B4-Agg remains above target
+at $r=2$ and $5$ (15.3\% and 9.0\%) even at the grid floor, so its p-values are not valid on mixed panels. At the
+same 4\% target the e-value arms detect 0.23--0.41, 0.50--0.61 and 0.77--0.82, so the ranking survives a
+dispersion-robust calibration; the classical failure in Table~\ref{tab:factorial_closure} is therefore not only an
+artefact of transported thresholds.
+
 \input{tables/table_factorial_closure}
 
 \subsection{Matched-FDR frontiers and per-cell recalibration}\label{sec:sim-frontier}

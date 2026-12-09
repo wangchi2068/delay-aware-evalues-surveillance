@@ -373,6 +373,10 @@ file except the K=50 probe, whose computation is unchanged.
 - **Protocol reconstruction.** `paper/supplement/innovation_prereg_reconstruction.md` records the hypotheses, seed
   blocks and decision rule reconstructed from `run_innovation_rc.py`; it is explicitly not the original protocol,
   whose SHA-256 remains in `innovation_rc_v1_summary.json`. The original can be made available on request.
+- **Dispersion-robust classical baseline.** A post-hoc recalibration of B4/B4-Agg/B5 on mixed null panels at the same
+  `r` and calendar (5% per-day FWER) leaves B4/B5 at 3.8-5.7% FDR with detection 0.20-0.29, while the e-value arms at
+  4% detect 0.23-0.82; B4-Agg remains at 15.3%/9.0% FDR at `r=2/5` even at the grid floor. The classical comparison is
+  therefore not solely a threshold-transport artefact. Details are in `paper/supplement/robust_classical.md`.
 - **Notation.** `N = 8` is defined at first use; `ARL_0` is identified as a design constant; the e-value denominator
   is `Q_i(y)` and panel arrivals are `V(s')`, removing the collisions with `D_i(s)` and `A_i(s-1)`.
 - **Packaging.** The data-availability URL no longer breaks inside the username; the response letter's counts are

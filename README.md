@@ -64,6 +64,10 @@ review round is `paper/response_to_review_r3.md`; earlier response letters are a
    2.9 / 5.8 / 14.8%.
 8. **Public reporting-triangle audit (`dataset_landscape_v2.json`).** 0 of 19 RESPINOW-Data triangles and 5 external
    platforms satisfy `K >= 20`, `lag-0 <= 35%` and `N_c >= 20` together.
+9. **Dispersion-robust classical baseline (`robust_classical_v1.json`).** Recalibrating B4/B4-Agg/B5 on mixed null
+   panels at the same `r` and calendar (5% per-day FWER, 20 test replicates) leaves B4/B5 at 3.8-5.7% FDR with
+   detection 0.20-0.29, far below the e-value arms at 4% (0.23-0.82); B4-Agg remains at 15.3%/9.0% FDR at
+   `r=2/5` even at the `1e-7` grid floor. The classical failure is therefore not only threshold transport.
 
 ## Reproducing the results
 
