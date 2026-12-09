@@ -5,10 +5,13 @@ classical thresholds are tuned on the real development split and then applied to
 panels. At `r <= 5` the simulated null is more overdispersed than the calibration panel, so the transported
 thresholds are invalid under the null.
 
+To compare on the **same panels as the matched-FDR frontier** (Table 4), this supplement uses non-closure
+mixed panels at `r in {2, 5, 20}`, not the S10 closure panels of Table 3.
+
 ## Calibration
 
 - Panels: `K = 50`, `K_0/K = 0.80` (40 wave-free null streams, 10 four-wave streams), `T = 420`,
-  Sunday/Monday closure with Tuesday backlog, reference-date delay profile.
+  no reporting closures, reference-date delay profile.
 - For each `r in {2, 5, 20}`, 12 **mixed null** calibration panels (same signal proportion as the test
   panels) are generated on a disjoint seed block. For each classical method and each threshold in the grid,
   the per-day null-familywise error rate is computed on the 40 null streams over open days.
@@ -25,24 +28,24 @@ per-day false discovery rate; `setting` is the threshold.
 
 | r | method | robust setting | robust det | robust FDR | fixed setting | fixed det | fixed FDR |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 2 | B4 | 1e-6 | 0.203 | 4.40% | 1e-3 | 0.486 | 19.13% |
-| 2 | B4-Agg | 1e-7 | 0.418 | 15.27% | 1e-3 | 0.688 | 42.07% |
-| 2 | B5 | 1e-3 | 0.227 | 5.69% | 5e-3 | 0.442 | 18.87% |
-| 5 | B4 | 1e-4 | 0.291 | 4.02% | 1e-3 | 0.371 | 8.61% |
-| 5 | B4-Agg | 1e-7 | 0.501 | 8.95% | 1e-3 | 0.791 | 30.90% |
-| 5 | B5 | 1e-3 | 0.200 | 3.77% | 5e-3 | 0.408 | 13.26% |
-| 20 | B4 | 3e-3 | 0.411 | 2.52% | 1e-3 | 0.335 | 1.43% |
-| 20 | B4-Agg | 1e-7 | 0.602 | 2.90% | 1e-3 | 0.834 | 17.66% |
-| 20 | B5 | 1e-3 | 0.374 | 3.16% | 5e-3 | 0.542 | 12.34% |
+| 2 | B4 | 1e-6 | 0.252 | 4.13% | 1e-3 | 0.569 | 18.44% |
+| 2 | B4-Agg | 1e-7 | 0.458 | 15.86% | 1e-3 | 0.736 | 42.27% |
+| 2 | B5 | 5e-4 | 0.211 | 3.42% | 5e-3 | 0.505 | 18.52% |
+| 5 | B4 | 1e-4 | 0.327 | 3.66% | 1e-3 | 0.434 | 8.03% |
+| 5 | B4-Agg | 1e-7 | 0.518 | 9.48% | 1e-3 | 0.823 | 31.09% |
+| 5 | B5 | 1e-3 | 0.237 | 3.60% | 5e-3 | 0.489 | 12.73% |
+| 20 | B4 | 3e-3 | 0.487 | 2.62% | 1e-3 | 0.393 | 1.45% |
+| 20 | B4-Agg | 1e-7 | 0.616 | 2.85% | 1e-3 | 0.852 | 17.91% |
+| 20 | B5 | 1e-3 | 0.467 | 3.48% | 5e-3 | 0.643 | 12.65% |
 
 ## Reading
 
-- **B4 and B5 can be calibrated** to roughly 4% FDR at `r = 2/5`, but their detection falls well below
-  the transported-threshold values (e.g. B4 at `r = 2`: 0.203 vs 0.486; B5: 0.227 vs 0.442). At `r = 20`
+- **B4 and B5 can be calibrated** to roughly 3.4--4.1% FDR at `r = 2/5`, but their detection falls well below
+  the transported-threshold values (e.g. B4 at `r = 2`: 0.252 vs 0.569; B5: 0.211 vs 0.505). At `r = 20`
   the robust B4 has higher detection than the fixed one because the fixed threshold is over-conservative
-  (1.4% FDR).
+  (1.45% FDR).
 - **B4-Agg cannot be calibrated** on mixed panels at `r = 2/5`: even at the grid floor `1e-7` it realises
-  15.3% and 9.0% FDR. Its p-values share the component estimates that are contaminated by the 20% signal
+  15.9% and 9.5% FDR. Its p-values share the component estimates that are contaminated by the 20% signal
   streams, so the null recalibration does not transfer. This is a property of the baseline, not of the
   e-value layer.
 - At the same 4% target the e-value arms detect 0.23--0.41 at `r = 2`, 0.50--0.61 at `r = 5`, and
