@@ -6,7 +6,7 @@ renewal ledger are diagnostics for choosing and trusting the decision layer.
 
 \subsection{Separating the delay front-end from the e-value back-end}\label{sec:disc-sep}
 
-Factoring surveillance detectors into a causal reporting-calendar front-end and pluggable decision back-ends resolves
+Factoring surveillance detectors into a calendar-adjusted reporting-calendar front-end and pluggable decision back-ends resolves
 two ambiguities of earlier evaluations. The $2\times N$ factorial shows that reporting closures corrupt both e-value
 and classical procedures. Weekday-stratified delay estimation with closed-day suppression therefore belongs in the
 shared front-end; on RKI it removes B7's Tuesday baseline artefact (detection 0.66 to 0.24) and lowers classical FAR
@@ -40,7 +40,7 @@ The renewal ledger also changes the status of the reset back-ends. Restarted e-d
 level had to be tuned on labelled simulations; Proposition~\ref{prop:renewal} bounds its time-averaged FDR under a
 panel-averaged drift condition that is weaker than the pointwise conditions (H1)--(H2) behind
 Proposition~\ref{prop:finite}, and Proposition~\ref{prop:capped} turns that condition into a finite quantity that can
-be audited. Setting $\beta=\alpha$ then fixes the level a priori. In the pre-registered evaluation this label-free
+be audited. Setting $\beta=\alpha$ then fixes the level a priori. In the prospectively planned evaluation this label-free
 level stayed below the nominal bound in every cell where the audit supported the drift condition and raised detection substantially
 over both the locked SB-DEVA-R and the conservative default $\beta=0.01$. The price of certification without labels
 is conservativeness. RC-e-d-BH stays below e-d-BH cross-fitted to 4\% with labelled tuning data at every dispersion, and at $r=20$ a
@@ -104,10 +104,13 @@ development of the cap, weekday window and closed-day rule, and both validation 
 Real-data comparisons among tuned detectors are therefore descriptive, and public triangles lack an untouched
 multi-cluster, heavy-delay benchmark (Table~\ref{tab:dataset_landscape}). The main comparison omits online-FDR
 procedures; e-LOND is reported separately in Section~\ref{sec:app-frontier}, where it operates at a much lower alarm
-rate and detection than the three back-ends. The pre-registered protocol document is not distributed with this
-release; the result provenance records its SHA-256, and the hypotheses, seed blocks and decision rule it fixed are
-those implemented in \texttt{run\_innovation\_rc.py}. Finally, the pre-registered evaluation departed from its
+rate and detection than the three back-ends. Proposition~\ref{prop:calendar-drift} concerns the bias of the calendar-adjusted increment. It does not assert that
+the e-value band is calibrated under baseline drift; the AR(1) audit is about that calibration, and its failure is
+compatible with the proposition. The original protocol document is not distributed with this release; the result
+provenance records its SHA-256, and the reconstruction in the supplement records the hypotheses, seed blocks and
+decision rule. We therefore describe the evaluation as prospectively planned on a disjoint seed block, not as a
+verifiable pre-registration. Finally, the prospectively planned evaluation departed from its
 protocol in two disclosed respects. The drift audit reports the capped excess of Proposition~\ref{prop:capped}
-alongside the pre-specified uncapped excess, which is not finite for this front-end. The reset ablation was not
+alongside the uncapped excess specified before the audit block, which is not finite for this front-end. The reset ablation was not
 repeated on the test block. The closed-day rule also tracks periodic weekday patterns rather than unannounced single-day outages,
 whose backlog elevates the next open day.

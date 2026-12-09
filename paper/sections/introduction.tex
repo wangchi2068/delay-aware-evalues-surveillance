@@ -21,10 +21,12 @@ conditions that fail on a non-trivial share of realised null stream-days. Online
 of the same $K$ jurisdictions. Restarted e-d-BH, which resets a stream after each rejection, has so far been treated as
 a heuristic whose level must be tuned on labelled simulations.
 
-We address these questions by factoring the problem into a single causal reporting-calendar front-end and pluggable
-decision back-ends, and by using the reset mechanism as a diagnostic for the decision layer. The contributions are as follows.
+We address these questions by factoring the problem into a single calendar-adjusted reporting-calendar front-end and
+pluggable decision back-ends, and by using the reset mechanism as a diagnostic for the decision layer.\footnote{We use
+\emph{calendar-adjusted} rather than \emph{causal}: the front-end is predictable given $\mathcal{F}_{s-1}$, not an
+intervention estimand.} The contributions are as follows.
 \begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
-\item \emph{Calendar front-end and identification}. Proposition~\ref{prop:calendar-ident} bounds the bias of the
+\item \emph{Calendar front-end and adjustment}. Proposition~\ref{prop:calendar-ident} bounds the bias of the
 calendar-adjusted increment by the weekday-stratified completeness-estimation error, which vanishes as the calibration
 window grows. Proposition~\ref{prop:calendar-drift} allows the reference-date mean to drift arbitrarily; only
 reporting-calendar drift enters the bias bound. Lemma~\ref{lem:refdate} derives the exact conditional arrival law under reference-date Poisson--Gamma
@@ -33,9 +35,9 @@ with reporting-weekday stratified completeness and an $\mathcal{F}_{s-1}$-measur
 attached to five classical comparators and three e-value back-ends alike, so that a $2\times N$ factorial ($N=8$
 procedures) separates calendar effects from decision effects.
 \item \emph{A unified $2\times N$ evaluation}. On $K=50$ panels with Sunday/Monday closures, Calendar ON lowers
-classical per-day FDR 1.5--2.6-fold and keeps the e-value back-ends below 1\% at their default levels; four of five
-classical rules remain at 21.2--35.4\% on open days, while the pre-registered e-value test at $r=2/5/20$ holds FDR at
-3.29/2.01/1.11\%. RKI COVID-19 and SurvStat influenza panels provide descriptive validation. The front-end, not the
+classical per-day FDR 1.5--2.6-fold and keeps the e-value back-ends below 1\% in the simulated DGP at their default levels; four of five
+classical rules remain at 21.2--35.4\% on open days, B8 is at 6.23\%, and all five exceed the 4.00\% target, while the
+prospectively planned e-value test at $r=2/5/20$ holds FDR at 3.29/2.01/1.11\%. RKI COVID-19 and SurvStat influenza panels provide descriptive validation. The front-end, not the
 back-end, is the component that transfers across procedures and panels.
 \item \emph{A renewal ledger as a diagnostic}. A pathwise ledger identity (Lemma~\ref{lem:ledger}) yields a
 time-averaged per-day FDR bound for restarted e-d-BH under arbitrary cross-stream dependence
@@ -45,8 +47,8 @@ time-averaged per-day FDR bound for restarted e-d-BH under arbitrary cross-strea
 (Lemma~\ref{lem:carryover}). The ledger tells us when the reset back-end is reliable; RC-e-d-BH is the label-free
 configuration, with the certificate conditional on the drift support. At $r=1$ the condition fails, which we report
 as a scope boundary of the back-end rather than of the front-end.
-\item \emph{A pre-registered and decomposed comparison}. Back-ends are compared on shared simulated panels along
-matched-FDR frontiers, in a factorial ablation of resetting, boosting and discounting, and in a pre-registered
+\item \emph{A prospectively planned and decomposed comparison}. Back-ends are compared on shared simulated panels along
+matched-FDR frontiers, in a factorial ablation of resetting, boosting and discounting, and in a prospectively planned
 evaluation with disjoint tuning, test and audit seed blocks and continuously cross-fitted comparators. The drift
 condition is audited with exact conditional expectations, and the RKI and influenza panels provide descriptive
 validation.

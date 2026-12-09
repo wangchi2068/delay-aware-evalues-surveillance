@@ -57,5 +57,5 @@ per-day false discovery rate; `setting` is the threshold.
 - Code: `experiment/code/run_robust_classical.py`
 - Result: `experiment/results/robust_classical_v1.json`
 - Command: `python experiment/code/run_robust_classical.py --reps 20 --cal-reps 12 --tag v1`
-- This is a **post-hoc** analysis, added after the pre-registered test block; it is not part of the
+- This is a **post-hoc** analysis, added after the prospective test block; it is not part of the
   H-A/H-B/H-C decision.

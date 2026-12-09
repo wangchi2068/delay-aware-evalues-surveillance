@@ -1,6 +1,6 @@
-# Calendar-aware sequential surveillance: a causal reporting-delay front-end for e-value and classical detectors
+# Calendar-aware sequential surveillance: a calendar-adjusted reporting-delay front-end for e-value and classical detectors
 
-Code, data, results and manuscript separating a causal reporting-calendar delay front-end from three sequential
+Code, data, results and manuscript separating a calendar-adjusted reporting-calendar delay front-end from three sequential
 e-value back-ends (SR e-detector, calendar-aware restarted e-d-BH, and bounded-memory SB-DEVA-R) and five
 calendar-aware classical comparators. The manuscript is `paper/paper.pdf` (36 pages including appendices and
 references; source `paper/main.tex`; 29 tables, of which 24 are generated files under `paper/tables/` and 5 are
@@ -13,7 +13,7 @@ evaluated behind it.
 ## Architecture & key results
 
 - **Unified calendar front-end.** Reporting-weekday stratified completeness on a common reference-date set
-  (exact completeness conservation), a causal closed-day skip-step (`omega_s < 0.05`), and composite-null step e-values
+  (exact completeness conservation), a calendar-adjusted closed-day skip-step (`omega_s < 0.05`), and composite-null step e-values
   (`Lemma 4.1`, working NB over `[phi_L, phi_U]`) shared identically across classical and e-value comparators.
 - **Three e-value decision arms.**
   - **Arm A (`SR e-detector`):** undiscounted, unboosted open-day recursion with threshold `2 K * ARL_0` and reset after
@@ -35,14 +35,15 @@ evaluated behind it.
 2. **Matched-FDR frontiers (`factorial_frontier_v3.json`).** In-sample oracle at `FDR_s <= 4%`: restarted e-d-BH
    `0.41 / 0.61 / 0.82` det14 vs SB-DEVA-R `0.23 / 0.50 / 0.80` (`r = 2 / 5 / 20`); split-half cross-fit `0.43 / 0.61 /
    0.82` vs `0.26 / 0.51 / 0.80`; paired oracle differences `+0.176 / +0.106 / +0.026` (95% CIs exclude 0).
-3. **Pre-registered evaluation of RC-e-d-BH (`innovation_rc_v1_summary.json`, 200 test replicates per cell, seed
+3. **Prospectively planned evaluation of RC-e-d-BH (`innovation_rc_v1_summary.json`, 200 test replicates per cell, seed
    blocks disjoint from all earlier runs).** Time-averaged `FDR_s` `3.29 / 2.01 / 1.11%` (one-sided 95% upper bounds
    `3.51 / 2.14 / 1.21%`, bound 4%); det14 gain over SB-DEVA-R (`alpha = 0.05`) `+0.184 / +0.135 / +0.050`, over
    e-d-BH (`beta = 0.01`) `+0.102 / +0.091 / +0.057` (Holm p < 0.001). Continuously cross-fitted to 4% on a separate
    tuning block, restarted e-d-BH beats SB-DEVA-R by `+0.175 / +0.138 / +0.048`. The nominal bound is exceeded at
    `r = 1` (`8.58%` against 4%) and under AR(1) drift (`7.60% / 18.94%` at `K = 16 / 50` against 5%); at `r = 20` a
-   tuned SB-DEVA-R exceeds untuned RC-e-d-BH by 0.027.
-4. **Drift-condition audit.** The pre-registered uncapped drift excess is not finite (infinite conditional means on
+   tuned SB-DEVA-R exceeds untuned RC-e-d-BH by 0.027. At `r = 2` the mixed-panel drift audit is inconclusive, so that
+   cell is empirical rather than certified.
+4. **Drift-condition audit.** The uncapped drift excess specified before the audit block is not finite (infinite conditional means on
    60-73% of null stream-days); the capped excess is negative in wave-free and shared-frailty panels and positive
    (`+0.905`) under AR(1) drift, the one audited setting where the drift condition fails. The ledger inequality still
    holds there: realised `FDR_s` `8.37%` against the adjusted upper bound `beta(1 + Delta_tilde/n) = 9.52%`. The
@@ -91,7 +92,7 @@ pip install -r requirements-dev.txt
 python -m pytest -q
 python experiment/code/run_all.py                     # full pipeline (experiments, then tables/figures)
 python experiment/code/run_all.py --only extra,e4,r3,figures   # only the stages re-run in revision r3
-python experiment/code/analyze_innovation_rc.py      # pre-registered RC-e-d-BH analysis -> paper/tables/innovation, paper/figures/innovation
+python experiment/code/analyze_innovation_rc.py      # prospectively planned RC-e-d-BH analysis -> paper/tables/innovation, paper/figures/innovation
 python experiment/code/make_figures_tables.py --check-manifest
 python experiment/code/check_paper_refs.py            # orphan tables, unreferenced labels, unescaped % in sections
 cd paper && bash compile.sh && cp main.pdf paper.pdf  # XeLaTeX + BibTeX -> paper/main.pdf, then the distributed copy
@@ -119,7 +120,7 @@ tracked paper or result files; `git_dirty` and `git_dirty_paths` are scoped to `
 | Reset x boost/discount ablation | `run_ablation_reset_boost.py --part rki` / `--part mixed` | `ablation_reset_boost_v3_rki.json`, `ablation_reset_boost_v3_mixed.json` (r3) |
 | Conditional & drift audits | `run_conditional_audit.py`, `run_baseline_error_h1.py` | `conditional_audit_v2.json`, `baseline_error_h1_v2.json` |
 | Dataset landscape | `run_dataset_landscape.py` | `dataset_landscape_v2.json` |
-| Pre-registered RC-e-d-BH evaluation | `run_innovation_rc.py --stage {real,tune,audit,test,secondary}` | `innovation_rc_v1_{real,tune,audit,test,secondary}.json` |
+| Prospectively planned RC-e-d-BH evaluation | `run_innovation_rc.py --stage {real,tune,audit,test,secondary}` | `innovation_rc_v1_{real,tune,audit,test,secondary}.json` |
 | Innovation analysis (6 tables, 3 figures) | `analyze_innovation_rc.py` | `innovation_rc_v1_summary.json`, `paper/tables/innovation/`, `paper/figures/innovation/` |
 | K=50 AR(1) drift probe | `run_drift_probe.py` | `drift_probe_k50_ar1.json` |
 | Figures & tables (18 generated table files, 5 figures) | `make_figures_tables.py` | `paper/figures/`, `paper/tables/` (SHA-256 manifests) |
@@ -152,10 +153,11 @@ the recalibration tables, the nine-cell table and the ablation are therefore com
 `main`; the pre-squash development commits are not reachable, and the commit SHAs recorded inside the result files are
 therefore not checkoutable here. They identify the development-tree states at which each stage ran, and the code
 identity that can actually be verified is the `script_sha256` manifest written into every `meta` or `provenance`
-block. The pre-registration protocol document itself is not part of this release; `innovation_rc_v1_summary.json` records its
+block. The original protocol document itself is not part of this release; `innovation_rc_v1_summary.json` records its
 SHA-256 (`d7938391...632596`), and the hypotheses, seed blocks and decision rule it fixed are those implemented in
 `run_innovation_rc.py`. A reconstruction of those elements is provided in
-`paper/supplement/innovation_prereg_reconstruction.md`; it is explicitly not the original document. The
+`paper/supplement/innovation_prereg_reconstruction.md`; it is explicitly not the original document. We therefore
+describe the evaluation as prospectively planned on a disjoint seed block, not as a verifiable pre-registration. The
 `analysis_script_sha256` in that summary refers to the script at the time the summary was written; the released script differs in the layout of the drift-audit table, in the preservation of the
 protocol hash when the protocol file is absent, and in the task label, and re-running it reproduces the other five
 innovation tables byte for byte.

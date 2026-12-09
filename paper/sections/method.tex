@@ -71,6 +71,13 @@ evaluated on log scale clipped to $[-50,500]$ (which perturbs null expectations 
 The ratio band $[\phi_L,\phi_U]$ is calibrated on open non-elevated development days using quartiles $(q_{0.25},q_{0.75})$
 of the pooled one-step log ratio $u_s=\log\{(\sum_{i\in\mathcal{N}(s)}\Delta X_i(s)+0.5)/(\sum_{i\in\mathcal{N}(s)}\mu_{\Delta X,i}(s)+0.5)\}$
 clipped to $[0.65,0.98]\times[1.02,1.45]$, giving $[0.650,1.037]$ on RKI and $[0.65,1.02]$ on influenza.
+\emph{Band scope.} This is an interquartile band, not a coverage guarantee. It is calibrated on open non-elevated
+development cells, which uses retrospective event labels; the e-value decision layer itself is label-free. A wider
+$q=0.95$ candidate was more conservative and lost power in Gate~0, so the released $q=(0.25,0.75)$ band is the
+validity--power compromise; on RKI it lands on its lower clip $0.65$.
+\emph{Lag window.} The increment uses $d_{\max}=7$ days (eight reference dates). On RKI, 18.6\% of final counts
+arrive after lag 7; they are outside $\Delta X_i(s)$ and enter only through the completeness adjustment. This is a
+measured limitation of the front-end's lag choice, not a claim that late reports are negligible.
 \end{enumerate}
 
 In the $2\times N$ factorial experiments ($N=8$ procedures), the same weekday-stratified completeness $\hat\pi^{(v)}_{i,s,d}$ and
@@ -78,9 +85,9 @@ closed-day suppression, plus reporting-weekday baseline matching for B7, are att
 (\emph{Calendar ON}). The contrast with standard lag-only estimation (\emph{Calendar OFF}) isolates calendar effects
 from the decision layer.
 
-The calendar front-end's adjustment has the following identification property.
+The calendar front-end's adjustment has the following bias property.
 
-\begin{proposition}[Calendar identification]\label{prop:calendar-ident}
+\begin{proposition}[Calendar adjustment]\label{prop:calendar-ident}
 Fix a stream $i$, reference date $u$, lag $d$, and reporting day $s=u+d$. Let
 $\Delta Y_{i,u,d}=Y_{i,u}(s)-Y_{i,u}(s-1)$ be the lag-$d$ increment and $p_{i,u,d}$ its conditional lag
 probability, with $\mathbb{E}[\Delta Y_{i,u,d}\mid \mu_i(u),p_{i,u,d}]=p_{i,u,d}\mu_i(u)$. Suppose (i) the
@@ -221,7 +228,7 @@ C: SB-DEVA-R ($\Lambda, C_{\max}, b_i$)};
 \node[font=\scriptsize, align=center] at (6.3,0.15) {Renewal ledger (A, B)\\Finite-memory FDR (C)\\Burden (FA/yr)};
 \node[font=\scriptsize, align=center] at (6.3,-1.25) {2$\times N$ \& Matched Frontiers};
 \end{tikzpicture}
-\caption{Unified architecture separating the causal reporting-calendar front-end (weekday completeness, closed-day
+\caption{Unified architecture separating the calendar-adjusted reporting-calendar front-end (weekday completeness, closed-day
 skip-step, composite-null step e-value) from pluggable decision back-ends (e-value Arms A--C and calendar-aware
 classical comparators). The reset back-ends A and B are covered by the renewal ledger of Section~\ref{sec:renewal};
 Arm C by the finite-memory bound of Section~\ref{sec:finite-memory}.}
@@ -230,7 +237,7 @@ Arm C by the finite-memory bound of Section~\ref{sec:finite-memory}.}
 
 \subsection{Comparators and evaluation metrics}\label{sec:metrics}
 
-All procedures in Table~\ref{tab:notation} are causal Python implementations sharing the same baseline and dispersion
+All procedures in Table~\ref{tab:notation} are online Python implementations sharing the same baseline and dispersion
 estimates. Classical comparators include quasi-Poisson Farrington exceedance on lag-0 counts (B4) and
 7-period cumulative sums (B4-Agg) \cite{farrington1996statistical,noufaily2013improved} with cross-state
 Benjamini--Hochberg (BH) \cite{benjamini1995controlling}, twofold variance-inflated lag-0 NB exceedance (B5),

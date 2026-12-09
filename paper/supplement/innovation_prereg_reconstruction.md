@@ -1,4 +1,4 @@
-# Pre-registration protocol for the RC-e-d-BH evaluation (reconstruction)
+# Protocol reconstruction for the RC-e-d-BH evaluation
 
 **Status.** The original protocol file, `audit/innovation_prereg.md`, is **not** part of the public
 release. Its SHA-256 is recorded in `experiment/results/innovation_rc_v1_summary.json` as
@@ -6,7 +6,8 @@ release. Its SHA-256 is recorded in `experiment/results/innovation_rc_v1_summary
 hypotheses, seed blocks, calibration rule, and decision rule from the released implementation
 (`experiment/code/deva/experiments/innovation_rc.py`) and the manuscript. It is **not byte-identical**
 to the original and must not be cited as the original protocol; it is provided so that a reader can
-audit what the code fixes. The original can be made available on request.
+audit what the code fixes. The original is not part of the release, so the evaluation is described as
+prospectively planned on a disjoint seed block, not as a verifiable pre-registration.
 
 ## Design fixed before the test block
 
@@ -23,7 +24,7 @@ audit what the code fixes. The original can be made available on request.
 ## Hypotheses and decision rule
 
 - **H-A (primary, FDR):** RC-e-d-BH has time-averaged open-day `FDR_s` at most 4% in each of the
-  three cells, judged by the one-sided 95% cluster-bootstrap upper bound.
+  three cells, judged by the one-sided 95% percentile upper bound over replicates.
 - **H-B (primary, detection):** RC-e-d-BH has higher 14-day detection than SB-DEVA-R at
   `alpha = 0.05` in each cell.
 - **H-C (primary, detection):** RC-e-d-BH has higher 14-day detection than restarted e-d-BH at
@@ -49,11 +50,11 @@ level is fixed at `beta = alpha = 0.05`.
   cells at `K_0/K = 0.50/0.95` with their own block.
 - Audit: `860000 + 1000*c + rep`; audit cells in the order recorded in `AUDIT_CELLS`.
 - Wave-carrying streams: `seed + 500000`.
-- Post-hoc K=50, `r = 1` AR(1) audit (not pre-registered): `865000 + rep`, 30 replicates; this is
-  reported as a post-hoc boundary check, not as part of the pre-registered test.
+- Post-hoc K=50, `r = 1` AR(1) audit (not part of the prospective test block): `865000 + rep`, 30 replicates; this is
+  reported as a post-hoc boundary check, not as part of the prospective test block.
 
 ## Deviations and post-hoc analyses
 
 The K=50, `r = 1` AR(1) audit, the dispersion-robust classical calibration, and the protocol
-reconstruction itself were added after the pre-registered test block. They are labelled as post-hoc
+reconstruction itself were added after the prospective test block. They are labelled as post-hoc
 in the manuscript and are not used to support the primary H-A/H-B/H-C decision.

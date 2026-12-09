@@ -56,7 +56,7 @@ Working shape & $\hat r_{i,1}\in[2,250]$ & selection rule on S2/S8/dev & clip $0
 Ambiguity band quantiles & $(0.25,0.75)$, clip $[0.65,0.98]\times[1.02,1.45]$ & selection rule on dev split & $[0.650,1.037]$ RKI; $[0.65,1.02]$ flu \\
 Discounts $\Lambda$, cap $C_{\max}$ & $\{0,0.70,0.88\}$ daily, $C_{\max}=500$ & finite-memory Prop.~\ref{prop:finite} (validation seen) & Arm C vs undiscounted Arm A / Arm B \\
 Arm A threshold & $c=2K\cdot 20$ (52 weekly) & Prop.~\ref{prop:resetcount} & Matched frontier (Figure~\ref{fig:matched_frontier}) \\
-Arm B level $\beta$ & 0.01 (fixed-level tables); $\beta=\alpha=0.05$ (RC-e-d-BH) & Prop.~\ref{prop:renewal}, fixed before the test block & Frontier; pre-registered test (Table~\ref{tab:innov_main}) \\
+Arm B level $\beta$ & 0.01 (fixed-level tables); $\beta=\alpha=0.05$ (RC-e-d-BH) & Prop.~\ref{prop:renewal}, fixed before the test block & Frontier; prospectively planned test (Table~\ref{tab:innov_main}) \\
 DC-e-d-BH floor & $c_B=K n_{\mathrm{yr}}/B$, $B=5$ per year & Prop.~\ref{prop:resetcount}; $n_{\mathrm{yr}}$ from development open steps & Table~\ref{tab:innov_main} \\
 \bottomrule
 \end{tabular}
@@ -70,7 +70,7 @@ all nine fixed-level mixed-panel cells; its $K_0/K=0.80$ blocks use the same sim
 Table~\ref{tab:null_diag} gives the null-grid calibration diagnostics, including the lower-clip share of $\hat r_1$ that
 explains the failure at $r=1$, and Table~\ref{tab:null_far_arl} converts the $K=16$ null grid into false alarms per
 panel-year and renewal ARL. Table~\ref{tab:innov_calibration} lists the settings of the cross-fitted comparators of the
-pre-registered evaluation.
+prospectively planned evaluation.
 
 \input{tables/table_recal_mixed_fwer}
 \input{tables/table_mixed_panel}
