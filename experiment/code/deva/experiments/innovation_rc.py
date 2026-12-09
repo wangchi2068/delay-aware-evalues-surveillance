@@ -65,7 +65,8 @@ TEST_CELL_INDEX = {name: c for c, (name, _) in enumerate(MAIN_CELLS + SECONDARY_
 AUDIT_CELLS = (("audit_r2", {"mode": "nowave", "r": 2.0}), ("audit_r5", {"mode": "nowave", "r": 5.0}),
                ("audit_r20", {"mode": "nowave", "r": 20.0}), ("audit_ar1_drift", {"mode": "ar1_drift", "r": 5.0}),
                ("audit_shared_frailty", {"mode": "shared_frailty", "r": 5.0}),
-               ("audit_ar1_drift_k50_r1", {"mode": "ar1_drift", "r": 1.0, "K": 50}))
+               ("audit_ar1_drift_k50_r1", {"mode": "ar1_drift", "r": 1.0, "K": 50}),
+               ("audit_ar1_drift_k50_r1_clip05", {"mode": "ar1_drift", "r": 1.0, "K": 50, "r1_clip": (0.5, 250.0)}))
 AUDIT_K = 16
 
 SB_ALPHA_GRID = (0.005, 0.01, 0.02, 0.05, 0.10, 0.15, 0.20, 0.30, 0.40)
@@ -334,6 +335,8 @@ def eval_test_rep(task: dict) -> dict:
         "SB-DEVA-R (alpha=0.05)": sc(sb["alarms"]),
         "SR (ARL=20)": sc(sr_e_detector(e, threshold=2.0 * K * SR_ARL_DEFAULT, start_idx=es, skip=skip)["alarms"]),
     }
+    if task.get("beta_guard") is not None:
+        arms["RC-e-d-BH (guard)"] = sc(rc_ed_bh(e, beta=float(task["beta_guard"]), start_idx=es, skip=skip)["alarms"])
     out = {"key": task["key"], "stage": "test", "cell": task["cell"], "rep": task["rep"], "seed": task["seed"],
            "K": K, "k_null": int(null_mask.sum()), "dc_floor": c_dc, "steps_per_year": spy,
            "ledger": null_ledger_stats(rc, null_mask, K, BETA_RC), "arms": arms}
@@ -356,6 +359,13 @@ def eval_test_rep(task: dict) -> dict:
     if task.get("audit_null_streams") and not spec.get("closed"):
         # exploratory: exact drift excess of the null streams of a mixed panel under RC-e-d-BH
         out["drift"] = _mixed_null_drift(task, Y, sb, rc, null_mask, es)
+    if "drift" in out:
+        # oracle in-sample guard: lower the level by the capped excess and re-run the same recursion
+        a_guard = max(0.0, float(out["drift"]["excess_per_step_capped"]))
+        beta_guard = BETA_RC / (1.0 + a_guard)
+        rc_guard = rc_ed_bh(e, beta=beta_guard, start_idx=es, skip=skip)
+        arms["RC-guard"] = sc(rc_guard["alarms"])
+        out["beta_guard"] = beta_guard
     return out
 
 
@@ -425,7 +435,7 @@ def eval_audit_rep(task: dict) -> dict:
         mu_true, pi_cum = tr["mu_nowave"], tr["pi_true"]
     else:
         Y, mu_true, pi_cum = gen_semisyn_null_truth(rng, K, T_SIM, D_SIM, spec["r"], spec["mode"])
-    comp = estimate_causal_components(Y)
+    comp = estimate_causal_components(Y, r1_clip=tuple(spec.get("r1_clip", (2.0, 250.0))))
     fe = front_end(Y, comp, cfg, CalibSpec(35, es))
     rc = rc_ed_bh(fe["e"], beta=BETA_RC, start_idx=es, skip=fe["closed"])
     steps = [s for s in range(es, T_SIM) if rc["open"][s]]
@@ -449,6 +459,17 @@ def eval_audit_rep(task: dict) -> dict:
                     f"unweighted_mean_c_minus_1{lbl}": float(np.nanmean(cc - 1.0)), f"share_c_gt1{lbl}": float(np.nanmean(cc > 1.0)),
                     f"c_q50{lbl}": float(np.nanquantile(cc, 0.5)), f"c_q95{lbl}": float(np.nanquantile(cc, 0.95)),
                     f"c_max{lbl}": float(np.nanmax(cc)), f"rc_bound_realised{lbl}": float(BETA_RC * (1.0 + A.mean() / n))})
+    # oracle in-sample guard: lower the level by the capped excess and re-run the same recursion
+    a_guard = max(0.0, float(A.mean() / n))
+    beta_guard = BETA_RC / (1.0 + a_guard)
+    rc_guard = rc_ed_bh(fe["e"], beta=beta_guard, start_idx=es, skip=fe["closed"])
+    row.update({"beta_guard": beta_guard, "rc_guard_fdr": time_averaged_fdp(rc_guard["alarms"], np.ones(K, dtype=bool),
+                                                                          rc_guard["open"]),
+                "rc_guard_alarms": int(rc_guard["alarms"].sum())})
+    for b in (0.05, 0.02, 0.01, 0.005, 0.002, 0.001):
+        rcb = rc_ed_bh(fe["e"], beta=b, start_idx=es, skip=fe["closed"])
+        row[f"fdr_beta_{b:g}"] = time_averaged_fdp(rcb["alarms"], np.ones(K, dtype=bool), rcb["open"])
+        row[f"alarms_beta_{b:g}"] = int(rcb["alarms"].sum())
     # share of stream-days on which the working NB shape is larger than the true one (necessary, not sufficient,
     # for divergence of the untruncated e-value)
     rr = fe["r"][:, rc["open"]]
