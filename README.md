@@ -1,4 +1,4 @@
-# Calendar-aware sequential e-detectors with a conditional renewal bound on the time-averaged FDR for right-truncated panel surveillance
+# Calendar-aware sequential surveillance: a causal reporting-delay front-end for e-value and classical detectors
 
 Code, data, results and manuscript separating a causal reporting-calendar delay front-end from three sequential
 e-value back-ends (SR e-detector, calendar-aware restarted e-d-BH, and bounded-memory SB-DEVA-R) and five
@@ -7,6 +7,8 @@ references; source `paper/main.tex`; 28 tables, of which 24 are generated files 
 written in `paper/sections/`; 9 figures, of which 8 are generated files and one is TikZ). The response to the third
 review round is `paper/response_to_review_r3.md`; earlier response letters are archived in
 `experiment/legacy/review_history/`, and the archived first-submission record is in `experiment/legacy/`.
+The calendar front-end is the primary contribution; the three e-value back-ends and the renewal ledger are
+evaluated behind it.
 
 ## Architecture & key results
 

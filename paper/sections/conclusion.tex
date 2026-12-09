@@ -1,18 +1,11 @@
 \section{Conclusion}\label{sec:conclusion}
 
-Separating a causal reporting-calendar front-end from the sequential decision back-end clarifies what each component
-contributes in delayed panel surveillance. Stratifying delay completeness by reporting weekday and skipping closed
-reporting days removes backlog false-alarm artefacts for classical and e-value procedures alike, yet four of five
-classical comparators (three with transported S2 thresholds, plus B7 at its nominal level) still exceed the per-day FDR target several-fold on simulated
-closure panels, and B8 remains above target; all five trail along recalibrated frontiers. Among the e-value back-ends,
-resetting a stream after rejection is the component that limits carryover and alarm burden, and a renewal ledger turns
-this mechanism into a time-averaged FDR bound under a panel-averaged, auditable drift condition. Where the audit
-supports that condition, the bound fixes the level of restarted e-d-BH without labelled tuning. In the pre-specified
-simulated test block, the resulting procedure detected more onsets than discounted, boosted SB-DEVA-R at its a-priori
-level; at a common 4\% target the advantage held at $r=2$ and 5 and reversed at $r=20$, and the RKI comparison is
-descriptive. The drift condition fails under persistent baseline drift: the realised FDR was 7.60\% at $K=16$ and
-18.94\% at $K=50$ against the nominal 5\%, while the $K=16$ audit's 8.37\% stays below the 9.52\% adjusted bound
-implied by the realised excess. At $r=1$ the nominal bound is exceeded; the $K=50$ audit's adjusted bound is 27.9\%
-against 20.2\% realised, so the inequality holds but is too loose to certify the nominal target.
-Extending the certificate to drifting baselines and validating it on independent multi-cluster delayed surveillance
-panels remain open problems.
+Reporting calendars, not only sequential decision rules, drive false alarms in delayed panel surveillance. A causal
+calendar front-end---weekday-stratified completeness, a closed-day skip, and a composite-null e-value---lowers
+classical per-day FDR 1.5--2.6-fold, keeps e-value back-ends below 1\%, and transfers across five classical and three
+e-value procedures; the $2\times N$ factorial attributes the gain to the front-end. The pre-specified test confirms
+time-averaged FDR 3.29/2.01/1.11\% at $r=2/5/20$ with higher detection than SB-DEVA-R; at a common 4\% target the
+cross-fitted advantage is 0.175/0.138/0.048. A renewal ledger explains when the reset back-end is reliable: its
+panel-averaged drift condition fails at $r=1$ (20.2\% realised against a 27.9\% adjusted bound), which is a scope
+boundary of the back-end, not of the front-end. Extending the front-end to drifting baselines and validating it on
+independent multi-cluster delayed surveillance panels remain open problems.

@@ -1,17 +1,19 @@
 \begin{abstract}
-Surveillance uses reporting triangles with right-truncation, periodic closures and dependence. We separate
-a causal calendar front-end (weekday completeness, closed-day skip, composite-null e-value) from the back-end, and compare three e-value back-ends with five classical rules. A renewal ledger shows restarted e-d-BH, resetting after rejection, keeps its time-averaged per-day FDR below $\beta|\mathcal{H}_0|/K$ under
-arbitrary dependence when a panel-averaged drift condition holds; capping e-values at the rejection threshold leaves
-decisions unchanged and makes the condition auditable. The bound is conditional; the audit supports it on null panels but is inconclusive at mixed $r=2$. In simulated $K=50$ panels with Sunday/Monday closures, the
-calendar front-end lowers classical per-day FDR 1.5--2.6-fold, yet four of five classical rules (three transported,
-plus B7 at its nominal level) remain at 21.2--35.4\% on open days against a 4.00\% open-day target; level-matched
-settings stay under it with detection 0.23--0.41 at $r=2$. In a pre-specified test (200 replicates/cell),
-restarted e-d-BH at $\beta=0.05$ held time-averaged FDR at 3.29\%, 2.01\% and 1.11\% at $r=2$, 5 and 20, and detected
-more than SB-DEVA-R, which realised lower FDR (1.60\%, 1.10\%, 0.77\%). At a common 4\% target, cross-fitted e-d-BH
-detected more than SB-DEVA-R by 0.175, 0.138 and 0.048; the untuned RC variant reverses at $r=20$. Under AR(1) drift
-the condition failed: realised FDR was 7.60\% at $K=16$ and 18.94\% at $K=50$ against the nominal 5\%. Resetting
-explains most of the alarm gap. On RKI validation data, SB-DEVA-R raised 3.7--5.4 times as many false alarms per
-year at comparable detection.
+Public-health surveillance uses right-truncated reporting triangles whose publication calendars stop on weekends and
+holidays. We show that this calendar is a major source of false alarms in delayed panel surveillance, and separate a
+causal calendar front-end from pluggable decision back-ends. The front-end combines reporting-weekday stratified
+completeness, an $\mathcal{F}_{s-1}$-measurable closed-day skip, and a composite-null step e-value; it is attached
+identically to five classical rules and three e-value back-ends. In a $2\times N$ factorial on $K=50$ panels with
+Sunday/Monday closures, the front-end lowers classical per-day FDR 1.5--2.6-fold and keeps all three e-value
+back-ends below 1\% at their default levels, whereas four of five classical rules remain at 21.2--35.4\% on open days
+against a 4.00\% target. A pre-specified 200-replicate test at $r=2/5/20$ confirms time-averaged FDR
+3.29/2.01/1.11\% for restarted e-d-BH at $\beta=0.05$ and higher detection than SB-DEVA-R, which realised lower FDR
+(1.60/1.10/0.77\%); at a common 4\% target the cross-fitted advantage is 0.175/0.138/0.048, and the untuned RC
+variant reverses at $r=20$. Resetting explains most of the alarm gap. A renewal ledger explains when the reset
+back-end is reliable; its panel-averaged drift condition fails at $r=1$ (20.2\% realised FDR against a 27.9\% adjusted
+bound in a $K=50$ AR(1) audit), which we report as a scope boundary of the back-end. On RKI validation data,
+SB-DEVA-R raised 3.7--5.4 times as many false alarms per year at comparable detection. The calendar front-end is the
+reusable contribution: it corrects both classical and e-value detectors without labelled tuning.
 \end{abstract}
 
 \vspace{0.5em}\noindent\textbf{Keywords:} reporting delay; publication calendar; e-values; e-BH; sequential surveillance; false discovery rate

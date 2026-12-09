@@ -78,6 +78,42 @@ closed-day suppression, plus reporting-weekday baseline matching for B7, are att
 (\emph{Calendar ON}). The contrast with standard lag-only estimation (\emph{Calendar OFF}) isolates calendar effects
 from the decision layer.
 
+The calendar front-end's adjustment has the following identification property.
+
+\begin{proposition}[Calendar identification]\label{prop:calendar-ident}
+Fix a stream $i$, reference date $u$, lag $d$, and reporting day $s=u+d$. Let
+$\Delta Y_{i,u,d}=Y_{i,u}(s)-Y_{i,u}(s-1)$ be the lag-$d$ increment and $p_{i,u,d}$ its conditional lag
+probability, with $\mathbb{E}[\Delta Y_{i,u,d}\mid \mu_i(u),p_{i,u,d}]=p_{i,u,d}\mu_i(u)$. Suppose (i) the
+increment is conditionally independent of the reporting-weekday stratum given $(\mu_i(u),p_{i,u,d})$; (ii) the
+front-end estimator $\hat p_{i,u,d}$ is $\mathcal{F}_{s-1}$-measurable; and (iii) $p_{i,u,d}>0$. Then the
+calendar-adjusted increment
+\[
+\tilde Y_{i,u,d}=\Delta Y_{i,u,d}/\hat p_{i,u,d}
+\]
+has conditional bias bounded by
+\[
+\left|\mathbb{E}[\tilde Y_{i,u,d}\mid\mathcal{F}_{s-1}]-\mu_i(u)\right|
+\le \mu_i(u)\,\mathbb{E}\!\left[\left|\frac{p_{i,u,d}}{\hat p_{i,u,d}}-1\right|\mid\mathcal{F}_{s-1}\right].
+\]
+In particular, the bias vanishes if $\hat p_{i,u,d}\to p_{i,u,d}$ in $L^1$ as the calibration window grows. If
+$p_{i,u,d}=0$ the day is closed; the skip-step leaves the state unchanged and forms no ratio.
+\end{proposition}
+\begin{proof}
+By (i) and the lag-probability model,
+$\mathbb{E}[\tilde Y_{i,u,d}\mid\mathcal{F}_{s-1}]
+=\mathbb{E}[(\Delta Y_{i,u,d}/p_{i,u,d})(p_{i,u,d}/\hat p_{i,u,d})\mid\mathcal{F}_{s-1}]
+=\mu_i(u)\,\mathbb{E}[p_{i,u,d}/\hat p_{i,u,d}\mid\mathcal{F}_{s-1}]$.
+Subtracting $\mu_i(u)$ and applying the triangle inequality gives the bound. The $L^1$ convergence makes the bound
+tend to zero. Assumption (iii) keeps the ratio finite, and the closed-day clause is the definition of the skip-step.
+\end{proof}
+
+\begin{remark}[Fixed calibration window]
+The released front-end uses a fixed mature window $[s-150,s-35)$ and a shrinkage weight $\tau=15$ rather than an
+asymptotically growing window. The proposition therefore bounds the finite-sample bias by the completeness-estimation
+error; the fixed window is a compromise, and the empirical gains in Section~\ref{sec:simulation} are consistent with
+it.
+\end{remark}
+
 \subsection{Three e-value decision back-ends}\label{sec:decision}
 
 Notation in this section: $c_i(s)$ is the conditional mean of the step e-value, $c$ the alarm threshold, $C_s$ the

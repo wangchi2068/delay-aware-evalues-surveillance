@@ -1,7 +1,7 @@
 # Response to the third-round review
 
-**Manuscript:** *Calendar-aware sequential e-detectors with a conditional renewal bound on the time-averaged FDR for right-truncated
-panel surveillance* (previous title: *Calendar-aware sequential e-detectors and finite-memory per-time FDR for
+**Manuscript:** *Calendar-aware sequential surveillance: a causal reporting-delay front-end for e-value and classical
+detectors* (previous title: *Calendar-aware sequential e-detectors and finite-memory per-time FDR for
 right-truncated panel surveillance*).
 
 We thank the reviewer for a careful report. It found no P1 issue, six P2 issues and twelve P3 issues. We checked
@@ -22,6 +22,10 @@ development SHAs are recorded in the result provenance but are not checkoutable 
 
 ## Summary of main changes
 
+- **Framing.** The calendar front-end is now the paper's primary contribution. Section 3 adds Proposition 3.1, a bias
+  bound for the calendar-adjusted increment; the $2\times N$ factorial is the central empirical result; the renewal
+  ledger is presented as a diagnostic, and its $r=1$ failure as a scope boundary of the back-end. The title and
+  abstract reflect this framing.
 - **Same denominators and same panels.** Every comparison block uses one open-day denominator (P2-2). One seed
   block serves the factorial, the frontiers, the recalibration tables, the fixed-level table and the ablation (P2-3).
 - **Reset x boost x accumulator ablation.** Run on the mixed panels and on RKI (P2-1). The result: resetting

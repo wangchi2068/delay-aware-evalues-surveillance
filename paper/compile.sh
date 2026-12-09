@@ -128,3 +128,8 @@ if [ -n "$MANUSCRIPT_QA" ] && [ "$HAVE_QA" = 1 ]; then
         exit 4
     fi
 fi
+
+# Keep the released filename in sync with the compiled manuscript.
+if [ -s main.pdf ]; then
+    cp main.pdf paper.pdf
+fi

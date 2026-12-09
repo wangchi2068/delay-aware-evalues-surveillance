@@ -1,5 +1,9 @@
 \section{Discussion and Practice Guidelines}\label{sec:discussion}
 
+The reusable contribution is the calendar front-end: weekday-stratified completeness and the closed-day skip correct
+both classical and e-value detectors, and they transfer across back-ends and panels. The back-end comparison and the
+renewal ledger are diagnostics for choosing and trusting the decision layer.
+
 \subsection{Separating the delay front-end from the e-value back-end}\label{sec:disc-sep}
 
 Factoring surveillance detectors into a causal reporting-calendar front-end and pluggable decision back-ends resolves
@@ -84,7 +88,7 @@ realised null stream-days, the drift condition was established only in the audit
 simulations, and both SB-DEVA-R and RC-e-d-BH exceed their nominal bounds under extreme overdispersion ($r=1$) and
 persistent AR(1) baseline drift. Under AR(1) the ledger inequality still holds at the bound implied by the realised
 excess (8.37\% against an upper bound of 9.52\%); at $r=1$ the $K=50$ audit gives 20.2\% against an adjusted bound
-of 27.9\%, so the inequality holds but the guarantee is weak. The drift audit uses simulated all-null
+of 27.9\%, so the inequality holds but the guarantee is weak. This is a scope condition of the back-end; the front-end gains in Table~\ref{tab:factorial_closure} do not depend on it. The drift audit uses simulated all-null
 panels rather than the validation panels, and its exploratory mixed-panel arm does not establish the condition at
 $r=2$ (interval $[-0.17,0.24]$), so the agreement of the test block at that cell is consistent with the
 conservativeness of the bound.

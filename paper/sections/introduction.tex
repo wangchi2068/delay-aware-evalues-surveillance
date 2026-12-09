@@ -22,26 +22,33 @@ of the same $K$ jurisdictions. Restarted e-d-BH, which resets a stream after eac
 a heuristic whose level must be tuned on labelled simulations.
 
 We address these questions by factoring the problem into a single causal reporting-calendar front-end and pluggable
-decision back-ends, and by analysing the reset mechanism directly. The contributions are as follows.
+decision back-ends, and by using the reset mechanism as a diagnostic for the decision layer. The contributions are as follows.
 \begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
-\item \emph{Calendar front-end and factorial attribution}. Lemma~\ref{lem:refdate} derives the exact conditional
-arrival law under reference-date Poisson--Gamma frailty, which motivates a single-day dispersion working law. The
-front-end combines this law with reporting-weekday stratified completeness and an $\mathcal{F}_{s-1}$-measurable
-closed-day skip-step. It is attached to five classical comparators and three e-value back-ends alike, so that a
-$2\times N$ factorial ($N=8$ procedures) separates calendar effects from decision effects.
-\item \emph{A renewal ledger for reset-based e-value back-ends}. A pathwise ledger identity (Lemma~\ref{lem:ledger})
-yields a time-averaged per-day FDR bound for restarted e-d-BH under arbitrary cross-stream dependence
-(Proposition~\ref{prop:renewal}). A capped version makes the required drift condition finite and auditable
+\item \emph{Calendar front-end and identification}. Proposition~\ref{prop:calendar-ident} bounds the bias of the
+calendar-adjusted increment by the weekday-stratified completeness-estimation error, which vanishes as the calibration
+window grows. Lemma~\ref{lem:refdate} derives the exact conditional arrival law under reference-date Poisson--Gamma
+frailty, which motivates a single-day dispersion working law. The front-end combines this
+with reporting-weekday stratified completeness and an $\mathcal{F}_{s-1}$-measurable closed-day skip-step. It is
+attached to five classical comparators and three e-value back-ends alike, so that a $2\times N$ factorial ($N=8$
+procedures) separates calendar effects from decision effects.
+\item \emph{A unified $2\times N$ evaluation}. On $K=50$ panels with Sunday/Monday closures, Calendar ON lowers
+classical per-day FDR 1.5--2.6-fold and keeps the e-value back-ends below 1\% at their default levels; four of five
+classical rules remain at 21.2--35.4\% on open days, while the pre-registered e-value test at $r=2/5/20$ holds FDR at
+3.29/2.01/1.11\%. RKI COVID-19 and SurvStat influenza panels provide descriptive validation. The front-end, not the
+back-end, is the component that transfers across procedures and panels.
+\item \emph{A renewal ledger as a diagnostic}. A pathwise ledger identity (Lemma~\ref{lem:ledger}) yields a
+time-averaged per-day FDR bound for restarted e-d-BH under arbitrary cross-stream dependence
+(Proposition~\ref{prop:renewal}); a capped version makes the required drift condition finite and auditable
 (Proposition~\ref{prop:capped}). The same identity gives an alarm-count bound for thresholded detectors with reset
 (Proposition~\ref{prop:resetcount}) and a carryover bound that explains why resetting limits alarm runs
-(Lemma~\ref{lem:carryover}). When the drift condition is supported by panels representative of the target, the bound fixes the level of
-restarted e-d-BH a priori without labelled tuning; we refer to this configuration as renewal-conditioned e-d-BH
-(RC-e-d-BH), with the certificate understood as conditional on that support.
+(Lemma~\ref{lem:carryover}). The ledger tells us when the reset back-end is reliable; RC-e-d-BH is the label-free
+configuration, with the certificate conditional on the drift support. At $r=1$ the condition fails, which we report
+as a scope boundary of the back-end rather than of the front-end.
 \item \emph{A pre-registered and decomposed comparison}. Back-ends are compared on shared simulated panels along
 matched-FDR frontiers, in a factorial ablation of resetting, boosting and discounting, and in a pre-registered
 evaluation with disjoint tuning, test and audit seed blocks and continuously cross-fitted comparators. The drift
-condition is audited with exact conditional expectations, and RKI COVID-19 and SurvStat influenza panels provide
-descriptive validation.
+condition is audited with exact conditional expectations, and the RKI and influenza panels provide descriptive
+validation.
 \end{enumerate}
 
 Section~\ref{sec:background} reviews the design space, Section~\ref{sec:methods} specifies the front-end and the
