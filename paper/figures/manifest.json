@@ -6,7 +6,7 @@
         "STIXGeneral-Italic",
         "STIXGeneral-Regular"
       ],
-      "sha256": "5649a86ef86fa3efb5a183ce3754ec80769db9950a095d209f25519b7c5bb3da",
+      "sha256": "79058287ad41edb4e3d6ecf932773da15758aee956d888392c1da578fec09d18",
       "sources": [
         "experiment/results/null_grid_audit_v2.json"
       ]
@@ -15,7 +15,7 @@
       "fonts": [
         "LiberationSerif"
       ],
-      "sha256": "3767b42424fef76af027c8276f91da8eaea0885588996ac0834e7f79e189f798",
+      "sha256": "7f6a4ee12acedc27d93ca00c36f7ef141aa88c1fa79fdc49575434eb09d40f5e",
       "sources": [
         "experiment/results/empirical_rki_v3.json",
         "experiment/results/empirical_rki_arrays_v3.npz"
@@ -27,7 +27,7 @@
         "STIXGeneral-Italic",
         "STIXGeneral-Regular"
       ],
-      "sha256": "54aff013f6fe43c48f0081b48ec4c1447888ddd3bdae1c681e3329ae59885703",
+      "sha256": "de8844153a1fbf0658f80d35e44822dc686bed7a814789bcef5a1548c4364995",
       "sources": [
         "experiment/results/ablation_reset_boost_v3_mixed.json",
         "experiment/results/ablation_reset_boost_v3_rki.json"
@@ -37,7 +37,7 @@
       "fonts": [
         "LiberationSerif"
       ],
-      "sha256": "bc687d4cc51ab7bb39abcaaf7e519b891ba7b78ed29b1e177616a072145b6c32",
+      "sha256": "3991a0f0ae4fb226513750b484b270568a98212620ecb187fb617fe69e4e5874",
       "sources": [
         "experiment/results/diagnostics_optionA.json",
         "experiment/results/factorial_frontier_v3.json"
@@ -49,7 +49,7 @@
         "STIXGeneral-Italic",
         "STIXGeneral-Regular"
       ],
-      "sha256": "1452379c54e10d10eb4562fb2cbeb13e0a35c4336d4e292b7287c3d7fd7828a9",
+      "sha256": "b32f3eb731ee5c4fc021e0da9459549af98f93f26657ec37bb486ea789e1e0d7",
       "sources": [
         "experiment/results/factorial_frontier_v3.json"
       ]
