@@ -26,6 +26,7 @@ from deva.experiments.factorial_frontier import _gen_mixed_panel, _score_mixed
 from deva.experiments.innovation_rc import score_null
 from deva.nuisance.components import estimate_causal_components
 from deva.simulation.dgp import EVAL_START, generate_triangle
+from deva.utils.provenance import provenance, require_clean_tree
 
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "experiment" / "results"
@@ -120,11 +121,15 @@ def main() -> int:
     ap.add_argument("--seed0", type=int, default=62000)
     ap.add_argument("--cal-seed0", type=int, default=96000)
     ap.add_argument("--tag", default="v1")
+    ap.add_argument("--allow-dirty", action="store_true")
     args = ap.parse_args()
+    require_clean_tree(args.allow_dirty)
     t0 = time.perf_counter()
-    out = {"meta": {"command": "python experiment/code/run_robust_classical.py " + " ".join(
-        f"--{k.replace('_', '-')} {v}" for k, v in vars(args).items()), "utc": time.strftime("%Y-%m-%d %H:%M:%S"),
-        "K": K, "T": T, "k_null": K_NULL, "closed_weekdays": CLOSED, "target_fwer": TARGET_FWER},
+    cmd = ("python experiment/code/run_robust_classical.py "
+           + " ".join(f"--{k.replace('_', '-')} {v}" for k, v in vars(args).items() if k != "allow_dirty"))
+    out = {"meta": provenance(cmd, extra={
+        "K": K, "T": T, "k_null": K_NULL, "closed_weekdays": list(CLOSED), "target_fwer": TARGET_FWER,
+        "note": "post-hoc dispersion-robust classical calibration; not part of the pre-registered test"}),
         "calibration": {}, "rows": []}
     for r in (2, 5, 20):
         cal = _calibrate(float(r), args.cal_reps, args.cal_seed0)
