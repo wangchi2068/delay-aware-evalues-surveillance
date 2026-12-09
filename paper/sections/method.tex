@@ -114,6 +114,37 @@ error; the fixed window is a compromise, and the empirical gains in Section~\ref
 it.
 \end{remark}
 
+\begin{proposition}[Baseline-drift robustness]\label{prop:calendar-drift}
+Retain the setting of Proposition~\ref{prop:calendar-ident}, but allow the reference-date mean $\mu_i(u)$ to follow an
+arbitrary $\mathcal{F}$-adapted process, and let the lag probability drift with the reference date:
+$|p_{i,u,d}-p_{i,u',d}|\le L|u-u'|$ for a constant $L\ge0$. Let $\bar p_{i,u,d}$ be the average of $p_{i,u',d}$ over
+the calibration window, let $W=\max_{u'\in\mathcal{W}(s)}|u-u'|$ be the largest distance from the reference date to a
+calibration reference date, and suppose $\hat p_{i,u,d}$ is $\mathcal{F}_{s-1}$-measurable,
+$\hat p_{i,u,d}\ge p_{\min}>0$ almost surely, and estimates $\bar p_{i,u,d}$ with $L^1$ error. Then
+\[
+\left|\mathbb{E}[\tilde Y_{i,u,d}\mid\mathcal{F}_{s-1}]-\mu_i(u)\right|
+\le \mu_i(u)\left(\frac{L W}{p_{\min}}
++\mathbb{E}\!\left[\left|\frac{\bar p_{i,u,d}}{\hat p_{i,u,d}}-1\right|\mid\mathcal{F}_{s-1}\right]\right).
+\]
+In particular, if the reporting process is stationary ($L=0$), the bound reduces to
+Proposition~\ref{prop:calendar-ident}; the reference-date mean $\mu_i(u)$ may drift arbitrarily without entering the
+bound.
+\end{proposition}
+\begin{proof}
+Write $p_{i,u,d}/\hat p_{i,u,d}-1=(p_{i,u,d}-\bar p_{i,u,d})/\hat p_{i,u,d}
++(\bar p_{i,u,d}/\hat p_{i,u,d}-1)$. The Lipschitz condition and the definition of $W$ give
+$|p_{i,u,d}-\bar p_{i,u,d}|\le LW$, and $\hat p_{i,u,d}\ge p_{\min}$ bounds the first term by $LW/p_{\min}$ in absolute
+value. The second term is bounded by its $L^1$ expectation. Combining with the proof of
+Proposition~\ref{prop:calendar-ident} gives the display. The stationary case sets $L=0$; no condition on $\mu_i(u)$
+was used beyond $\mathcal{F}$-measurability.
+\end{proof}
+\begin{remark}[What drifts matters]
+The bound separates baseline drift from reporting drift. Changes in the endemic or epidemic mean $\mu_i(u)$ are
+allowed and do not enter the bound; the price is paid only for drift in the reporting-lag probability, through
+$LW/p_{\min}$. This is the sense in which the front-end is robust to a drifting baseline: the adjustment targets the
+calendar, not the level.
+\end{remark}
+
 \subsection{Three e-value decision back-ends}\label{sec:decision}
 
 Notation in this section: $c_i(s)$ is the conditional mean of the step e-value, $c$ the alarm threshold, $C_s$ the

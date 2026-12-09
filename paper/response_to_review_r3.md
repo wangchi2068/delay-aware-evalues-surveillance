@@ -23,8 +23,10 @@ development SHAs are recorded in the result provenance but are not checkoutable 
 ## Summary of main changes
 
 - **Framing.** The calendar front-end is now the paper's primary contribution. Section 3 adds Proposition 3.1, a bias
-  bound for the calendar-adjusted increment; the $2\times N$ factorial is the central empirical result; the renewal
-  ledger is presented as a diagnostic, and its $r=1$ failure as a scope boundary of the back-end. The title and
+  bound for the calendar-adjusted increment, and Proposition 3.2, which allows an arbitrary drifting baseline and
+  isolates the reporting-calendar drift term. The $2\times N$ factorial is the central empirical result; the renewal
+  ledger is presented as a diagnostic, and its $r=1$ failure as a scope boundary of the back-end. The new appendix
+  adds three independent weekly SurvStat panels as a negative control for the closure correction. The title and
   abstract reflect this framing.
 - **Same denominators and same panels.** Every comparison block uses one open-day denominator (P2-2). One seed
   block serves the factorial, the frontiers, the recalibration tables, the fixed-level table and the ablation (P2-3).
@@ -295,8 +297,8 @@ We also corrected a slip in the text: it had listed B7 among the S2-transported 
 ### P3-10 Table count and onset date
 
 **Change.**
-- The README now gives: 28 tables in the PDF, of which 24 are generated files (18 + 6) and 4 are hand-written; 9
-  figures; 34 pages.
+- The README now gives: 29 tables in the PDF, of which 24 are generated files (18 + 6) and 5 are hand-written; 9
+  figures; 36 pages.
 - Section 3.1 says the 50 RKI validation onsets are "those dated before 2024-10-15, that is, through 2024-10-14 (the
   analysis code stores the half-open bound 2024-10-15)". Both forms describe the same 50 onsets.
 
@@ -385,5 +387,5 @@ file except the K=50 probe, whose computation is unchanged.
 - **Notation.** `N = 8` is defined at first use; `ARL_0` is identified as a design constant; the e-value denominator
   is `Q_i(y)` and panel arrivals are `V(s')`, removing the collisions with `D_i(s)` and `A_i(s-1)`.
 - **Packaging.** The data-availability URL no longer breaks inside the username; the response letter's counts are
-  updated to 34 pages and 9 figures; `experiment/data/*.csv` is pinned to LF so the archived-input checks pass on
+  updated to 36 pages and 9 figures; `experiment/data/*.csv` is pinned to LF so the archived-input checks pass on
   Windows as well as Linux.

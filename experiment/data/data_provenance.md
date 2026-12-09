@@ -1,4 +1,4 @@
-# Data provenance — RKI COVID-19 hospitalisations & RESPINOW SurvStat Influenza
+# Data provenance — RKI COVID-19 hospitalisations & RESPINOW SurvStat panels
 
 Both public reporting triangles are stored locally in `experiment/data/` and reconstructed deterministically by `experiment/code/data_prep.py` with zero held-out or boundary leakage.
 
@@ -43,3 +43,34 @@ GitHub contents API on 2026-12-07). The hospitalisation hub documents each row o
 reported for a reference date (*Meldedatum*) followed by the reported changes to the previous day for the next 80
 days, which can be negative because of reporting irregularities; `data_prep.py` accumulates these changes into the
 cumulative triangle.
+
+## Panels 3--5: additional RESPINOW-Hub SurvStat notifications (weekly)
+
+| Item | Value |
+|---|---|
+| Source | KITmetricslab / RESPINOW-Hub SurvStat reporting triangles |
+| Hub commit | `d681dc2edc12d1c77d2f9048e21e6ef923879e24` (the influenza commit already used above) |
+| Local CSVs | `experiment/data/reporting_triangle-survstat-{covid19,pneumococcal,rsv}.csv` |
+| Derived arrays | `experiment/data/survstat_{covid19,pneumococcal,rsv}.npz` |
+| Construction | `experiment/code/prepare_extra_panels.py`, same lag convention as influenza (`value_-1w` = true lag-0, `value_0w` = lag-1, `value_1w..value_10w` = lags 2..11) |
+| Split rule | First 60% of weeks development, last four weeks reserved for reporting delay, onsets stop four weeks before the end; no held-out reference date is used for tuning |
+
+| Panel | Shape | Dates | Development end | Held-out end | Onset end |
+|---|---|---|---|---|---|
+| Pneumococcal | `(12, 220, 12)` | 2021-11-07 to 2026-01-18 | 132 | 216 | 212 |
+| COVID-19 | `(12, 67, 12)` | 2024-10-13 to 2026-01-18 | 40 | 63 | 59 |
+| RSV | `(12, 87, 12)` | 2024-05-26 to 2026-01-18 | 52 | 83 | 79 |
+
+### Additional archive checksums (SHA-256)
+
+| File | SHA-256 |
+|---|---|
+| `experiment/data/reporting_triangle-survstat-covid19.csv` | `dceba1b72dc23643abed70c1aff23fead8622312ba6b7f529ef75424259146da` |
+| `experiment/data/reporting_triangle-survstat-pneumococcal.csv` | `71ea9b1bcbe35d9a0d3f552687f3e645caeb0efc934447789557431ff4996a75` |
+| `experiment/data/reporting_triangle-survstat-rsv.csv` | `d886b9a6049b3690fad5f4abc743aaed1969906a75a47508e56d2479fb016add` |
+| `experiment/data/survstat_covid19.npz` | `37d46b0f34c5977c8c7d09adfae67f59caaa51adc38743b3b74bbaac1fea6df4` |
+| `experiment/data/survstat_pneumococcal.npz` | `5e7aec549ae0f9a64e6df4bca121ea7ac7748abde10dd162aab388fb4ca555c9` |
+| `experiment/data/survstat_rsv.npz` | `7aebb0958e7f8368702444e694059e5b585ad452f2c575acd4eed55c152d239d` |
+
+`prepare_extra_panels.py` verifies the CSV checksums before rebuilding the arrays. The held-out metrics are in
+`experiment/results/extra_real_panels_v1.json`; the appendix table is a direct transcription of that file.

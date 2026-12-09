@@ -102,3 +102,21 @@ def outbreak_run_metrics(out: dict, events: list, truth: np.ndarray, eval_start:
 
 def cfg_summary(cfg: SBDevaConfig) -> dict:
     return json.loads(json.dumps(cfg.to_dict()))
+
+def load_survstat_extra(name: str) -> dict:
+    """Load one of the three additional SurvStat panels (weekly).
+
+    The split is fractional because the panels have different lengths: the first 60% of weeks are the
+    development block, the last four weeks are reserved for reporting delay, and onsets stop four weeks
+    before the end.  No held-out reference date is used for tuning.
+    """
+    z = np.load(DATA_DIR / f"survstat_{name}.npz")
+    dates = z["dates"]
+    T = len(dates)
+    dev_end = int(round(0.60 * T))
+    ho_end = max(dev_end + 8, T - 4)
+    onset_end = max(dev_end + 4, ho_end - 4)
+    return {
+        "Y": z["Y"], "fc": z["final_counts"], "dates": dates, "names": z["states"],
+        "dev_start": 0, "dev_end": dev_end, "ho_end": ho_end, "onset_end": onset_end,
+    }

@@ -77,3 +77,34 @@ pre-registered evaluation.
 \input{tables/table_null_diagnostics}
 \input{tables/table_null_far_arl}
 \input{tables/innovation/table_innov_calibration}
+
+\section{Additional weekly real panels}\label{app:extra-real}
+
+Three further SurvStat reporting triangles (pneumococcal, COVID-19 and RSV) are weekly, so their publication calendar
+has no weekday closure. Calendar ON and Calendar OFF coincide exactly on all three; the panels are therefore a
+negative control for the closure correction, not a test of it. They still exercise the lag correction and the
+back-ends on independent diseases. Table~\ref{tab:extra_real} reports held-out per-day FDP and detection within two
+weeks. The back-end ranking is disease-dependent: on pneumococcal every procedure has held-out FDP between 13\% and
+37\%; on COVID-19 no procedure raises a false alarm; and on RSV B4 and B4-Agg detect 0.82 and 0.91 at about 11\% FDP
+while the e-value arms detect 0.18--0.55. We therefore restrict the back-end superiority claim to the simulated
+closure panels and the RKI panel. The weekly panels show that the e-value layer is not a universal replacement for
+classical rules; this is a scope limitation, not a failure of the front-end, which has no calendar signal to correct
+on weekly data.
+
+\begin{table}[!tbp]
+\centering
+\caption{Additional weekly SurvStat panels. Entries are held-out FDP (percent) and detection within two weeks;
+Events is the number of held-out onsets. Calendar ON and OFF are identical because these panels have no weekday
+closure. B4 is Farrington with the tuned thresholds; e-d-BH uses $\beta=0.01$; SB-DEVA-R uses $\alpha=0.05$.}
+\label{tab:extra_real}
+\footnotesize
+\begin{tabular}{lrrrrrr}
+\toprule
+Panel & Weeks & Streams & Events & B4 & e-d-BH & SB-DEVA-R \\
+\midrule
+Pneumococcal & 220 & 12 & 28 & 23.3 / 0.214 & 30.6 / 0.107 & 27.8 / 0.286 \\
+COVID-19     & 67  & 12 & 12 & 0.0 / 0.167  & 0.0 / 0.417  & 0.0 / 0.583  \\
+RSV          & 87  & 12 & 11 & 11.3 / 0.818 & 6.3 / 0.273  & 9.3 / 0.545  \\
+\bottomrule
+\end{tabular}
+\end{table}

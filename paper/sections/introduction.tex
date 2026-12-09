@@ -26,7 +26,8 @@ decision back-ends, and by using the reset mechanism as a diagnostic for the dec
 \begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
 \item \emph{Calendar front-end and identification}. Proposition~\ref{prop:calendar-ident} bounds the bias of the
 calendar-adjusted increment by the weekday-stratified completeness-estimation error, which vanishes as the calibration
-window grows. Lemma~\ref{lem:refdate} derives the exact conditional arrival law under reference-date Poisson--Gamma
+window grows. Proposition~\ref{prop:calendar-drift} allows the reference-date mean to drift arbitrarily; only
+reporting-calendar drift enters the bias bound. Lemma~\ref{lem:refdate} derives the exact conditional arrival law under reference-date Poisson--Gamma
 frailty, which motivates a single-day dispersion working law. The front-end combines this
 with reporting-weekday stratified completeness and an $\mathcal{F}_{s-1}$-measurable closed-day skip-step. It is
 attached to five classical comparators and three e-value back-ends alike, so that a $2\times N$ factorial ($N=8$
